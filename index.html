@@ -2,7 +2,11 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TakaTrack" />
   <title>TakaTrack (টাকাট্র্যাক) — মাসিক হিসাবখাতা, খরচ ও সেভিংস ম্যানেজার BD</title>
   <meta name="description" content="TakaTrack (টাকাট্র্যাক) — বাংলাদেশের জন্য আধুনিক মাসিক হিসাবখাতা, ব্যক্তিগত ও পারিবারিক আয়-ব্যয় ট্র্যাকার, বাকি খাতা (দেনা-পাওনা), DPS ও সেভিংস লক্ষ্য, যাকাত ও EMI ক্যালকুলেটর এবং প্রিন্টেবল A4 রিপোর্ট অ্যাপ।" />
   <meta name="keywords" content="TakaTrack, টাকাট্র্যাক, HisabKhata, হিসাবখাতা, TakaTrack, expense tracker Bangladesh, masik hisab, takar hisab, baki khata app, monthly budget BD, savings calculator Bangladesh, DPS calculator BD, zakat calculator bangla, personal finance Bangladesh" />
@@ -15,7 +19,8 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="TakaTrack (টাকাট্র্যাক) — মাসিক হিসাবখাতা ও সেভিংস ম্যানেজার BD" />
   <meta name="twitter:description" content="Track monthly & yearly expenses, bKash/Nagad/Rocket/Bank wallets, loans/dues, DPS goals, Zakat & printable reports." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='50%25' stop-color='%230891b2'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M16 44L27 33L34 39L48 22' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M40 22H48V30' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='22' cy='21' r='6.5' fill='%23fde047'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <meta name="theme-color" content="#059669" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,7 +29,10 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     * { box-sizing: border-box; }
-    html, body { font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif; }
+    html, body { font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+    body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .brand-img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
+    @media (max-width: 420px) { .kpi-income .text-lg, .kpi-expense .text-lg, .kpi-savings .text-lg, .kpi-highest .text-lg { font-size: 1.02rem; } }
     select, option { background-color: var(--card); color: var(--foreground); }
     input::placeholder { color: var(--muted-foreground); opacity: 0.72; }
     .accent-link { color: var(--primary); }
@@ -205,13 +213,8 @@
         <!-- Brand -->
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 rounded-2xl logo-grad shadow-md flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none">
-                <path d="M8 29L16 21L21.5 25.5L32 13" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M25.5 13H32V19.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="13.5" cy="12" r="4.8" fill="#fde047"/>
-                <text x="13.5" y="14.7" text-anchor="middle" fill="#064e3b" font-size="7.2" font-weight="900">৳</text>
-              </svg>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl shadow-md overflow-hidden shrink-0 ring-1 ring-black/5 bg-white">
+              <img src="./assets/logo.png" alt="TakaTrack Logo" class="brand-img" />
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
@@ -223,6 +226,7 @@
           </div>
           <div class="flex items-center gap-1.5 lg:hidden">
             <button id="theme-toggle-mobile" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center justify-center" title="Switch Theme"></button>
+            <button id="install-btn-mobile" class="w-9 h-9 rounded-xl border border-emerald-500/40 bg-[var(--card)] accent-link flex items-center justify-center" title="Install / Download App"></button>
             <button id="privacy-toggle-mobile" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center justify-center" title="Privacy Mode"></button>
             <button id="lang-toggle-mobile" class="px-2.5 h-9 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold">EN</button>
           </div>
@@ -246,6 +250,10 @@
           <button id="lang-toggle" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-bold">
             <span id="lang-icon" class="flex items-center"></span>
             <span>EN / বাংলা</span>
+          </button>
+          <button id="install-app-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-500/40 bg-[var(--card)] hover:bg-[var(--secondary)] accent-link text-xs font-bold">
+            <span id="install-btn-icon" class="flex items-center"></span>
+            <span id="lbl-install-btn">অ্যাপ ডাউনলোড</span>
           </button>
           <button id="quick-print-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold">
             <span id="print-btn-icon" class="flex items-center"></span>
@@ -288,7 +296,7 @@
     <!-- Footer -->
     <footer class="no-print pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
       <div class="flex items-center gap-2">
-        <span class="w-5 h-5 rounded-md logo-grad inline-flex items-center justify-center text-white text-[11px] font-bold">৳</span>
+        <img src="./assets/logo.png" alt="TakaTrack" class="w-6 h-6 rounded-lg shadow-xs shrink-0" />
         <span id="footer-note">টাকাট্র্যাক · সব ডেটা নিরাপদে আপনার ডিভাইসে (localStorage) সংরক্ষিত থাকে।</span>
       </div>
       <div class="flex items-center gap-3 tabular-nums">
@@ -303,7 +311,7 @@
 
   <!-- Add / Edit Modal -->
   <div id="entry-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/55 backdrop-blur-xs">
-    <div class="w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[92vh] overflow-y-auto shadow-2xl">
+    <div class="w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[90dvh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-extrabold" id="modal-title">নতুন এন্ট্রি যোগ করুন</h2>
         <button id="close-modal-btn" class="w-8 h-8 rounded-xl hover:bg-[var(--secondary)] flex items-center justify-center" aria-label="Close"></button>
@@ -347,6 +355,51 @@
           <button type="submit" id="save-entry-btn" class="px-5 py-2 rounded-xl btn-primary-grad text-xs font-bold"></button>
         </div>
       </form>
+    </div>
+  </div>
+
+
+  <!-- App Download / Install Modal -->
+  <div id="install-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/55 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[90dvh] overflow-y-auto shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="./assets/logo.png" alt="TakaTrack" class="w-12 h-12 rounded-2xl shadow-md shrink-0" />
+          <div>
+            <h2 class="text-base font-extrabold" id="install-modal-title">TakaTrack অ্যাপ ডাউনলোড</h2>
+            <p class="text-xs text-[var(--muted-foreground)]" id="install-modal-sub">মোবাইল ও ডেস্কটপে অ্যাপের মতো ইনস্টল করুন</p>
+          </div>
+        </div>
+        <button id="close-install-modal" class="w-8 h-8 rounded-xl hover:bg-[var(--secondary)] flex items-center justify-center" aria-label="Close"></button>
+      </div>
+
+      <button id="native-install-trigger" class="hidden w-full py-3 rounded-xl btn-primary-grad text-sm font-extrabold flex items-center justify-center gap-2 shadow-md">
+        <span id="native-install-icon"></span>
+        <span id="native-install-lbl">এখনই ইনস্টল করুন (1-Click Install)</span>
+      </button>
+
+      <div class="space-y-2.5 text-xs">
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+          <div class="font-extrabold">Android (Chrome / Edge)</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">ব্রাউজারের ওপরে ডানপাশে <strong>⋮ (Menu)</strong> → <strong>Install app</strong> বা <strong>Add to Home screen</strong> সিলেক্ট করুন।</p>
+        </div>
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+          <div class="font-extrabold">iPhone / iPad (Safari)</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">নিচের <strong>Share (↑)</strong> বাটনে ক্লিক করে <strong>Add to Home Screen</strong> নির্বাচন করুন।</p>
+        </div>
+        <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-1">
+          <div class="font-extrabold">Desktop (Chrome / Edge)</div>
+          <p class="text-[var(--muted-foreground)] leading-relaxed">অ্যাড্রেস বারের ডানপাশের <strong>Install (⊕)</strong> আইকনে ক্লিক করলেই ডেস্কটপ অ্যাপ হয়ে যাবে।</p>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-[var(--border)] flex flex-col sm:flex-row gap-2">
+        <button onclick="downloadOfflineHTML()" class="flex-1 py-2.5 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-emerald-500 text-xs font-bold flex items-center justify-center gap-1.5">
+          <span id="offline-dl-icon"></span>
+          <span id="offline-dl-lbl">অফলাইন ফাইল ডাউনলোড (.html)</span>
+        </button>
+        <button id="done-install-btn" class="px-4 py-2.5 rounded-xl border border-[var(--border)] hover:bg-[var(--secondary)] text-xs font-semibold">বন্ধ করুন</button>
+      </div>
     </div>
   </div>
 
@@ -1278,7 +1331,7 @@
             <section class="print-surface rounded-2xl bg-[var(--card)] border border-[var(--border)] p-6 sm:p-8 max-w-2xl mx-auto space-y-6">
               <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[var(--border)]">
                 <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-2xl logo-grad flex items-center justify-center shrink-0"><span style="color:#fff;font-weight:800;font-size:19px;">৳</span></div>
+                  <img src="./assets/logo.png" alt="TakaTrack" class="w-11 h-11 rounded-2xl shadow-sm shrink-0" />
                   <div>
                     <h2 class="text-lg font-extrabold">${state.bizName || t().brandTitle}</h2>
                     <p class="text-xs text-[var(--muted-foreground)] print-muted">${bn ? 'ক্যাশ মেমো / অর্ডার ইনভয়েস' : 'Cash Memo / Order Invoice'}</p>
@@ -1628,7 +1681,7 @@
 
     function renderReport() {
       const isM = ui.reportMode === 'monthly', today = new Date().toISOString().slice(0, 10);
-      const logoMark = `<div class="w-10 h-10 rounded-xl logo-grad flex items-center justify-center shrink-0"><span style="color:#fff;font-weight:800;font-size:18px;">৳</span></div>`;
+      const logoMark = `<img src="./assets/logo.png" alt="TakaTrack" class="w-10 h-10 rounded-xl shadow-sm shrink-0" />`;
       let body = '';
       if (isM) {
         const st = computeMonthStats(ui.selectedMonth);
@@ -1701,6 +1754,16 @@
           <input type="number" min="0" data-budget-cat="${c.id}" value="${state.budgets[c.id] || ''}" placeholder="0" class="budget-input w-28 rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs text-right tabular-nums font-bold" />
         </div>`).join('');
       return `<div class="space-y-4">
+        <section class="surface-card rounded-2xl hero-soft border p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="./assets/logo.png" alt="TakaTrack" class="w-12 h-12 rounded-2xl shadow-sm shrink-0" />
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold">${ui.lang === 'bn' ? 'TakaTrack অ্যাপ ডাউনলোড ও ইনস্টল' : 'Download & Install TakaTrack App'}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${ui.lang === 'bn' ? 'অ্যান্ড্রয়েড, আইফোন ও ডেস্কটপে অফলাইন সাপোর্টসহ অ্যাপের মতো ব্যবহার করুন।' : 'Use offline like a native app on Android, iPhone & Desktop.'}</div>
+            </div>
+          </div>
+          <button type="button" onclick="openInstallModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl btn-primary-grad text-xs font-bold shrink-0">${ic('download', 'w-4 h-4')} ${ui.lang === 'bn' ? 'অ্যাপ ডাউনলোড' : 'Install App'}</button>
+        </section>
         <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
           <h2 class="text-sm font-extrabold flex items-center gap-2"><span style="color:#0891b2">${ic('palette', 'w-4 h-4')}</span>${ui.lang === 'bn' ? 'অ্যাপের থিম ও ব্যাকগ্রাউন্ড পছন্দ করুন' : 'Choose App Theme & Background'}</h2>
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">${themeCards}</div>
@@ -1753,6 +1816,9 @@
       document.getElementById('lang-icon').innerHTML = ic('globe', 'w-4 h-4');
       document.getElementById('lang-toggle-mobile').textContent = ui.lang === 'bn' ? 'EN' : 'বাং';
       document.getElementById('print-btn-icon').innerHTML = ic('printer', 'w-4 h-4');
+      const ibi = document.getElementById('install-btn-icon'); if (ibi) ibi.innerHTML = ic('download', 'w-4 h-4');
+      const ibm = document.getElementById('install-btn-mobile'); if (ibm) ibm.innerHTML = ic('download', 'w-4 h-4');
+      const ilbl = document.getElementById('lbl-install-btn'); if (ilbl) ilbl.textContent = ui.lang === 'bn' ? 'অ্যাপ ডাউনলোড' : 'Get App';
       document.getElementById('add-btn-icon').innerHTML = ic('plus', 'w-4 h-4');
       document.getElementById('fab-add-btn').innerHTML = ic('plus', 'w-6 h-6');
       document.getElementById('close-modal-btn').innerHTML = ic('x', 'w-5 h-5');
@@ -2043,6 +2109,51 @@
       state.isDemo = false; ui.selectedMonth = date.slice(0, 7); ui.selectedYear = date.slice(0, 4);
       saveState(state); closeModal(); showToast(t().savedMsg); render();
     });
+
+    // PWA Install & App Download logic
+    let deferredInstallPrompt = null;
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const nBtn = document.getElementById("native-install-trigger");
+      if (nBtn) nBtn.classList.remove("hidden");
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      const nBtn = document.getElementById("native-install-trigger");
+      if (nBtn) nBtn.classList.add("hidden");
+      showToast(ui.lang === "bn" ? "TakaTrack অ্যাপ সফলভাবে ইনস্টল হয়েছে!" : "TakaTrack installed successfully!");
+    });
+    window.openInstallModal = () => {
+      const m = document.getElementById("install-modal");
+      document.getElementById("close-install-modal").innerHTML = ic("x", "w-5 h-5");
+      document.getElementById("native-install-icon").innerHTML = ic("download", "w-4 h-4");
+      document.getElementById("offline-dl-icon").innerHTML = ic("download", "w-4 h-4");
+      document.getElementById("install-modal-title").textContent = ui.lang === "bn" ? "TakaTrack অ্যাপ ডাউনলোড" : "Download TakaTrack App";
+      document.getElementById("install-modal-sub").textContent = ui.lang === "bn" ? "মোবাইল ও ডেস্কটপে অ্যাপের মতো ইনস্টল করুন" : "Install on mobile & desktop for offline use";
+      m.classList.remove("hidden"); m.classList.add("flex");
+    };
+    const closeInstallModal = () => { const m = document.getElementById("install-modal"); m.classList.add("hidden"); m.classList.remove("flex"); };
+    document.getElementById("close-install-modal").addEventListener("click", closeInstallModal);
+    document.getElementById("done-install-btn").addEventListener("click", closeInstallModal);
+    document.getElementById("install-modal").addEventListener("click", e => { if (e.target.id === "install-modal") closeInstallModal(); });
+    document.getElementById("install-app-btn").addEventListener("click", window.openInstallModal);
+    document.getElementById("install-btn-mobile").addEventListener("click", window.openInstallModal);
+    document.getElementById("native-install-trigger").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      closeInstallModal();
+    });
+    window.downloadOfflineHTML = () => {
+      const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      dl(new Blob([docHtml], { type: "text/html;charset=utf-8" }), "TakaTrack-Offline.html");
+      showToast(ui.lang === "bn" ? "অফলাইন ফাইল ডাউনলোড শুরু হয়েছে!" : "Offline app downloaded!");
+    };
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
 
     render();
   </script>
