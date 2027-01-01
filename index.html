@@ -32,7 +32,23 @@
     html, body { font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif; overflow-x: hidden; }
     body { padding-bottom: env(safe-area-inset-bottom, 0px); }
     .brand-img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
-    @media (max-width: 420px) { .kpi-income .text-lg, .kpi-expense .text-lg, .kpi-savings .text-lg, .kpi-highest .text-lg { font-size: 1.02rem; } }
+    @media (max-width: 639px) {
+      .kpi-income .text-lg, .kpi-expense .text-lg, .kpi-savings .text-lg, .kpi-highest .text-lg { font-size: 1.02rem !important; line-height: 1.3 !important; }
+      header.sticky { padding-top: 0.55rem !important; padding-bottom: 0.55rem !important; }
+      #tab-content { padding-bottom: 5.5rem !important; }
+      .mobile-bottom-nav { padding-bottom: max(0.45rem, env(safe-area-inset-bottom, 0px)); }
+    }
+    .mobile-bottom-nav {
+      background: color-mix(in srgb, var(--card) 94%, transparent);
+      backdrop-filter: blur(14px);
+    }
+    .mobile-card-row {
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: var(--background);
+      padding: 0.75rem;
+    }
+    input, select, button { touch-action: manipulation; }
     select, option { background-color: var(--card); color: var(--foreground); }
     input::placeholder { color: var(--muted-foreground); opacity: 0.72; }
     .accent-link { color: var(--primary); }
@@ -234,7 +250,7 @@
 
         <!-- Controls -->
         <div class="flex flex-wrap items-center gap-2">
-          <div class="flex items-center rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-xs">
+          <div class="flex items-center justify-between w-full sm:w-auto rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-xs">
             <button id="prev-month" title="Previous Month" class="px-2.5 py-2 hover:bg-[var(--secondary)] flex items-center"></button>
             <input id="month-picker" type="month" class="bg-transparent text-xs sm:text-sm font-bold px-1.5 py-1.5 focus:outline-none text-[var(--foreground)] tabular-nums" />
             <button id="next-month" title="Next Month" class="px-2.5 py-2 hover:bg-[var(--secondary)] flex items-center"></button>
@@ -255,11 +271,11 @@
             <span id="install-btn-icon" class="flex items-center"></span>
             <span id="lbl-install-btn">অ্যাপ ডাউনলোড</span>
           </button>
-          <button id="quick-print-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold">
+          <button id="quick-print-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold">
             <span id="print-btn-icon" class="flex items-center"></span>
             <span id="lbl-print-btn">প্রিন্ট</span>
           </button>
-          <button id="open-add-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-primary-grad text-xs font-bold transition-all">
+          <button id="open-add-btn" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-primary-grad text-xs font-bold transition-all">
             <span id="add-btn-icon" class="flex items-center"></span>
             <span id="lbl-add-btn">নতুন এন্ট্রি</span>
           </button>
@@ -273,6 +289,7 @@
         <button data-tab="goals" class="tab-btn"></button>
         <button data-tab="dues" class="tab-btn"></button>
         <button data-tab="business" class="tab-btn"></button>
+        <button data-tab="isp" class="tab-btn"></button>
         <button data-tab="yearly" class="tab-btn"></button>
         <button data-tab="savings" class="tab-btn"></button>
         <button data-tab="tools" class="tab-btn"></button>
@@ -307,11 +324,20 @@
   </div>
 
   <!-- Mobile FAB -->
-  <button id="fab-add-btn" class="no-print sm:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-2xl btn-primary-grad shadow-xl flex items-center justify-center active:scale-95 transition-transform" aria-label="Add Entry"></button>
+  <button id="fab-add-btn" class="hidden" aria-hidden="true"></button>
+  <!-- Mobile Bottom Navigation Bar (< lg) -->
+  <nav class="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[var(--border)] mobile-bottom-nav px-1 pt-1.5 flex items-center justify-around">
+    <button data-mtab="dashboard" class="mtab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[11px] font-semibold min-w-[58px]"></button>
+    <button data-mtab="transactions" class="mtab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[11px] font-semibold min-w-[58px]"></button>
+    <button id="mnav-add-btn" class="flex items-center justify-center w-11 h-11 -mt-4 rounded-2xl btn-primary-grad shadow-lg shrink-0" aria-label="Add Entry"></button>
+    <button data-mtab="isp" class="mtab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[11px] font-semibold min-w-[58px]"></button>
+    <button data-mtab="business" class="mtab-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[11px] font-semibold min-w-[58px]"></button>
+  </nav>
+
 
   <!-- Add / Edit Modal -->
-  <div id="entry-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/55 backdrop-blur-xs">
-    <div class="w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[90dvh] overflow-y-auto shadow-2xl">
+  <div id="entry-modal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/55 backdrop-blur-xs">
+    <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 pb-7 sm:pb-5 space-y-4 max-h-[88dvh] overflow-y-auto shadow-2xl">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-extrabold" id="modal-title">নতুন এন্ট্রি যোগ করুন</h2>
         <button id="close-modal-btn" class="w-8 h-8 rounded-xl hover:bg-[var(--secondary)] flex items-center justify-center" aria-label="Close"></button>
@@ -360,8 +386,8 @@
 
 
   <!-- App Download / Install Modal -->
-  <div id="install-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/55 backdrop-blur-xs">
-    <div class="w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[90dvh] overflow-y-auto shadow-2xl">
+  <div id="install-modal" class="no-print fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/55 backdrop-blur-xs">
+    <div class="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 pb-7 sm:pb-5 space-y-4 max-h-[88dvh] overflow-y-auto shadow-2xl">
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-center gap-3">
           <img src="./assets/logo.png" alt="TakaTrack" class="w-12 h-12 rounded-2xl shadow-md shrink-0" />
@@ -527,6 +553,8 @@
       { key: 'transactions', icon: 'list' },
       { key: 'goals', icon: 'target' },
       { key: 'dues', icon: 'users' },
+      { key: 'business', icon: 'store' },
+      { key: 'isp', icon: 'wifi' },
       { key: 'yearly', icon: 'calendar' },
       { key: 'savings', icon: 'sparkles' },
       { key: 'tools', icon: 'calculator' },
@@ -550,7 +578,7 @@
       bn: {
         brandTitle: 'টাকাট্র্যাক', brandSubtitle: 'স্মার্ট ব্যক্তিগত ও পারিবারিক ফাইন্যান্স ম্যানেজার',
         printBtn: 'প্রিন্ট', addBtn: 'নতুন এন্ট্রি', hide: 'লুকান', show: 'দেখুন',
-        tabs: { dashboard: 'ড্যাশবোর্ড', transactions: 'লেনদেন', goals: 'লক্ষ্য ও DPS', dues: 'দেনা-পাওনা', yearly: 'বার্ষিক হিসাব', savings: 'সেভিংস গাইড', tools: 'ক্যালকুলেটর', report: 'রিপোর্ট', settings: 'সেটিংস' },
+        tabs: { dashboard: 'ড্যাশবোর্ড', transactions: 'লেনদেন', goals: 'লক্ষ্য ও DPS', dues: 'দেনা-পাওনা', business: 'ব্যবসা ও অর্ডার', isp: 'ডিশ ও ইন্টারনেট', yearly: 'বার্ষিক হিসাব', savings: 'সেভিংস গাইড', tools: 'ক্যালকুলেটর', report: 'রিপোর্ট', settings: 'সেটিংস' },
         demoBanner: 'নমুনা ডেটা (Demo Data) দেখানো হচ্ছে যেন সব চার্ট, লক্ষ্য ও দেনা-পাওনা ফিচার দেখতে পারেন।',
         clearDemoStart: 'নিজের হিসাব শুরু করুন →',
         footerNote: 'টাকাট্র্যাক · সব ডেটা নিরাপদে আপনার ডিভাইসে (localStorage) সংরক্ষিত থাকে।',
@@ -605,7 +633,7 @@
       en: {
         brandTitle: 'TakaTrack', brandSubtitle: 'Smart Personal & Family Finance Manager',
         printBtn: 'Print', addBtn: 'Add Entry', hide: 'Hide', show: 'Show',
-        tabs: { dashboard: 'Dashboard', transactions: 'Transactions', goals: 'Goals & DPS', dues: 'Loans / Dues', business: 'Business & Orders', yearly: 'Yearly', savings: 'Savings Guide', tools: 'Calculators', report: 'Report', settings: 'Settings' },
+        tabs: { dashboard: 'Dashboard', transactions: 'Transactions', goals: 'Goals & DPS', dues: 'Loans / Dues', business: 'Business & Orders', isp: 'Dish & ISP', yearly: 'Yearly', savings: 'Savings Guide', tools: 'Calculators', report: 'Report', settings: 'Settings' },
         demoBanner: 'Showing sample demo data so you can explore charts, goals & loans/dues right away.',
         clearDemoStart: 'Start Fresh with My Data →',
         footerNote: 'TakaTrack · All data is stored privately on your device (localStorage).',
@@ -719,6 +747,35 @@
           { id: 'ORD-102', date: '2027-01-14', customer: 'ফাহিম করিম', phone: '01912-889900', product: 'অর্গানিক মধু (১ কেজি)', qty: 2, amount: 1900, cost: 1250, delivery: 110, paid: 1900, status: 'delivered', method: 'nagad', note: 'RedX · উত্তরা সেক্টর-৭', synced: false },
           { id: 'ORD-101', date: '2027-01-08', customer: 'সাদিয়া ইসলাম', phone: '01678-112233', product: 'হ্যান্ডপেইন্ট শাড়ি', qty: 1, amount: 3500, cost: 2300, delivery: 130, paid: 1000, status: 'pending', method: 'bkash', note: 'ডেলিভারি: চট্টগ্রাম', synced: false }
         ],
+        ispStaff: [
+          { id: 'st1', name: 'রফিক (কালেক্টর ১)', phone: '01711-001122', salary: 8000 },
+          { id: 'st2', name: 'করিম (কালেক্টর ২)', phone: '01812-334455', salary: 7500 }
+        ],
+        ispCustomers: [
+          { id: 'ISP-101', name: 'আব্দুল হালিম', phone: '01715-224466', area: 'রোড-৩, বাড়ি-১২', service: 'both', fee: 800, staffId: 'st1', active: true },
+          { id: 'ISP-102', name: 'মেহেদী হাসান', phone: '01817-335577', area: 'রোড-৫, ফ্ল্যাট-৩বি', service: 'internet', fee: 600, staffId: 'st1', active: true },
+          { id: 'DSH-201', name: 'সেলিনা বেগম', phone: '01911-446688', area: 'বাজার রোড', service: 'dish', fee: 250, staffId: 'st1', active: true },
+          { id: 'ISP-103', name: 'জাহিদুল ইসলাম', phone: '01674-557799', area: 'রোড-৭, বাড়ি-৪', service: 'both', fee: 1000, staffId: 'st2', active: true },
+          { id: 'ISP-104', name: 'রাশেদ মাহমুদ', phone: '01722-668800', area: 'মসজিদ গলি', service: 'internet', fee: 500, staffId: 'st2', active: true },
+          { id: 'DSH-202', name: 'নূরুল আমিন', phone: '01825-779911', area: 'উত্তরপাড়া', service: 'dish', fee: 300, staffId: 'st2', active: true },
+          { id: 'ISP-105', name: 'ফারজানা আক্তার', phone: '01799-123123', area: 'রোড-২, বাড়ি-৮', service: 'both', fee: 900, staffId: 'st1', active: true },
+          { id: 'ISP-106', name: 'ইমরান হোসেন', phone: '01933-456456', area: 'দক্ষিণপাড়া', service: 'internet', fee: 700, staffId: 'st2', active: true }
+        ],
+        ispPayments: {
+          '2027-01': {
+            'ISP-101': { paid: true, amount: 800, date: '2027-01-05', staffId: 'st1', method: 'cash' },
+            'ISP-102': { paid: true, amount: 600, date: '2027-01-06', staffId: 'st1', method: 'bkash' },
+            'ISP-103': { paid: true, amount: 1000, date: '2027-01-07', staffId: 'st2', method: 'cash' },
+            'DSH-202': { paid: true, amount: 300, date: '2027-01-08', staffId: 'st2', method: 'cash' },
+            'ISP-105': { paid: true, amount: 900, date: '2027-01-10', staffId: 'st1', method: 'nagad' }
+          }
+        },
+        staffLedger: [
+          { id: 'sl1', date: '2027-01-09', staffId: 'st1', type: 'handover', amount: 1500, note: 'বিলের টাকা মালিককে জমা' },
+          { id: 'sl2', date: '2027-01-10', staffId: 'st1', type: 'expense', amount: 250, note: 'তার ও কানেক্টর খরচ' },
+          { id: 'sl3', date: '2027-01-11', staffId: 'st2', type: 'handover', amount: 1000, note: 'নগদ জমা' },
+          { id: 'sl4', date: '2027-01-12', staffId: 'st2', type: 'advance', amount: 500, note: 'বেতন থেকে অগ্রিম' }
+        ],
         isDemo: true
       };
     }
@@ -736,6 +793,10 @@
             goals: Array.isArray(p.goals) ? p.goals : [],
             dues: Array.isArray(p.dues) ? p.dues : [],
             orders: Array.isArray(p.orders) ? p.orders : [],
+            ispStaff: Array.isArray(p.ispStaff) && p.ispStaff.length ? p.ispStaff : [{ id: 'st1', name: 'রফিক (কালেক্টর ১)', phone: '', salary: 8000 }, { id: 'st2', name: 'করিম (কালেক্টর ২)', phone: '', salary: 7500 }],
+            ispCustomers: Array.isArray(p.ispCustomers) ? p.ispCustomers : [],
+            ispPayments: p.ispPayments && typeof p.ispPayments === 'object' ? p.ispPayments : {},
+            staffLedger: Array.isArray(p.staffLedger) ? p.staffLedger : [],
             isDemo: !!p.isDemo
           };
         }
@@ -761,6 +822,7 @@
       lang: 'bn', tab: 'dashboard', selectedMonth: '2027-01', selectedYear: '2027', privacy: false,
       txSearch: '', txTypeFilter: 'all', txCatFilter: 'all', reportMode: 'monthly', reportIncludeLedger: true,
       bizScope: 'month', bizSearch: '', bizStatusFilter: 'all', editingOrderId: '', invoiceOrderId: '',
+      ispSearch: '', ispServiceFilter: 'all', ispStaffFilter: 'all', ispPayFilter: 'all', editingIspId: '',
       simCuts: {}, modalType: 'expense',
       calc: { dpsMonthly: 5000, dpsYears: 5, dpsRate: 9.5, zakatCash: 250000, zakatGold: 0, zakatDebt: 20000, emiAmount: 500000, emiRate: 12, emiYears: 3 }
     };
@@ -1519,6 +1581,275 @@
       </div>`;
     }
 
+
+    function getIspStaff() {
+      if (!Array.isArray(state.ispStaff) || !state.ispStaff.length) {
+        state.ispStaff = [
+          { id: 'st1', name: 'রফিক (কালেক্টর ১)', phone: '', salary: 8000 },
+          { id: 'st2', name: 'করিম (কালেক্টর ২)', phone: '', salary: 7500 }
+        ];
+      }
+      return state.ispStaff;
+    }
+    const staffNameById = id => (getIspStaff().find(s => s.id === id) || {}).name || 'Staff';
+    const ispServiceLabel = svc => {
+      const bn = ui.lang === 'bn';
+      if (svc === 'dish') return bn ? 'ডিশ' : 'Dish';
+      if (svc === 'internet') return bn ? 'ইন্টারনেট' : 'Internet';
+      return bn ? 'ডিশ + ইন্টারনেট' : 'Both';
+    };
+    const ispServiceStyle = svc => {
+      if (svc === 'dish') return 'background:rgba(217,119,6,0.14); color:#d97706';
+      if (svc === 'internet') return 'background:rgba(2,132,199,0.14); color:#0284c7';
+      return 'background:rgba(124,58,237,0.14); color:#7c3aed';
+    };
+
+    function renderISP() {
+      const bn = ui.lang === 'bn';
+      const staff = getIspStaff();
+      const customers = Array.isArray(state.ispCustomers) ? state.ispCustomers : [];
+      const monthPays = (state.ispPayments && state.ispPayments[ui.selectedMonth]) || {};
+      const ledger = Array.isArray(state.staffLedger) ? state.staffLedger : [];
+
+      const totalBillable = customers.reduce((s, c) => s + (Number(c.fee) || 0), 0);
+      const collected = customers.reduce((s, c) => s + (monthPays[c.id]?.paid ? (Number(monthPays[c.id].amount) || Number(c.fee) || 0) : 0), 0);
+      const unpaidTotal = Math.max(0, totalBillable - collected);
+      const paidCount = customers.filter(c => monthPays[c.id]?.paid).length;
+      const collectRate = totalBillable > 0 ? (collected / totalBillable) * 100 : 0;
+
+      const staffStats = staff.map(st => {
+        const assigned = customers.filter(c => c.staffId === st.id);
+        const monthCol = customers.reduce((s, c) => {
+          const pay = monthPays[c.id];
+          return s + (pay?.paid && pay.staffId === st.id ? (Number(pay.amount) || Number(c.fee) || 0) : 0);
+        }, 0);
+        const stLedger = ledger.filter(l => l.staffId === st.id && (l.date || '').startsWith(ui.selectedMonth));
+        const handedOver = stLedger.filter(l => l.type === 'handover').reduce((s, l) => s + (Number(l.amount) || 0), 0);
+        const expenses = stLedger.filter(l => l.type === 'expense').reduce((s, l) => s + (Number(l.amount) || 0), 0);
+        const advances = stLedger.filter(l => l.type === 'advance' || l.type === 'salary').reduce((s, l) => s + (Number(l.amount) || 0), 0);
+        const inHand = monthCol - handedOver - expenses;
+        return { st, assignedCount: assigned.length, monthCol, handedOver, expenses, advances, inHand };
+      });
+      const totalInStaffHand = staffStats.reduce((s, x) => s + Math.max(0, x.inHand), 0);
+
+      const q = ui.ispSearch.trim().toLowerCase();
+      const filtered = customers.filter(c => {
+        const isPaid = !!monthPays[c.id]?.paid;
+        if (ui.ispServiceFilter !== 'all' && c.service !== ui.ispServiceFilter) return false;
+        if (ui.ispStaffFilter !== 'all' && c.staffId !== ui.ispStaffFilter) return false;
+        if (ui.ispPayFilter === 'paid' && !isPaid) return false;
+        if (ui.ispPayFilter === 'unpaid' && isPaid) return false;
+        if (q) {
+          const hay = `${c.id} ${c.name || ''} ${c.phone || ''} ${c.area || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const editing = ui.editingIspId ? customers.find(c => c.id === ui.editingIspId) : null;
+      const monthLedger = ledger.filter(l => (l.date || '').startsWith(ui.selectedMonth)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const ledgerLabel = tp => ({
+        handover: bn ? 'মালিককে জমা' : 'Handover',
+        advance: bn ? 'অগ্রিম / ঋণ' : 'Advance',
+        salary: bn ? 'বেতন' : 'Salary',
+        expense: bn ? 'ফিল্ড খরচ' : 'Field Expense'
+      }[tp] || tp);
+      const ledgerColor = tp => ({
+        handover: 'background:rgba(5,150,105,0.14); color:#059669',
+        advance: 'background:rgba(217,119,6,0.15); color:#d97706',
+        salary: 'background:rgba(79,70,229,0.14); color:#4f46e5',
+        expense: 'background:rgba(225,29,72,0.14); color:#e11d48'
+      }[tp] || '');
+
+      return `<div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold flex items-center gap-2"><span style="color:#0284c7">${ic('wifi', 'w-5 h-5')}</span>${bn ? 'ডিশ ও ইন্টারনেট বিলিং + স্টাফ হিসাব' : 'Dish & ISP Billing + Staff'}</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="syncIspToIncome()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-500/40 bg-[var(--card)] info-link text-xs font-bold">${ic('plusCircle', 'w-3.5 h-3.5')}${bn ? 'আদায়ে সিঙ্ক (+আয়)' : 'Sync Income'}</button>
+            <button onclick="exportIspCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-semibold">${ic('download', 'w-3.5 h-3.5')}CSV</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="rounded-2xl p-3.5 sm:p-4 kpi-savings card-lift space-y-1">
+            <div class="text-xs font-semibold kpi-sub">${bn ? 'মোট মাসিক বিল' : 'Total Billable'}</div>
+            <div class="text-lg sm:text-xl font-extrabold tabular-nums sensitive">${fmtMoney(totalBillable)}</div>
+            <div class="text-xs kpi-sub tabular-nums">${customers.length} ${bn ? 'গ্রাহক' : 'lines'}</div>
+          </div>
+          <div class="rounded-2xl p-3.5 sm:p-4 kpi-income card-lift space-y-1">
+            <div class="text-xs font-semibold kpi-sub">${bn ? 'আদায় হয়েছে' : 'Collected'}</div>
+            <div class="text-lg sm:text-xl font-extrabold tabular-nums sensitive">${fmtMoney(collected)}</div>
+            <div class="text-xs kpi-sub tabular-nums">${paidCount}/${customers.length} · ${collectRate.toFixed(0)}%</div>
+          </div>
+          <div class="rounded-2xl p-3.5 sm:p-4 kpi-expense card-lift space-y-1">
+            <div class="text-xs font-semibold kpi-sub">${bn ? 'বিল বাকি আছে' : 'Unpaid Due'}</div>
+            <div class="text-lg sm:text-xl font-extrabold tabular-nums sensitive">${fmtMoney(unpaidTotal)}</div>
+            <div class="text-xs kpi-sub tabular-nums">${customers.length - paidCount} ${bn ? 'জন বাকি' : 'unpaid'}</div>
+          </div>
+          <div class="rounded-2xl p-3.5 sm:p-4 kpi-highest card-lift space-y-1">
+            <div class="text-xs font-semibold kpi-sub">${bn ? 'স্টাফের কাছে জমা' : 'With Staff'}</div>
+            <div class="text-lg sm:text-xl font-extrabold tabular-nums sensitive">${fmtMoney(totalInStaffHand)}</div>
+            <div class="text-xs kpi-sub">${bn ? 'মালিককে দিতে বাকি' : 'To handover'}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${staffStats.map(x => `
+            <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white" style="background:linear-gradient(135deg,#0284c7,#4f46e5)">${ic('users', 'w-5 h-5')}</span>
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold truncate">${x.st.name}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${x.assignedCount} ${bn ? 'লাইন' : 'lines'}${x.st.phone ? ' · ' + x.st.phone : ''}</div>
+                  </div>
+                </div>
+                <button onclick="renameIspStaff('${x.st.id}')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[11px] font-bold hover:border-emerald-500">${bn ? 'নাম এডিট' : 'Rename'}</button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <div class="rounded-xl bg-[var(--background)] p-2.5"><div class="text-[11px] text-[var(--muted-foreground)]">${bn ? 'সংগ্রহ' : 'Collected'}</div><div class="font-extrabold tabular-nums sensitive" style="color:#059669">${fmtMoney(x.monthCol)}</div></div>
+                <div class="rounded-xl bg-[var(--background)] p-2.5"><div class="text-[11px] text-[var(--muted-foreground)]">${bn ? 'জমা দিয়েছে' : 'Handover'}</div><div class="font-extrabold tabular-nums sensitive" style="color:#0284c7">${fmtMoney(x.handedOver)}</div></div>
+                <div class="rounded-xl bg-[var(--background)] p-2.5"><div class="text-[11px] text-[var(--muted-foreground)]">${bn ? 'খরচ/অগ্রিম' : 'Exp/Adv'}</div><div class="font-extrabold tabular-nums sensitive" style="color:#d97706">${fmtMoney(x.expenses + x.advances)}</div></div>
+                <div class="rounded-xl bg-[var(--background)] p-2.5"><div class="text-[11px] text-[var(--muted-foreground)]">${bn ? 'হাতে বাকি' : 'In Hand'}</div><div class="font-extrabold tabular-nums sensitive" style="color:${x.inHand > 0 ? '#e11d48' : '#059669'}">${fmtMoney(x.inHand)}</div></div>
+              </div>
+            </section>`).join('')}
+        </div>
+
+        <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-5 space-y-3">
+          <h3 class="text-sm font-extrabold flex items-center gap-1.5">${ic('wallet', 'w-4 h-4')}${bn ? 'স্টাফের সাথে লেনদেন (জমা / বেতন / অগ্রিম / খরচ)' : 'Staff Ledger Entry'}</h3>
+          <form id="staff-ledger-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 text-xs">
+            <select id="sl-staff" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-semibold">
+              ${staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+            </select>
+            <select id="sl-type" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <option value="handover">${bn ? 'মালিককে জমা (Handover)' : 'Cash Handover'}</option>
+              <option value="salary">${bn ? 'বেতন প্রদান (Salary)' : 'Salary Paid'}</option>
+              <option value="advance">${bn ? 'অগ্রিম / ঋণ (Advance)' : 'Advance'}</option>
+              <option value="expense">${bn ? 'ফিল্ড / তার খরচ (Expense)' : 'Field Expense'}</option>
+            </select>
+            <input id="sl-amount" type="number" min="1" required placeholder="${bn ? 'টাকা (৳)' : 'Amount (৳)'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums font-bold" />
+            <input id="sl-date" type="date" required value="${ui.selectedMonth === new Date().toISOString().slice(0, 7) ? new Date().toISOString().slice(0, 10) : ui.selectedMonth + '-01'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 tabular-nums" />
+            <input id="sl-note" placeholder="${bn ? 'বিবরণ / নোট' : 'Note'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2" />
+            <button type="submit" class="px-4 py-2 rounded-xl btn-primary-grad font-bold">${bn ? 'হিসাবে যোগ' : 'Add'}</button>
+          </form>
+          ${monthLedger.length ? `<div class="space-y-1.5 pt-1">
+            ${monthLedger.map(l => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="${ledgerColor(l.type)}">${ledgerLabel(l.type)}</span>
+                <span class="font-bold">${staffNameById(l.staffId)}</span>
+                <span class="text-[var(--muted-foreground)]">${l.note || '—'}</span>
+                <span class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${l.date}</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="font-extrabold tabular-nums sensitive">${fmtMoney(l.amount)}</span>
+                <button onclick="deleteStaffLedger('${l.id}')" class="danger-link">${ic('trash', 'w-3.5 h-3.5')}</button>
+              </div>
+            </div>`).join('')}
+          </div>` : ''}
+        </section>
+
+        <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-5 space-y-3">
+          <h3 class="text-sm font-extrabold flex items-center gap-1.5">${ic(editing ? 'edit' : 'plusCircle', 'w-4 h-4')}${editing ? (bn ? `গ্রাহক এডিট (#${editing.id})` : `Edit Line (#${editing.id})`) : (bn ? 'নতুন ডিশ/ইন্টারনেট গ্রাহক যোগ করুন' : 'Add New Subscriber')}</h3>
+          <form id="isp-cust-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+            <input id="isp-id" value="${editing ? editing.id : ''}" placeholder="${bn ? 'আইডি (যেমন ISP-107)' : 'Line ID (e.g. ISP-107)'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-semibold" />
+            <input id="isp-name" required value="${editing ? (editing.name || '').replace(/"/g, '&quot;') : ''}" placeholder="${bn ? 'গ্রাহকের নাম *' : 'Customer Name *'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-medium" />
+            <input id="isp-phone" value="${editing ? (editing.phone || '').replace(/"/g, '&quot;') : ''}" placeholder="${bn ? 'মোবাইল নম্বর' : 'Phone'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums" />
+            <input id="isp-area" value="${editing ? (editing.area || '').replace(/"/g, '&quot;') : ''}" placeholder="${bn ? 'এলাকা / রোড / বাড়ি' : 'Area / Road / House'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2" />
+            <select id="isp-service" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <option value="both" ${(editing ? editing.service : 'both') === 'both' ? 'selected' : ''}>${bn ? 'ডিশ + ইন্টারনেট' : 'Dish + Internet'}</option>
+              <option value="internet" ${(editing && editing.service === 'internet') ? 'selected' : ''}>${bn ? 'শুধু ইন্টারনেট' : 'Internet Only'}</option>
+              <option value="dish" ${(editing && editing.service === 'dish') ? 'selected' : ''}>${bn ? 'শুধু ডিশ' : 'Dish Only'}</option>
+            </select>
+            <input id="isp-fee" type="number" min="1" required value="${editing ? editing.fee : ''}" placeholder="${bn ? 'মাসিক বিল (৳) *' : 'Monthly Fee (৳) *'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums font-bold" />
+            <select id="isp-staff" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              ${staff.map(s => `<option value="${s.id}" ${(editing ? editing.staffId : 'st1') === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+            </select>
+            <div class="flex gap-2">
+              ${editing ? `<button type="button" onclick="cancelEditIsp()" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] font-semibold">${t().cancel}</button>` : ''}
+              <button type="submit" class="flex-1 px-4 py-2 rounded-xl btn-primary-grad font-bold">${editing ? (bn ? 'আপডেট' : 'Update') : (bn ? 'যোগ করুন' : 'Add Line')}</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+            <input id="isp-search" type="text" value="${ui.ispSearch.replace(/"/g, '&quot;')}" placeholder="${bn ? 'নাম, আইডি, ফোন বা এলাকা...' : 'Search name, ID, area...'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2" />
+            <select id="isp-service-filter" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <option value="all" ${ui.ispServiceFilter === 'all' ? 'selected' : ''}>${bn ? 'সব সার্ভিস' : 'All Services'}</option>
+              <option value="both" ${ui.ispServiceFilter === 'both' ? 'selected' : ''}>${bn ? 'ডিশ + ইন্টারনেট' : 'Both'}</option>
+              <option value="internet" ${ui.ispServiceFilter === 'internet' ? 'selected' : ''}>${bn ? 'ইন্টারনেট' : 'Internet'}</option>
+              <option value="dish" ${ui.ispServiceFilter === 'dish' ? 'selected' : ''}>${bn ? 'ডিশ' : 'Dish'}</option>
+            </select>
+            <select id="isp-staff-filter" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <option value="all" ${ui.ispStaffFilter === 'all' ? 'selected' : ''}>${bn ? 'সব স্টাফ' : 'All Staff'}</option>
+              ${staff.map(s => `<option value="${s.id}" ${ui.ispStaffFilter === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+            </select>
+            <select id="isp-pay-filter" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <option value="all" ${ui.ispPayFilter === 'all' ? 'selected' : ''}>${bn ? 'সব বিল' : 'All Bills'}</option>
+              <option value="unpaid" ${ui.ispPayFilter === 'unpaid' ? 'selected' : ''}>${bn ? 'শুধু বাকি (Unpaid)' : 'Unpaid Only'}</option>
+              <option value="paid" ${ui.ispPayFilter === 'paid' ? 'selected' : ''}>${bn ? 'পরিশোধিত (Paid)' : 'Paid Only'}</option>
+            </select>
+          </div>
+
+          <div class="md:hidden space-y-2.5">
+            ${filtered.length ? filtered.map(c => {
+              const pay = monthPays[c.id], isPaid = !!pay?.paid;
+              return `<div class="mobile-card-row space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold truncate">${c.name} <span class="text-xs font-semibold text-[var(--muted-foreground)]">#${c.id}</span></div>
+                    <div class="text-xs text-[var(--muted-foreground)] truncate">${c.area || ''}${c.phone ? ` · <a href="tel:${c.phone}" class="accent-link tabular-nums">${c.phone}</a>` : ''}</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-sm font-extrabold tabular-nums sensitive">${fmtMoney(c.fee)}</div>
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold" style="${ispServiceStyle(c.service)}">${ispServiceLabel(c.service)}</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
+                  <span class="text-[var(--muted-foreground)] truncate">${staffNameById(c.staffId)}${isPaid ? ' · ' + methodName(pay.method) : ''}</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="toggleIspPay('${c.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="${isPaid ? 'background:rgba(5,150,105,0.14); color:#059669' : 'background:linear-gradient(135deg,#059669,#0d9488); color:#fff'}">${isPaid ? (bn ? '✓ পরিশোধিত' : '✓ Paid') : (bn ? 'বিল তুলুন' : 'Collect')}</button>
+                    <button onclick="editIspCustomer('${c.id}')" class="info-link p-1">${ic('edit', 'w-4 h-4')}</button>
+                    <button onclick="deleteIspCustomer('${c.id}')" class="danger-link p-1">${ic('trash', 'w-4 h-4')}</button>
+                  </div>
+                </div>
+              </div>`;
+            }).join('') : `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">${bn ? 'কোনো গ্রাহক পাওয়া যায়নি।' : 'No subscribers found.'}</div>`}
+          </div>
+
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                <th class="px-3 py-2">${bn ? 'আইডি' : 'ID'}</th>
+                <th class="px-3 py-2">${bn ? 'গ্রাহক' : 'Customer'}</th>
+                <th class="px-3 py-2">${bn ? 'এলাকা' : 'Area'}</th>
+                <th class="px-3 py-2">${bn ? 'সার্ভিস' : 'Service'}</th>
+                <th class="px-3 py-2">${bn ? 'কালেক্টর' : 'Staff'}</th>
+                <th class="px-3 py-2 text-right">${bn ? 'বিল' : 'Fee'}</th>
+                <th class="px-3 py-2 text-right">${bn ? 'অ্যাকশন' : 'Status / Action'}</th>
+              </tr></thead>
+              <tbody>${filtered.length ? filtered.map(c => {
+                const pay = monthPays[c.id], isPaid = !!pay?.paid;
+                return `<tr class="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--background)]/60 text-xs">
+                  <td class="px-3 py-2.5 font-extrabold tabular-nums whitespace-nowrap">#${c.id}</td>
+                  <td class="px-3 py-2.5"><div class="font-bold">${c.name}</div>${c.phone ? `<a href="tel:${c.phone}" class="text-[11px] accent-link tabular-nums hover:underline">${c.phone}</a>` : ''}</td>
+                  <td class="px-3 py-2.5 text-[var(--muted-foreground)]">${c.area || '—'}</td>
+                  <td class="px-3 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="${ispServiceStyle(c.service)}">${ispServiceLabel(c.service)}</span></td>
+                  <td class="px-3 py-2.5 whitespace-nowrap font-semibold">${staffNameById(c.staffId)}</td>
+                  <td class="px-3 py-2.5 text-right tabular-nums font-extrabold sensitive">${fmtMoney(c.fee)}</td>
+                  <td class="px-3 py-2.5 text-right whitespace-nowrap space-x-2">
+                    <button onclick="toggleIspPay('${c.id}')" class="px-3 py-1 rounded-lg text-[11px] font-bold" style="${isPaid ? 'background:rgba(5,150,105,0.14); color:#059669' : 'background:linear-gradient(135deg,#059669,#0d9488); color:#fff'}">${isPaid ? (bn ? '✓ পরিশোধিত' : '✓ Paid') : (bn ? 'বিল তুলুন' : 'Collect')}</button>
+                    <button onclick="editIspCustomer('${c.id}')" class="inline-flex items-center info-link">${ic('edit', 'w-3.5 h-3.5')}</button>
+                    <button onclick="deleteIspCustomer('${c.id}')" class="inline-flex items-center danger-link">${ic('trash', 'w-3.5 h-3.5')}</button>
+                  </td>
+                </tr>`;
+              }).join('') : `<tr><td colspan="7" class="py-8 text-center text-xs text-[var(--muted-foreground)]">${bn ? 'কোনো গ্রাহক পাওয়া যায়নি।' : 'No subscribers found.'}</td></tr>`}</tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+    }
+
     function renderYearly() {
       const yr = ui.selectedYear, ys = computeYearStats(yr);
       const years = [...new Set(['2026', '2027', ...state.entries.map(e => (e.date || '').slice(0, 4)).filter(Boolean)])].sort().reverse();
@@ -1820,7 +2151,20 @@
       const ibm = document.getElementById('install-btn-mobile'); if (ibm) ibm.innerHTML = ic('download', 'w-4 h-4');
       const ilbl = document.getElementById('lbl-install-btn'); if (ilbl) ilbl.textContent = ui.lang === 'bn' ? 'অ্যাপ ডাউনলোড' : 'Get App';
       document.getElementById('add-btn-icon').innerHTML = ic('plus', 'w-4 h-4');
-      document.getElementById('fab-add-btn').innerHTML = ic('plus', 'w-6 h-6');
+      const mAdd = document.getElementById('mnav-add-btn'); if (mAdd) mAdd.innerHTML = ic('plus', 'w-5 h-5');
+      const mLabels = {
+        dashboard: ui.lang === 'bn' ? 'হোম' : 'Home',
+        transactions: ui.lang === 'bn' ? 'লেনদেন' : 'Txns',
+        isp: ui.lang === 'bn' ? 'ডিশ/ISP' : 'ISP',
+        business: ui.lang === 'bn' ? 'ব্যবসা' : 'Biz'
+      };
+      document.querySelectorAll('.mtab-btn').forEach(btn => {
+        const k = btn.dataset.mtab, meta = TAB_META.find(x => x.key === k) || { icon: 'box' };
+        const active = k === ui.tab;
+        btn.innerHTML = `${ic(meta.icon, 'w-4 h-4')}<span>${mLabels[k] || k}</span>`;
+        btn.style.color = active ? 'var(--primary)' : 'var(--muted-foreground)';
+        btn.style.background = active ? 'color-mix(in srgb, var(--primary) 12%, transparent)' : 'transparent';
+      });
       document.getElementById('close-modal-btn').innerHTML = ic('x', 'w-5 h-5');
       document.getElementById('footer-note').textContent = t().footerNote;
       document.getElementById('footer-share-btn').textContent = t().shareBtn;
@@ -1848,6 +2192,7 @@
       else if (ui.tab === 'goals') c.innerHTML = renderGoals();
       else if (ui.tab === 'dues') c.innerHTML = renderDues();
       else if (ui.tab === 'business') c.innerHTML = renderBusiness();
+      else if (ui.tab === 'isp') c.innerHTML = renderISP();
       else if (ui.tab === 'yearly') c.innerHTML = renderYearly();
       else if (ui.tab === 'savings') c.innerHTML = renderSavings();
       else if (ui.tab === 'tools') c.innerHTML = renderTools();
@@ -1863,6 +2208,48 @@
       bind('tx-cat-filter', 'change', e => { ui.txCatFilter = e.target.value; render(); });
       bind('biz-search', 'input', e => { ui.bizSearch = e.target.value; render(); });
       bind('biz-status-filter', 'change', e => { ui.bizStatusFilter = e.target.value; render(); });
+      bind('isp-search', 'input', e => { ui.ispSearch = e.target.value; render(); });
+      bind('isp-service-filter', 'change', e => { ui.ispServiceFilter = e.target.value; render(); });
+      bind('isp-staff-filter', 'change', e => { ui.ispStaffFilter = e.target.value; render(); });
+      bind('isp-pay-filter', 'change', e => { ui.ispPayFilter = e.target.value; render(); });
+      bind('staff-ledger-form', 'submit', e => {
+        e.preventDefault();
+        if (!Array.isArray(state.staffLedger)) state.staffLedger = [];
+        state.staffLedger.unshift({
+          id: 'sl_' + Date.now(),
+          staffId: document.getElementById('sl-staff').value,
+          type: document.getElementById('sl-type').value,
+          amount: Number(document.getElementById('sl-amount').value) || 0,
+          date: document.getElementById('sl-date').value,
+          note: document.getElementById('sl-note').value.trim()
+        });
+        state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
+      });
+      bind('isp-cust-form', 'submit', e => {
+        e.preventDefault();
+        if (!Array.isArray(state.ispCustomers)) state.ispCustomers = [];
+        const rawId = document.getElementById('isp-id').value.trim();
+        const svc = document.getElementById('isp-service').value;
+        const autoId = (svc === 'dish' ? 'DSH-' : 'ISP-') + (101 + state.ispCustomers.length);
+        const cust = {
+          id: ui.editingIspId || rawId || autoId,
+          name: document.getElementById('isp-name').value.trim(),
+          phone: document.getElementById('isp-phone').value.trim(),
+          area: document.getElementById('isp-area').value.trim(),
+          service: svc,
+          fee: Number(document.getElementById('isp-fee').value) || 0,
+          staffId: document.getElementById('isp-staff').value,
+          active: true
+        };
+        if (ui.editingIspId) {
+          const idx = state.ispCustomers.findIndex(x => x.id === ui.editingIspId);
+          if (idx >= 0) state.ispCustomers[idx] = cust;
+          ui.editingIspId = '';
+        } else {
+          state.ispCustomers.unshift(cust);
+        }
+        state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
+      });
       bind('year-selector', 'change', e => { ui.selectedYear = e.target.value; render(); });
       bind('toggle-ledger', 'change', e => { ui.reportIncludeLedger = e.target.checked; render(); });
       bind('import-json-input', 'change', handleImportJSON);
@@ -2004,6 +2391,68 @@
       showToast(t().deletedMsg, () => { state.orders = prev; saveState(state); });
       render();
     };
+
+    window.toggleIspPay = custId => {
+      if (!state.ispPayments) state.ispPayments = {};
+      if (!state.ispPayments[ui.selectedMonth]) state.ispPayments[ui.selectedMonth] = {};
+      const cust = (state.ispCustomers || []).find(c => c.id === custId);
+      if (!cust) return;
+      const cur = state.ispPayments[ui.selectedMonth][custId];
+      if (cur && cur.paid) {
+        delete state.ispPayments[ui.selectedMonth][custId];
+      } else {
+        state.ispPayments[ui.selectedMonth][custId] = {
+          paid: true,
+          amount: Number(cust.fee) || 0,
+          date: new Date().toISOString().slice(0, 10),
+          staffId: cust.staffId || 'st1',
+          method: 'cash'
+        };
+      }
+      state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
+    };
+    window.editIspCustomer = id => { ui.editingIspId = id; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    window.cancelEditIsp = () => { ui.editingIspId = ''; render(); };
+    window.deleteIspCustomer = id => {
+      const prev = [...(state.ispCustomers || [])];
+      state.ispCustomers = prev.filter(c => c.id !== id);
+      saveState(state); showToast(t().deletedMsg, () => { state.ispCustomers = prev; saveState(state); }); render();
+    };
+    window.renameIspStaff = id => {
+      const st = getIspStaff().find(s => s.id === id);
+      if (!st) return;
+      const nn = prompt(ui.lang === 'bn' ? 'স্টাফের নতুন নাম লিখুন:' : 'Enter collector staff name:', st.name);
+      if (nn && nn.trim()) { st.name = nn.trim(); saveState(state); showToast(t().savedMsg); render(); }
+    };
+    window.deleteStaffLedger = id => {
+      const prev = [...(state.staffLedger || [])];
+      state.staffLedger = prev.filter(l => l.id !== id);
+      saveState(state); showToast(t().deletedMsg, () => { state.staffLedger = prev; saveState(state); }); render();
+    };
+    window.syncIspToIncome = () => {
+      const monthPays = (state.ispPayments && state.ispPayments[ui.selectedMonth]) || {};
+      const collected = (state.ispCustomers || []).reduce((s, c) => s + (monthPays[c.id]?.paid ? (Number(monthPays[c.id].amount) || Number(c.fee) || 0) : 0), 0);
+      if (collected <= 0) { showToast(ui.lang === 'bn' ? 'এই মাসে কোনো বিল আদায় হয়নি!' : 'No bills collected this month.'); return; }
+      state.entries.push({
+        id: 'tx_isp_' + Date.now(),
+        date: ui.selectedMonth + '-28',
+        type: 'income',
+        category: 'business',
+        amount: collected,
+        method: 'cash',
+        note: `Dish & ISP Bill Collection (${ui.selectedMonth})`
+      });
+      state.isDemo = false; saveState(state);
+      showToast(ui.lang === 'bn' ? `${fmtMoney(collected)} মূল আয়ে যোগ হয়েছে!` : `${fmtMoney(collected)} synced to income!`);
+      render();
+    };
+    window.exportIspCSV = () => {
+      const monthPays = (state.ispPayments && state.ispPayments[ui.selectedMonth]) || {};
+      const lines = ['id,name,phone,area,service,fee,staff,status',
+        ...(state.ispCustomers || []).map(c => `${c.id},"${String(c.name || '').replace(/"/g, '""')}",${c.phone || ''},"${String(c.area || '').replace(/"/g, '""')}",${c.service},${c.fee},"${staffNameById(c.staffId)}",${monthPays[c.id]?.paid ? 'PAID' : 'UNPAID'}`)];
+      dl(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), `takatrack-isp-${ui.selectedMonth}.csv`);
+    };
+
     window.exportOrdersCSV = () => {
       const list = Array.isArray(state.orders) ? state.orders : [];
       const lines = ['id,date,customer,phone,product,qty,amount,cost,delivery,paid,due,profit,status,method,note',
@@ -2019,11 +2468,11 @@
     window.exportJSON = () => dl(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), `takatrack-backup-${new Date().toISOString().slice(0, 10)}.json`);
     function handleImportJSON(e) {
       const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
-      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.entries)) { state = { profileName: p.profileName || 'Personal Account', bizName: p.bizName || 'My Shop', entries: p.entries, budgets: p.budgets || {}, goals: p.goals || [], dues: p.dues || [], orders: Array.isArray(p.orders) ? p.orders : [], isDemo: false }; saveState(state); showToast(t().backupLoaded); render(); } } catch (err) {} };
+      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.entries)) { state = { profileName: p.profileName || 'Personal Account', bizName: p.bizName || 'My Shop', entries: p.entries, budgets: p.budgets || {}, goals: p.goals || [], dues: p.dues || [], orders: Array.isArray(p.orders) ? p.orders : [], ispStaff: Array.isArray(p.ispStaff) ? p.ispStaff : getIspStaff(), ispCustomers: Array.isArray(p.ispCustomers) ? p.ispCustomers : [], ispPayments: p.ispPayments || {}, staffLedger: Array.isArray(p.staffLedger) ? p.staffLedger : [], isDemo: false }; saveState(state); showToast(t().backupLoaded); render(); } } catch (err) {} };
       r.readAsText(f);
     }
     window.loadDemoData = () => { state = createDemoState(); saveState(state); ui.selectedMonth = '2027-01'; ui.selectedYear = '2027'; showToast(t().savedMsg); render(); };
-    window.clearAllData = () => { if (!confirm(t().confirmClear)) return; state = { profileName: state.profileName || 'Personal Account', bizName: state.bizName || 'My Shop', entries: [], budgets: {}, goals: [], dues: [], orders: [], isDemo: false }; saveState(state); ui.simCuts = {}; ui.editingOrderId = ''; ui.invoiceOrderId = ''; showToast(t().deletedMsg); render(); };
+    window.clearAllData = () => { if (!confirm(t().confirmClear)) return; state = { profileName: state.profileName || 'Personal Account', bizName: state.bizName || 'My Shop', entries: [], budgets: {}, goals: [], dues: [], orders: [], ispStaff: getIspStaff(), ispCustomers: [], ispPayments: {}, staffLedger: [], isDemo: false }; saveState(state); ui.simCuts = {}; ui.editingIspId = ''; ui.editingOrderId = ''; ui.invoiceOrderId = ''; showToast(t().deletedMsg); render(); };
 
     function populateModalCategories(type, selId) {
       const sel = document.getElementById('entry-category'), chips = document.getElementById('category-chips'), list = CATEGORIES[type];
@@ -2093,6 +2542,8 @@
     document.getElementById('type-expense-btn').addEventListener('click', () => setModalType('expense'));
     document.getElementById('type-income-btn').addEventListener('click', () => setModalType('income'));
     document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.querySelectorAll('.mtab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.mtab)));
+    const mnavAdd = document.getElementById('mnav-add-btn'); if (mnavAdd) mnavAdd.addEventListener('click', openAddModal);
     document.getElementById('entry-modal').addEventListener('click', e => { if (e.target.id === 'entry-modal') closeModal(); });
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openAddModal(); }
