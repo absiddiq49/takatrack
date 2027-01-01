@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>টাকাখাতা (TakaKhata) — মাসিক ও বার্ষিক আয়-ব্যয়, বাকি খাতা ও সেভিংস ম্যানেজার BD</title>
+  <meta name="description" content="টাকাখাতা (TakaKhata) — বাংলাদেশের জন্য আধুনিক ব্যক্তিগত ও পারিবারিক মাসিক/বার্ষিক আয়-ব্যয় হিসাব, বাকি খাতা (দেনা-পাওনা), DPS ও সেভিংস লক্ষ্য, যাকাত ও EMI ক্যালকুলেটর এবং প্রিন্টেবল রিপোর্ট অ্যাপ।" />
+  <meta name="keywords" content="TakaKhata, টাকাখাতা, expense tracker Bangladesh, masik hisab, takar hisab, baki khata app, monthly budget BD, savings calculator Bangladesh, DPS calculator BD, zakat calculator bangla, personal finance Bangladesh" />
+  <meta name="author" content="TakaKhata BD" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="টাকাখাতা (TakaKhata) — Smart Personal Finance & Savings Tracker BD" />
+  <meta property="og:description" content="সহজেই মাসিক ও বার্ষিক হিসাব রাখুন, বাকি খাতা ম্যানেজ করুন, কোন খাতে খরচ কমালে বেশি সেভিংস হবে জানুন এবং A4 রিপোর্ট প্রিন্ট করুন।" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bn_BD" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="টাকাখাতা (TakaKhata) — Bangladesh Personal Finance App" />
+  <meta name="twitter:description" content="Track monthly & yearly expenses, bKash/Nagad/Rocket/Bank wallets, loans/dues, DPS goals, Zakat & printable reports." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='50%25' stop-color='%230891b2'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M16 44L27 33L34 39L48 22' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M40 22H48V30' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='22' cy='21' r='6.5' fill='%23fde047'/%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#059669" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { font-family: "Plus Jakarta Sans", "Hind Siliguri", system-ui, -apple-system, sans-serif; }
+    select, option { background-color: var(--card); color: var(--foreground); }
+    input::placeholder { color: var(--muted-foreground); opacity: 0.72; }
+    .accent-link { color: var(--primary); }
+    .danger-link { color: var(--error); }
+    .info-link { color: #4f46e5; }
+    body[data-theme="dark"] .info-link { color: #818cf8; }
+    body[data-theme="light"] {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 42%),
+        radial-gradient(at 100% 0%, rgba(79, 70, 229, 0.07) 0px, transparent 40%),
+        radial-gradient(at 50% 100%, rgba(14, 165, 233, 0.06) 0px, transparent 45%);
+      background-attachment: fixed;
+    }
+    body[data-theme="mint"] {
+      background-image:
+        radial-gradient(at 10% 0%, rgba(5, 150, 105, 0.12) 0px, transparent 45%),
+        radial-gradient(at 90% 10%, rgba(20, 184, 166, 0.10) 0px, transparent 42%);
+      background-attachment: fixed;
+    }
+    body[data-theme="sunset"] {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(251, 146, 60, 0.14) 0px, transparent 45%),
+        radial-gradient(at 100% 10%, rgba(244, 63, 94, 0.08) 0px, transparent 42%);
+      background-attachment: fixed;
+    }
+    body[data-theme="royal"] {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 45%),
+        radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.10) 0px, transparent 42%);
+      background-attachment: fixed;
+    }
+    body[data-theme="dark"] {
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.12) 0px, transparent 40%),
+        radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 42%);
+      background-attachment: fixed;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .privacy-blur .sensitive { filter: blur(8px); user-select: none; transition: filter 0.2s ease; }
+    .sensitive { transition: filter 0.2s ease; }
+    .card-lift { transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease; }
+    .card-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.22); }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .logo-grad { background: linear-gradient(135deg, #059669 0%, #0891b2 55%, #4f46e5 100%); }
+    .tab-active { background: linear-gradient(135deg, #059669 0%, #0891b2 100%); color: #ffffff !important; box-shadow: 0 6px 16px -6px rgba(8, 145, 178, 0.55); }
+    .btn-primary-grad { background: linear-gradient(135deg, #059669 0%, #0d9488 55%, #0284c7 100%); color: #ffffff !important; box-shadow: 0 6px 16px -6px rgba(5, 150, 105, 0.5); }
+    .btn-primary-grad:hover { opacity: 0.93; transform: translateY(-1px); }
+
+    .kpi-income {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -10px rgba(5, 150, 105, 0.55);
+    }
+    .kpi-expense {
+      background: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -10px rgba(225, 29, 72, 0.5);
+    }
+    .kpi-savings {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -10px rgba(79, 70, 229, 0.55);
+    }
+    .kpi-highest {
+      background: linear-gradient(135deg, #d97706 0%, #ea580c 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px -10px rgba(217, 119, 6, 0.5);
+    }
+    .kpi-sub { color: rgba(255, 255, 255, 0.88); }
+    .kpi-chip { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(4px); color: #ffffff; }
+
+    .hero-soft {
+      background: linear-gradient(135deg, rgba(16,185,129,0.14) 0%, rgba(14,165,233,0.10) 50%, rgba(139,92,246,0.10) 100%);
+      border-color: rgba(16, 185, 129, 0.32);
+    }
+    .surface-tint {
+      background: linear-gradient(180deg, rgba(99,102,241,0.04) 0%, rgba(16,185,129,0.03) 100%);
+    }
+
+    /* Switchable Themes (default: crisp bright light mode) */
+    body[data-theme="light"] {
+      --background: #f3f6fb;
+      --card: #ffffff;
+      --secondary: #e8eef7;
+      --border: #dfe7f2;
+      --foreground: #0f172a;
+      --muted-foreground: #52627a;
+      --primary: #059669;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #e11d48;
+    }
+    body[data-theme="mint"] {
+      --background: #ecfdf5;
+      --card: #ffffff;
+      --secondary: #d1fae5;
+      --border: #b7eed5;
+      --foreground: #064e3b;
+      --muted-foreground: #2e6b58;
+      --primary: #047857;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #e11d48;
+    }
+    body[data-theme="sunset"] {
+      --background: #fff7ed;
+      --card: #ffffff;
+      --secondary: #ffedd5;
+      --border: #fed7aa;
+      --foreground: #431407;
+      --muted-foreground: #7c4a2d;
+      --primary: #ea580c;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #e11d48;
+    }
+    body[data-theme="royal"] {
+      --background: #f5f3ff;
+      --card: #ffffff;
+      --secondary: #ede9fe;
+      --border: #ddd6fe;
+      --foreground: #1e1b4b;
+      --muted-foreground: #5b5485;
+      --primary: #4f46e5;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #e11d48;
+    }
+    body[data-theme="dark"] {
+      --background: #0b1120;
+      --card: #111827;
+      --secondary: #1e293b;
+      --border: #263349;
+      --foreground: #f8fafc;
+      --muted-foreground: #94a3b8;
+      --primary: #10b981;
+      --primary-foreground: #052e16;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #fb7185;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      transition: background-color 0.22s ease, color 0.22s ease;
+    }
+    body:not([data-theme="dark"]) .surface-card {
+      box-shadow: 0 2px 12px -4px rgba(15, 23, 42, 0.06);
+    }
+    .header-glass {
+      background: color-mix(in srgb, var(--background) 88%, transparent);
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #111827 !important; margin: 0 !important; padding: 0 !important; }
+      .privacy-blur .sensitive { filter: none !important; }
+      .no-print { display: none !important; }
+      .print-surface { background: #ffffff !important; color: #111827 !important; border: 1px solid #d1d5db !important; box-shadow: none !important; }
+      .print-muted { color: #4b5563 !important; }
+      .print-table th, .print-table td { border-color: #d1d5db !important; color: #111827 !important; }
+    }
+  </style>
+</head>
+<body data-theme="light" class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-3 sm:py-5 space-y-4 sm:space-y-5">
+
+    <!-- Sticky Glass Header -->
+    <header class="no-print sticky top-0 z-30 -mx-3 sm:-mx-5 lg:-mx-6 px-3 sm:px-5 lg:px-6 py-3 header-glass backdrop-blur-md border-b border-[var(--border)]">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <!-- Brand -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-2xl logo-grad shadow-md flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none">
+                <path d="M8 29L16 21L21.5 25.5L32 13" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M25.5 13H32V19.5" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="13.5" cy="12" r="4.8" fill="#fde047"/>
+                <text x="13.5" y="14.7" text-anchor="middle" fill="#064e3b" font-size="7.2" font-weight="900">৳</text>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate" id="brand-title">টাকাখাতা</h1>
+                <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold text-white logo-grad">PRO</span>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] truncate" id="brand-subtitle">স্মার্ট ব্যক্তিগত ও পারিবারিক ফাইন্যান্স ম্যানেজার</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 lg:hidden">
+            <button id="theme-toggle-mobile" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center justify-center" title="Switch Theme"></button>
+            <button id="privacy-toggle-mobile" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center justify-center" title="Privacy Mode"></button>
+            <button id="lang-toggle-mobile" class="px-2.5 h-9 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold">EN</button>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-xs">
+            <button id="prev-month" title="Previous Month" class="px-2.5 py-2 hover:bg-[var(--secondary)] flex items-center"></button>
+            <input id="month-picker" type="month" class="bg-transparent text-xs sm:text-sm font-bold px-1.5 py-1.5 focus:outline-none text-[var(--foreground)] tabular-nums" />
+            <button id="next-month" title="Next Month" class="px-2.5 py-2 hover:bg-[var(--secondary)] flex items-center"></button>
+          </div>
+          <button id="theme-toggle" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold" title="Change Theme">
+            <span id="theme-icon" class="flex items-center"></span>
+            <span id="theme-lbl">লাইট</span>
+          </button>
+          <button id="privacy-toggle" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold">
+            <span id="privacy-icon" class="flex items-center"></span>
+            <span id="privacy-lbl">লুকান</span>
+          </button>
+          <button id="lang-toggle" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-bold">
+            <span id="lang-icon" class="flex items-center"></span>
+            <span>EN / বাংলা</span>
+          </button>
+          <button id="quick-print-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold">
+            <span id="print-btn-icon" class="flex items-center"></span>
+            <span id="lbl-print-btn">প্রিন্ট</span>
+          </button>
+          <button id="open-add-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-primary-grad text-xs font-bold transition-all">
+            <span id="add-btn-icon" class="flex items-center"></span>
+            <span id="lbl-add-btn">নতুন এন্ট্রি</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Icon Navigation Tabs -->
+      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="tabs-nav">
+        <button data-tab="dashboard" class="tab-btn"></button>
+        <button data-tab="transactions" class="tab-btn"></button>
+        <button data-tab="goals" class="tab-btn"></button>
+        <button data-tab="dues" class="tab-btn"></button>
+        <button data-tab="yearly" class="tab-btn"></button>
+        <button data-tab="savings" class="tab-btn"></button>
+        <button data-tab="tools" class="tab-btn"></button>
+        <button data-tab="report" class="tab-btn"></button>
+        <button data-tab="settings" class="tab-btn"></button>
+      </nav>
+    </header>
+
+    <!-- Demo Banner -->
+    <div id="demo-banner" class="no-print hidden rounded-2xl border hero-soft px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="px-2.5 py-0.5 rounded-full logo-grad text-white font-bold text-[11px] shrink-0">DEMO</span>
+        <span class="text-[var(--foreground)] font-medium truncate" id="demo-banner-text"></span>
+      </div>
+      <button id="clear-demo-inline" class="font-bold accent-link hover:underline whitespace-nowrap shrink-0"></button>
+    </div>
+
+    <!-- Main View -->
+    <main id="tab-content" class="space-y-4 fade-in pb-20 sm:pb-6"></main>
+
+    <!-- Footer -->
+    <footer class="no-print pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <div class="flex items-center gap-2">
+        <span class="w-5 h-5 rounded-md logo-grad inline-flex items-center justify-center text-white text-[11px] font-bold">৳</span>
+        <span id="footer-note">টাকাখাতা · সব ডেটা নিরাপদে আপনার ডিভাইসে (localStorage) সংরক্ষিত থাকে।</span>
+      </div>
+      <div class="flex items-center gap-3 tabular-nums">
+        <span id="footer-storage"></span>
+        <button onclick="switchTab('settings')" class="accent-link hover:underline font-semibold" id="footer-share-btn">শেয়ার ও ব্যাকআপ</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile FAB -->
+  <button id="fab-add-btn" class="no-print sm:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-2xl btn-primary-grad shadow-xl flex items-center justify-center active:scale-95 transition-transform" aria-label="Add Entry"></button>
+
+  <!-- Add / Edit Modal -->
+  <div id="entry-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/55 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4 max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold" id="modal-title">নতুন এন্ট্রি যোগ করুন</h2>
+        <button id="close-modal-btn" class="w-8 h-8 rounded-xl hover:bg-[var(--secondary)] flex items-center justify-center" aria-label="Close"></button>
+      </div>
+      <form id="entry-form" class="space-y-3.5">
+        <input type="hidden" id="entry-id" />
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <button type="button" data-type="expense" id="type-expense-btn" class="type-btn py-2 rounded-lg text-xs font-bold transition-all"></button>
+          <button type="button" data-type="income" id="type-income-btn" class="type-btn py-2 rounded-lg text-xs font-bold transition-all"></button>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1" id="lbl-amount">পরিমাণ (৳)</label>
+            <input id="entry-amount" type="number" min="1" step="any" required placeholder="1500"
+              class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm font-bold tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1" id="lbl-date">তারিখ</label>
+            <input id="entry-date" type="date" required
+              class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1" id="lbl-category">ক্যাটাগরি</label>
+          <select id="entry-category" required
+            class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+          <div id="category-chips" class="flex flex-wrap gap-1.5 mt-2"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1" id="lbl-method">পেমেন্ট মাধ্যম</label>
+          <select id="entry-method"
+            class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[var(--muted-foreground)] mb-1" id="lbl-note">বিবরণ / নোট (ঐচ্ছিক)</label>
+          <input id="entry-note" type="text" placeholder="যেমন: বাজার, দুপুরের খাবার..."
+            class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" id="cancel-modal-btn" class="px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold"></button>
+          <button type="submit" id="save-entry-btn" class="px-5 py-2 rounded-xl btn-primary-grad text-xs font-bold"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="no-print fixed bottom-20 sm:bottom-5 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-2xl flex items-center gap-3">
+    <span id="toast-msg"></span>
+    <button id="toast-undo" class="hidden font-bold underline"></button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'takakhata_pro_v1';
+
+    // Crisp Lucide-style inline SVG icon library
+    const ICON_PATHS = {
+      home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/><path d="M9 21v-7h6v7"/>',
+      cart: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 11.2a2 2 0 002 1.6h8.7a2 2 0 002-1.6L22 7H6"/>',
+      utensils: '<path d="M3 2v7a3 3 0 006 0V2"/><path d="M6 2v20"/><path d="M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+      bus: '<path d="M8 6v6"/><path d="M16 6v6"/><path d="M3 12h18"/><path d="M5 18h14a2 2 0 002-2V7a4 4 0 00-4-4H7a4 4 0 00-4 4v9a2 2 0 002 2z"/><circle cx="7" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/>',
+      zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      wifi: '<path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1"/>',
+      heart: '<path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>',
+      bag: '<path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>',
+      film: '<rect x="2" y="2" width="20" height="20" rx="2.5"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/>',
+      users: '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>',
+      book: '<path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>',
+      handHeart: '<path d="M11 14h2a2 2 0 100-4h-3c-.6 0-1.1.2-1.4.6L3 16"/><path d="M7 20l1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 00-2.75-2.91l-4.2 3.9"/><path d="M2 15l6 6"/>',
+      box: '<path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+      briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>',
+      laptop: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/>',
+      store: '<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+      gift: '<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/>',
+      plusCircle: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',
+      dashboard: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+      list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+      target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+      handshake: '<path d="M16 11l-4 4-4-4"/><path d="M2 12a10 10 0 1120 0 10 10 0 01-20 0z"/>',
+      calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+      sparkles: '<path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l5.8-1.9L12 3z"/>',
+      calculator: '<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="11" r="1"/><circle cx="16" cy="11" r="1"/><circle cx="8" cy="15" r="1"/><circle cx="12" cy="15" r="1"/><circle cx="16" cy="15" r="1"/>',
+      printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+      settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>',
+      trendUp: '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+      trendDown: '<polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/>',
+      wallet: '<path d="M21 12V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2v-5z"/><path d="M16 12h5v4h-5a2 2 0 010-4z"/>',
+      flame: '<path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/>',
+      eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+      eyeOff: '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>',
+      plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+      x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+      chevL: '<polyline points="15 18 9 12 15 6"/>',
+      chevR: '<polyline points="9 18 15 12 9 6"/>',
+      globe: '<circle cx="12" cy="12" r="9"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>',
+      copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>',
+      download: '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+      upload: '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+      trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>',
+      shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+      plane: '<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+      bank: '<line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+      phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+      card: '<rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>',
+      refresh: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>',
+      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+      edit: '<path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      coffee: '<path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>',
+      pill: '<path d="M10.5 20.5l10-10a4.95 4.95 0 10-7-7l-10 10a4.95 4.95 0 107 7z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>',
+      moon: '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>',
+      palette: '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 00-3.16 19.49c.9.3 1.66-.34 1.66-1.22v-.77a2 2 0 012-2h1.5a6 6 0 006-6A9.5 9.5 0 0012 2z"/>',
+      bell: '<path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>'
+    };
+
+    const ic = (name, cls = 'w-4 h-4') =>
+      `<svg viewBox="0 0 24 24" class="${cls}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON_PATHS[name] || ICON_PATHS.box}</svg>`;
+
+    const catBadge = (cat, size = 'w-9 h-9', iconSize = 'w-4 h-4') =>
+      `<span class="${size} rounded-xl flex items-center justify-center shrink-0" style="background:${cat.bg}; color:${cat.color};">${ic(cat.icon, iconSize)}</span>`;
+
+    const CATEGORIES = {
+      expense: [
+        { id: 'rent', icon: 'home', bn: 'বাসা ভাড়া', en: 'House Rent', fixed: true, group: 'need', color: '#4f46e5', bg: 'rgba(79,70,229,0.14)' },
+        { id: 'groceries', icon: 'cart', bn: 'বাজার ও গ্রোসারি', en: 'Groceries & Bazar', fixed: false, group: 'need', color: '#059669', bg: 'rgba(5,150,105,0.14)' },
+        { id: 'dining', icon: 'utensils', bn: 'বাইরের খাবার / নাস্তা', en: 'Dining Out & Snacks', fixed: false, group: 'want', color: '#d97706', bg: 'rgba(217,119,6,0.15)' },
+        { id: 'transport', icon: 'bus', bn: 'যাতায়াত ও ভাড়া', en: 'Transport & Fuel', fixed: false, group: 'need', color: '#0284c7', bg: 'rgba(2,132,199,0.14)' },
+        { id: 'utilities', icon: 'zap', bn: 'বিদ্যুৎ, গ্যাস ও পানি', en: 'Utilities (Power/Gas)', fixed: true, group: 'need', color: '#ea580c', bg: 'rgba(234,88,12,0.14)' },
+        { id: 'internet', icon: 'wifi', bn: 'ইন্টারনেট ও মোবাইল', en: 'Internet & Mobile', fixed: true, group: 'need', color: '#7c3aed', bg: 'rgba(124,58,237,0.14)' },
+        { id: 'health', icon: 'heart', bn: 'চিকিৎসা ও ওষুধ', en: 'Health & Medicine', fixed: false, group: 'need', color: '#e11d48', bg: 'rgba(225,29,72,0.14)' },
+        { id: 'shopping', icon: 'bag', bn: 'শপিং ও পোশাক', en: 'Shopping & Clothing', fixed: false, group: 'want', color: '#db2777', bg: 'rgba(219,39,119,0.14)' },
+        { id: 'entertainment', icon: 'film', bn: 'বিনোদন ও সাবস্ক্রিপশন', en: 'Entertainment & Subs', fixed: false, group: 'want', color: '#9333ea', bg: 'rgba(147,51,234,0.14)' },
+        { id: 'family', icon: 'users', bn: 'পরিবার ও উপহার', en: 'Family & Gifts', fixed: false, group: 'want', color: '#0d9488', bg: 'rgba(13,148,136,0.14)' },
+        { id: 'education', icon: 'book', bn: 'শিক্ষা ও কোর্স', en: 'Education & Learning', fixed: false, group: 'need', color: '#2563eb', bg: 'rgba(37,99,235,0.14)' },
+        { id: 'charity', icon: 'handHeart', bn: 'যাকাত / দান / সাদাকাহ', en: 'Zakat / Charity', fixed: false, group: 'want', color: '#16a34a', bg: 'rgba(22,163,74,0.14)' },
+        { id: 'other_exp', icon: 'box', bn: 'অন্যান্য খরচ', en: 'Other Expenses', fixed: false, group: 'want', color: '#64748b', bg: 'rgba(100,116,139,0.15)' }
+      ],
+      income: [
+        { id: 'salary', icon: 'briefcase', bn: 'বেতন', en: 'Salary', color: '#059669', bg: 'rgba(5,150,105,0.15)' },
+        { id: 'freelance', icon: 'laptop', bn: 'ফ্রিল্যান্স / রিমোট কাজ', en: 'Freelance / Remote', color: '#0891b2', bg: 'rgba(8,145,178,0.15)' },
+        { id: 'business', icon: 'store', bn: 'ব্যবসা', en: 'Business', color: '#2563eb', bg: 'rgba(37,99,235,0.15)' },
+        { id: 'bonus', icon: 'gift', bn: 'বোনাস / ঈদি / উপহার', en: 'Bonus / Gift', color: '#db2777', bg: 'rgba(219,39,119,0.15)' },
+        { id: 'other_inc', icon: 'plusCircle', bn: 'অন্যান্য আয়', en: 'Other Income', color: '#7c3aed', bg: 'rgba(124,58,237,0.15)' }
+      ]
+    };
+
+    const PAYMENT_METHODS = [
+      { id: 'cash', bn: 'ক্যাশ', en: 'Cash', badge: '#059669', bg: 'rgba(5,150,105,0.14)', icon: 'wallet' },
+      { id: 'bkash', bn: 'বিকাশ (bKash)', en: 'bKash', badge: '#e2136e', bg: 'rgba(226,19,110,0.13)', icon: 'phone' },
+      { id: 'nagad', bn: 'নগদ (Nagad)', en: 'Nagad', badge: '#f97316', bg: 'rgba(249,115,22,0.14)', icon: 'phone' },
+      { id: 'rocket', bn: 'রকেট (Rocket)', en: 'Rocket', badge: '#9333ea', bg: 'rgba(147,51,234,0.14)', icon: 'phone' },
+      { id: 'bank', bn: 'ব্যাংক', en: 'Bank', badge: '#2563eb', bg: 'rgba(37,99,235,0.14)', icon: 'bank' },
+      { id: 'card', bn: 'কার্ড', en: 'Card', badge: '#475569', bg: 'rgba(71,85,105,0.15)', icon: 'card' }
+    ];
+
+    const QUICK_TEMPLATES = [
+      { labelBn: 'রিকশা/সিএনজি', labelEn: 'Rickshaw/CNG', cat: 'transport', amt: 120, method: 'cash', icon: 'bus', color: '#0284c7' },
+      { labelBn: 'চা-নাস্তা', labelEn: 'Tea/Snacks', cat: 'dining', amt: 80, method: 'cash', icon: 'coffee', color: '#d97706' },
+      { labelBn: 'দুপুরের খাবার', labelEn: 'Lunch', cat: 'dining', amt: 250, method: 'bkash', icon: 'utensils', color: '#ea580c' },
+      { labelBn: 'বাজার', labelEn: 'Bazar', cat: 'groceries', amt: 800, method: 'cash', icon: 'cart', color: '#059669' },
+      { labelBn: 'মোবাইল রিচার্জ', labelEn: 'Recharge', cat: 'internet', amt: 299, method: 'bkash', icon: 'phone', color: '#e2136e' },
+      { labelBn: 'ওষুধ', labelEn: 'Medicine', cat: 'health', amt: 350, method: 'cash', icon: 'pill', color: '#e11d48' }
+    ];
+
+    const TAB_META = [
+      { key: 'dashboard', icon: 'dashboard' },
+      { key: 'transactions', icon: 'list' },
+      { key: 'goals', icon: 'target' },
+      { key: 'dues', icon: 'users' },
+      { key: 'yearly', icon: 'calendar' },
+      { key: 'savings', icon: 'sparkles' },
+      { key: 'tools', icon: 'calculator' },
+      { key: 'report', icon: 'printer' },
+      { key: 'settings', icon: 'settings' }
+    ];
+
+    const GOAL_GRADS = [
+      'linear-gradient(90deg,#059669,#06b6d4)',
+      'linear-gradient(90deg,#4f46e5,#8b5cf6)',
+      'linear-gradient(90deg,#f59e0b,#f43f5e)',
+      'linear-gradient(90deg,#0284c7,#22d3ee)'
+    ];
+
+    const MONTHS_BN = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+    const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const MONTHS_SHORT_BN = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগ', 'সেপ্টে', 'অক্টো', 'নভে', 'ডিসে'];
+    const MONTHS_SHORT_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    const I18N = {
+      bn: {
+        brandTitle: 'টাকাখাতা', brandSubtitle: 'স্মার্ট ব্যক্তিগত ও পারিবারিক ফাইন্যান্স ম্যানেজার',
+        printBtn: 'প্রিন্ট', addBtn: 'নতুন এন্ট্রি', hide: 'লুকান', show: 'দেখুন',
+        tabs: { dashboard: 'ড্যাশবোর্ড', transactions: 'লেনদেন', goals: 'লক্ষ্য ও DPS', dues: 'দেনা-পাওনা', yearly: 'বার্ষিক হিসাব', savings: 'সেভিংস গাইড', tools: 'ক্যালকুলেটর', report: 'রিপোর্ট', settings: 'সেটিংস' },
+        demoBanner: 'নমুনা ডেটা (Demo Data) দেখানো হচ্ছে যেন সব চার্ট, লক্ষ্য ও দেনা-পাওনা ফিচার দেখতে পারেন।',
+        clearDemoStart: 'নিজের হিসাব শুরু করুন →',
+        footerNote: 'টাকাখাতা · সব ডেটা নিরাপদে আপনার ডিভাইসে (localStorage) সংরক্ষিত থাকে।',
+        shareBtn: 'শেয়ার ও ব্যাকআপ', entriesCount: 'টি এন্ট্রি',
+        modalAdd: 'নতুন এন্ট্রি যোগ করুন', modalEdit: 'এন্ট্রি সম্পাদনা করুন',
+        expense: 'খরচ (Expense)', income: 'আয় (Income)',
+        amount: 'পরিমাণ (৳)', date: 'তারিখ', category: 'ক্যাটাগরি', method: 'পেমেন্ট মাধ্যম',
+        note: 'বিবরণ / নোট (ঐচ্ছিক)', cancel: 'বাতিল', save: 'সংরক্ষণ করুন',
+        totalIncome: 'মোট আয়', totalExpense: 'মোট খরচ', netSavings: 'নিট সঞ্চয়', savingsRate: 'সঞ্চয়ের হার',
+        highestSpend: 'সবচেয়ে বেশি খরচ', lowestSpend: 'সবচেয়ে কম খরচ', dailyAvg: 'দৈনিক গড়',
+        categoryBreakdown: 'খরচের ক্যাটাগরি বিশ্লেষণ', walletFlow: 'ওয়ালেট ও পেমেন্ট সারাংশ',
+        dailyTrend: 'এই মাসের দৈনিক খরচের ধারা',
+        noExpenseData: 'এই মাসে এখনো কোনো খরচ যোগ করা হয়নি।', noTxData: 'কোনো লেনদেন পাওয়া যায়নি।',
+        recentTx: 'সাম্প্রতিক লেনদেন', viewAll: 'সব দেখুন →',
+        copyFixed: 'আগের মাসের ফিক্সড বিল কপি', editBudget: 'বাজেট সেট করুন',
+        fixedTag: 'ফিক্সড', flexTag: 'কমানো যাবে',
+        searchPlaceholder: 'বিবরণ, মাধ্যম বা ক্যাটাগরি খুঁজুন...',
+        allTypes: 'সব ধরন', allCategories: 'সব ক্যাটাগরি',
+        edit: 'এডিট', delete: 'মুছুন', undo: 'ফিরিয়ে আনুন', vsPrevMonth: 'গত মাসের তুলনায়',
+        yearlyTitle: 'বার্ষিক আয়-ব্যয় সারাংশ',
+        totalYearIncome: 'বছরের মোট আয়', totalYearExpense: 'বছরের মোট খরচ',
+        totalYearSavings: 'বছরের মোট সঞ্চয়', bestMonth: 'সেরা সঞ্চয়ের মাস',
+        monthCol: 'মাস', incomeCol: 'আয়', expenseCol: 'খরচ', savingsCol: 'সঞ্চয়', rateCol: 'হার',
+        monthlyAvg: 'মাসিক গড়',
+        savingsTitle: 'স্মার্ট সেভিংস পরামর্শ ও সিমুলেটর',
+        savingsSub: 'কোন খাতে খরচ কমালে মাসে ও বছরে সবচেয়ে বেশি সঞ্চয় হবে তা জানুন:',
+        topCutTitle: 'যে ৩টি খাতে খরচ কমালে সবচেয়ে বেশি সাশ্রয় হবে',
+        simulatorTitle: 'ইন্টারেক্টিভ সেভিংস সিমুলেটর',
+        simulatorSub: 'স্লাইডার ঘুরিয়ে দেখুন প্রতি মাসে কত % কমালে কত টাকা বাঁচবে:',
+        savePerMonth: 'মাসে অতিরিক্ত বাঁচবে', savePerYear: 'বছরে অতিরিক্ত বাঁচবে', newSavingsRate: 'নতুন সঞ্চয়ের হার',
+        ruleTitle: '৫০ / ৩০ / ২০ বাজেট নিয়ম বিশ্লেষণ',
+        needsLbl: 'প্রয়োজনীয় (Needs - লক্ষ্য ৫০%)', wantsLbl: 'ইচ্ছা/অতিরিক্ত (Wants - লক্ষ্য ৩০%)', savingsGoalLbl: 'সঞ্চয় (Savings - লক্ষ্য ২০%)',
+        goalsTitle: 'সঞ্চয় লক্ষ্য ও DPS ট্র্যাকার', addGoal: 'নতুন লক্ষ্য যোগ করুন',
+        goalName: 'লক্ষ্যের নাম', goalTarget: 'লক্ষ্য পরিমাণ (৳)', goalSaved: 'জমা আছে (৳)', goalMonthly: 'মাসিক জমা (৳)', deposit: '+ জমা দিন',
+        duesTitle: 'দেনা-পাওনা / বাকি খাতা', receivable: 'পাওনা (পাবো)', payable: 'দেনা (দেবো)',
+        addDue: 'নতুন দেনা-পাওনা', personName: 'ব্যক্তির নাম', markSettled: 'পরিশোধিত',
+        toolsTitle: 'বাংলাদেশ ফাইন্যান্স ক্যালকুলেটর',
+        dpsCalc: 'DPS / সঞ্চয় ক্যালকুলেটর', zakatCalc: 'যাকাত ক্যালকুলেটর (২.৫%)', emiCalc: 'লোন EMI ক্যালকুলেটর',
+        monthlyReport: 'মাসিক রিপোর্ট', yearlyReport: 'বার্ষিক রিপোর্ট',
+        includeLedger: 'সম্পূর্ণ লেনদেন তালিকা দেখান', printNow: 'প্রিন্ট / PDF সেভ করুন',
+        preparedOn: 'তৈরির তারিখ', signature: 'স্বাক্ষর', catCol: 'ক্যাটাগরি', shareCol: 'শতাংশ', typeCol: 'ধরন',
+        backupTitle: 'ডেটা ব্যাকআপ, প্রোফাইল ও শেয়ারিং',
+        profileName: 'আপনার নাম / পরিবারের নাম (রিপোর্টে দেখাবে)', saveProfile: 'সংরক্ষণ',
+        exportCsv: 'CSV ডাউনলোড (Excel)', exportJson: 'JSON ব্যাকআপ সেভ',
+        importJson: 'JSON রিস্টোর করুন', loadDemo: 'নমুনা ডেটা লোড করুন',
+        clearAll: 'সব ডেটা মুছে ফেলুন', budgetTitle: 'ক্যাটাগরিভিত্তিক মাসিক বাজেট (৳)', saveBudgets: 'বাজেট সংরক্ষণ করুন',
+        shareHint: 'এই অ্যাপটি অন্য কারও সাথে শেয়ার করতে চাইলে এই HTML ফাইলটি পাঠিয়ে দিন অথবা GitHub Pages-এ আপলোড করুন। প্রত্যেক ব্যবহারকারীর ডেটা তাদের নিজ নিজ ডিভাইসে আলাদাভাবে সংরক্ষিত থাকবে!',
+        confirmClear: 'আপনি কি নিশ্চিত সব ডেটা মুছে নতুন করে শুরু করতে চান?',
+        copiedMsg: 'আগের মাসের ফিক্সড বিল কপি হয়েছে!', noPrevFixed: 'আগের মাসে কোনো ফিক্সড বিল নেই।',
+        savedMsg: 'সংরক্ষণ করা হয়েছে!', deletedMsg: 'মুছে ফেলা হয়েছে।', backupLoaded: 'ব্যাকআপ রিস্টোর হয়েছে!'
+      },
+      en: {
+        brandTitle: 'TakaKhata', brandSubtitle: 'Smart Personal & Family Finance Manager',
+        printBtn: 'Print', addBtn: 'Add Entry', hide: 'Hide', show: 'Show',
+        tabs: { dashboard: 'Dashboard', transactions: 'Transactions', goals: 'Goals & DPS', dues: 'Loans / Dues', yearly: 'Yearly', savings: 'Savings Guide', tools: 'Calculators', report: 'Report', settings: 'Settings' },
+        demoBanner: 'Showing sample demo data so you can explore charts, goals & loans/dues right away.',
+        clearDemoStart: 'Start Fresh with My Data →',
+        footerNote: 'TakaKhata · All data is stored privately on your device (localStorage).',
+        shareBtn: 'Share & Backup', entriesCount: 'entries',
+        modalAdd: 'Add New Entry', modalEdit: 'Edit Entry',
+        expense: 'Expense', income: 'Income',
+        amount: 'Amount (৳)', date: 'Date', category: 'Category', method: 'Payment Method',
+        note: 'Description / Note (optional)', cancel: 'Cancel', save: 'Save Entry',
+        totalIncome: 'Total Income', totalExpense: 'Total Expense', netSavings: 'Net Savings', savingsRate: 'Savings Rate',
+        highestSpend: 'Highest Expense', lowestSpend: 'Lowest Expense', dailyAvg: 'Daily Avg',
+        categoryBreakdown: 'Expense Breakdown by Category', walletFlow: 'Wallet & Payment Summary',
+        dailyTrend: 'Daily Spending Trend',
+        noExpenseData: 'No expenses recorded for this month yet.', noTxData: 'No transactions found.',
+        recentTx: 'Recent Transactions', viewAll: 'View All →',
+        copyFixed: 'Copy Fixed Bills from Prev Month', editBudget: 'Set Budgets',
+        fixedTag: 'Fixed', flexTag: 'Adjustable',
+        searchPlaceholder: 'Search notes, method or category...',
+        allTypes: 'All Types', allCategories: 'All Categories',
+        edit: 'Edit', delete: 'Delete', undo: 'Undo', vsPrevMonth: 'vs last month',
+        yearlyTitle: 'Yearly Financial Summary',
+        totalYearIncome: 'Yearly Total Income', totalYearExpense: 'Yearly Total Expense',
+        totalYearSavings: 'Yearly Total Savings', bestMonth: 'Best Savings Month',
+        monthCol: 'Month', incomeCol: 'Income', expenseCol: 'Expense', savingsCol: 'Savings', rateCol: 'Rate',
+        monthlyAvg: 'Monthly Avg',
+        savingsTitle: 'Smart Savings Advisor & Simulator',
+        savingsSub: 'Discover where to cut back to maximize monthly and yearly savings:',
+        topCutTitle: 'Top 3 Categories to Reduce for Maximum Savings',
+        simulatorTitle: 'Interactive Savings Simulator',
+        simulatorSub: 'Move the sliders to simulate how much extra you save:',
+        savePerMonth: 'Extra Saved / Month', savePerYear: 'Extra Saved / Year', newSavingsRate: 'New Savings Rate',
+        ruleTitle: '50 / 30 / 20 Budget Rule Check',
+        needsLbl: 'Needs (Target 50%)', wantsLbl: 'Wants (Target 30%)', savingsGoalLbl: 'Savings (Target 20%)',
+        goalsTitle: 'Savings Goals & DPS Tracker', addGoal: 'Add New Goal',
+        goalName: 'Goal Name', goalTarget: 'Target Amount (৳)', goalSaved: 'Saved So Far (৳)', goalMonthly: 'Monthly Plan (৳)', deposit: '+ Deposit',
+        duesTitle: 'Loans & Dues (Baki Khata)', receivable: 'Receivable (I Get)', payable: 'Payable (I Owe)',
+        addDue: 'Add Due / Loan', personName: 'Person Name', markSettled: 'Mark Settled',
+        toolsTitle: 'Bangladesh Finance Calculators',
+        dpsCalc: 'DPS Maturity Calculator', zakatCalc: 'Zakat Calculator (2.5%)', emiCalc: 'Loan EMI Calculator',
+        monthlyReport: 'Monthly Report', yearlyReport: 'Yearly Report',
+        includeLedger: 'Include full transaction ledger', printNow: 'Print / Save as PDF',
+        preparedOn: 'Generated on', signature: 'Signature', catCol: 'Category', shareCol: 'Share', typeCol: 'Type',
+        backupTitle: 'Data Backup, Profile & Sharing',
+        profileName: 'Your Name / Family Name (shown on reports)', saveProfile: 'Save',
+        exportCsv: 'Export CSV (Excel)', exportJson: 'Export JSON Backup',
+        importJson: 'Import JSON Backup', loadDemo: 'Load Demo Data',
+        clearAll: 'Clear All Data', budgetTitle: 'Monthly Category Budgets (৳)', saveBudgets: 'Save Budgets',
+        shareHint: 'To share this app with friends or family, simply send them this standalone HTML file or host it on GitHub Pages. Every user’s data stays private on their own device!',
+        confirmClear: 'Are you sure you want to delete all data and start fresh?',
+        copiedMsg: 'Fixed bills copied from previous month!', noPrevFixed: 'No fixed bills found in previous month.',
+        savedMsg: 'Saved successfully!', deletedMsg: 'Deleted.', backupLoaded: 'Backup restored successfully!'
+      }
+    };
+
+    function createDemoState() {
+      const entries = [];
+      let seq = 1;
+      const push = (date, type, category, amount, method, note) => entries.push({ id: 'demo_' + (seq++), date, type, category, amount, method, note });
+      for (let m = 1; m <= 12; m++) {
+        const mm = String(m).padStart(2, '0');
+        push(`2026-${mm}-01`, 'income', 'salary', 55000, 'bank', 'Monthly Salary');
+        if (m % 2 === 0 || m === 3) push(`2026-${mm}-12`, 'income', 'freelance', 9000 + (m % 3) * 2500, 'bkash', 'Side project');
+        if (m === 6 || m === 12) push(`2026-${mm}-20`, 'income', 'bonus', 15000, 'bank', 'Festival Bonus');
+        push(`2026-${mm}-02`, 'expense', 'rent', 16000, 'bank', 'Apartment Rent');
+        push(`2026-${mm}-05`, 'expense', 'utilities', 2400 + (m >= 4 && m <= 9 ? 1100 : 250), 'bkash', 'Electricity & Gas');
+        push(`2026-${mm}-06`, 'expense', 'internet', 1200, 'nagad', 'Broadband + Mobile');
+        push(`2026-${mm}-08`, 'expense', 'groceries', 8200 + (m % 3) * 700, 'cash', 'Monthly Bazar');
+        push(`2026-${mm}-11`, 'expense', 'transport', 2700 + (m % 4) * 350, 'cash', 'Commute / CNG / Rickshaw');
+        push(`2026-${mm}-14`, 'expense', 'dining', 4100 + (m % 3) * 850, 'bkash', 'Restaurants & Snacks');
+        push(`2026-${mm}-18`, 'expense', 'shopping', (m === 6 || m === 12) ? 6200 : 2500 + (m % 3) * 600, 'card', 'Clothes & Shopping');
+        push(`2026-${mm}-21`, 'expense', 'entertainment', 1300 + (m % 2) * 350, 'card', 'OTT & Outings');
+        push(`2026-${mm}-23`, 'expense', 'health', m === 8 ? 2800 : 900, 'cash', 'Pharmacy');
+        push(`2026-${mm}-25`, 'expense', 'family', 4000, 'rocket', 'Family Support');
+        if (m % 3 === 0) push(`2026-${mm}-26`, 'expense', 'charity', 1500, 'bkash', 'Charity / Sadaqah');
+        push(`2026-${mm}-28`, 'expense', 'other_exp', 700 + (m % 3) * 200, 'cash', 'Misc household');
+      }
+      push('2027-01-01', 'income', 'salary', 58000, 'bank', 'January Salary');
+      push('2027-01-01', 'expense', 'rent', 16500, 'bank', 'House Rent');
+      push('2027-01-02', 'expense', 'utilities', 2650, 'bkash', 'Electricity & Gas');
+      push('2027-01-03', 'expense', 'internet', 1200, 'nagad', 'Broadband & Mobile');
+      push('2027-01-04', 'expense', 'groceries', 3200, 'cash', 'Weekly Bazar');
+      push('2027-01-06', 'expense', 'dining', 1450, 'bkash', 'Team Lunch & Coffee');
+      push('2027-01-07', 'income', 'freelance', 12000, 'bkash', 'UI Design Project');
+      push('2027-01-08', 'expense', 'transport', 1200, 'cash', 'Rickshaw & Ride-share');
+      push('2027-01-10', 'expense', 'shopping', 4800, 'card', 'Winter jacket');
+      push('2027-01-12', 'expense', 'groceries', 5700, 'cash', 'Rice, Oil & Fish');
+      push('2027-01-14', 'expense', 'dining', 3950, 'bkash', 'Food Delivery & Cafe');
+      push('2027-01-16', 'expense', 'entertainment', 1650, 'card', 'Streaming & Movie');
+      push('2027-01-18', 'expense', 'health', 850, 'cash', 'Medicine');
+      push('2027-01-20', 'expense', 'transport', 2000, 'cash', 'Office Commute');
+      push('2027-01-22', 'expense', 'family', 4500, 'rocket', 'Family Support');
+      push('2027-01-25', 'expense', 'charity', 1500, 'bkash', 'Monthly Sadaqah');
+      push('2027-01-27', 'expense', 'education', 1500, 'bkash', 'Course Renewal');
+      push('2027-01-29', 'expense', 'other_exp', 650, 'cash', 'Laundry & Misc');
+      return {
+        profileName: 'Personal Account', entries,
+        budgets: { rent: 17000, groceries: 9000, dining: 3500, transport: 3000, utilities: 3000, internet: 1300, shopping: 3000, entertainment: 1200, health: 1500, family: 4500 },
+        goals: [
+          { id: 'g1', name: 'জরুরি তহবিল (Emergency Fund)', target: 200000, saved: 85000, monthly: 10000, icon: 'shield' },
+          { id: 'g2', name: 'ব্যাংক DPS (৫ বছর)', target: 300000, saved: 95000, monthly: 5000, icon: 'bank' },
+          { id: 'g3', name: 'ঈদ / ফ্যামিলি ট্রিপ', target: 40000, saved: 22000, monthly: 4000, icon: 'plane' }
+        ],
+        dues: [
+          { id: 'd1', type: 'receivable', person: 'রাহাত ভাই (অফিস)', amount: 5000, date: '2027-01-15', note: 'Lunch & ticket split', settled: false },
+          { id: 'd2', type: 'payable', person: 'সুমাইয়া আপু', amount: 2500, date: '2027-01-20', note: 'Shared gift contribution', settled: false },
+          { id: 'd3', type: 'receivable', person: 'কামরুল', amount: 3000, date: '2026-12-28', note: 'Short loan', settled: true }
+        ],
+        isDemo: true
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('amar_hisab_pro_v2') || localStorage.getItem('amar_hisab_v1');
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (Array.isArray(p.entries)) return { profileName: p.profileName || 'Personal Account', entries: p.entries, budgets: p.budgets || {}, goals: Array.isArray(p.goals) ? p.goals : [], dues: Array.isArray(p.dues) ? p.dues : [], isDemo: !!p.isDemo };
+        }
+      } catch (e) {}
+      const d = createDemoState(); saveState(d); return d;
+    }
+    const saveState = s => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {} };
+
+    const THEMES = [
+      { id: 'light', bn: 'লাইট', en: 'Light', swatch: '#f3f6fb', accent: '#059669', icon: 'sun' },
+      { id: 'mint', bn: 'মিন্ট', en: 'Mint', swatch: '#ecfdf5', accent: '#047857', icon: 'palette' },
+      { id: 'sunset', bn: 'সানসেট', en: 'Sunset', swatch: '#fff7ed', accent: '#ea580c', icon: 'sun' },
+      { id: 'royal', bn: 'রয়্যাল', en: 'Royal', swatch: '#f5f3ff', accent: '#4f46e5', icon: 'palette' },
+      { id: 'dark', bn: 'ডার্ক', en: 'Dark', swatch: '#0b1120', accent: '#10b981', icon: 'moon' }
+    ];
+    let savedTheme = 'light';
+    try { const tSaved = localStorage.getItem('amar_hisab_theme'); if (THEMES.some(x => x.id === tSaved)) savedTheme = tSaved; } catch (e) {}
+
+    let state = loadState();
+    let lastUndo = null;
+    let ui = {
+      theme: savedTheme,
+      lang: 'bn', tab: 'dashboard', selectedMonth: '2027-01', selectedYear: '2027', privacy: false,
+      txSearch: '', txTypeFilter: 'all', txCatFilter: 'all', reportMode: 'monthly', reportIncludeLedger: true,
+      simCuts: {}, modalType: 'expense',
+      calc: { dpsMonthly: 5000, dpsYears: 5, dpsRate: 9.5, zakatCash: 250000, zakatGold: 0, zakatDebt: 20000, emiAmount: 500000, emiRate: 12, emiYears: 3 }
+    };
+
+    const t = () => I18N[ui.lang];
+    const fmtMoney = n => { const v = Math.round(Number(n) || 0); return (v < 0 ? '-' : '') + '৳ ' + Math.abs(v).toLocaleString('en-IN'); };
+    const getCat = (type, id) => (CATEGORIES[type] || []).find(c => c.id === id) || { id, icon: 'box', bn: id, en: id, fixed: false, group: 'want', color: '#64748b', bg: 'rgba(100,116,139,0.14)' };
+    const catName = c => ui.lang === 'bn' ? c.bn : c.en;
+    const methodObj = id => PAYMENT_METHODS.find(m => m.id === id) || { id, bn: id, en: id, badge: '#64748b', bg: 'rgba(100,116,139,0.14)', icon: 'wallet' };
+    const methodName = id => ui.lang === 'bn' ? methodObj(id).bn : methodObj(id).en;
+    const monthLabel = ym => { const [y, m] = ym.split('-').map(Number); return `${ui.lang === 'bn' ? MONTHS_BN[m - 1] : MONTHS_EN[m - 1]} ${y}`; };
+    const prevMonthStr = ym => { const [y, m] = ym.split('-').map(Number); const d = new Date(y, m - 2, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+
+    function showToast(msg, undoFn) {
+      const el = document.getElementById('toast'), m = document.getElementById('toast-msg'), u = document.getElementById('toast-undo');
+      m.textContent = msg; lastUndo = undoFn || null;
+      u.classList.toggle('hidden', !undoFn); if (undoFn) u.textContent = t().undo;
+      el.classList.remove('hidden'); clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), undoFn ? 4500 : 2500);
+    }
+    document.getElementById('toast-undo').addEventListener('click', () => { if (lastUndo) { lastUndo(); lastUndo = null; document.getElementById('toast').classList.add('hidden'); render(); } });
+
+    const getMonthEntries = ym => state.entries.filter(e => e.date && e.date.startsWith(ym)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+    function computeMonthStats(ym) {
+      const list = getMonthEntries(ym);
+      let income = 0, expense = 0, needs = 0, wants = 0;
+      const byCat = {}, byMethod = {}, byDay = {};
+      for (const e of list) {
+        const amt = Number(e.amount) || 0, mk = e.method || 'cash';
+        if (!byMethod[mk]) byMethod[mk] = { inc: 0, exp: 0 };
+        if (e.type === 'income') { income += amt; byMethod[mk].inc += amt; }
+        else {
+          expense += amt; byMethod[mk].exp += amt;
+          byCat[e.category] = (byCat[e.category] || 0) + amt;
+          const day = Number((e.date || '').slice(8, 10)) || 1;
+          byDay[day] = (byDay[day] || 0) + amt;
+          if (getCat('expense', e.category).group === 'need') needs += amt; else wants += amt;
+        }
+      }
+      const catArr = Object.entries(byCat).map(([id, amount]) => ({ cat: getCat('expense', id), amount, pct: expense > 0 ? (amount / expense) * 100 : 0 })).sort((a, b) => b.amount - a.amount);
+      const savings = income - expense, [y, m] = ym.split('-').map(Number), daysInMonth = new Date(y, m, 0).getDate();
+      return { list, income, expense, savings, rate: income > 0 ? (savings / income) * 100 : 0, catArr, byMethod, byDay, highest: catArr[0] || null, lowest: catArr.length ? catArr[catArr.length - 1] : null, needs, wants, dailyAvg: expense / daysInMonth, daysInMonth };
+    }
+
+    function computeYearStats(year) {
+      const months = []; let totalInc = 0, totalExp = 0; const catTotals = {};
+      for (let m = 1; m <= 12; m++) {
+        const ym = `${year}-${String(m).padStart(2, '0')}`, st = computeMonthStats(ym);
+        months.push({ m, ym, ...st }); totalInc += st.income; totalExp += st.expense;
+        st.catArr.forEach(i => { catTotals[i.cat.id] = (catTotals[i.cat.id] || 0) + i.amount; });
+      }
+      const catArr = Object.entries(catTotals).map(([id, amount]) => ({ cat: getCat('expense', id), amount, pct: totalExp > 0 ? (amount / totalExp) * 100 : 0 })).sort((a, b) => b.amount - a.amount);
+      const active = months.filter(x => x.income > 0 || x.expense > 0);
+      const bestMonth = active.length ? [...active].sort((a, b) => b.savings - a.savings)[0] : null;
+      const totalSav = totalInc - totalExp;
+      return { year, months, activeCount: active.length || 1, totalInc, totalExp, totalSav, rate: totalInc > 0 ? (totalSav / totalInc) * 100 : 0, catArr, bestMonth };
+    }
+
+    function deltaChip(curr, prev, invert) {
+      if (!prev || prev <= 0) return '';
+      const pct = ((curr - prev) / prev) * 100;
+      if (Math.abs(pct) < 0.5) return '';
+      return `<span class="kpi-chip px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums">${pct > 0 ? '↑' : '↓'}${Math.abs(pct).toFixed(0)}%</span>`;
+    }
+
+    function renderDonutSVG(catArr, totalExpense) {
+      if (!catArr.length || totalExpense <= 0) return `<div class="h-44 flex items-center justify-center text-xs text-[var(--muted-foreground)]">${t().noExpenseData}</div>`;
+      const size = 192, r = 68, cx = 96, cy = 96, sw = 24, circ = 2 * Math.PI * r;
+      let offset = 0;
+      const slices = catArr.slice(0, 8).map(item => {
+        const dash = (item.amount / totalExpense) * circ;
+        const el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${item.cat.color}" stroke-width="${sw}" stroke-dasharray="${Math.max(1, dash - 1.5)} ${circ - Math.max(1, dash - 1.5)}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+        offset += dash; return el;
+      });
+      if (catArr.length > 8) {
+        const rem = catArr.slice(8).reduce((s, x) => s + x.amount, 0), dash = (rem / totalExpense) * circ;
+        slices.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#64748b" stroke-width="${sw}" stroke-dasharray="${dash} ${circ - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`);
+      }
+      return `<div class="relative w-[192px] h-[192px] mx-auto shrink-0">
+        <svg viewBox="0 0 ${size} ${size}" class="w-full h-full"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--border)" stroke-width="${sw}" opacity="0.25"/>${slices.join('')}</svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4">
+          <span class="text-xs text-[var(--muted-foreground)]">${t().totalExpense}</span>
+          <span class="text-sm font-extrabold tabular-nums sensitive">${fmtMoney(totalExpense)}</span>
+        </div></div>`;
+    }
+
+    function renderSparklineSVG(byDay, daysInMonth) {
+      const vals = []; for (let d = 1; d <= daysInMonth; d++) vals.push(byDay[d] || 0);
+      const maxV = Math.max(100, ...vals), w = 520, h = 98, padL = 8, padR = 8, padT = 10, padB = 18;
+      const cw = w - padL - padR, ch = h - padT - padB, bw = cw / daysInMonth;
+      const defs = `<defs><linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs>`;
+      const bars = vals.map((v, i) => {
+        const bh = v > 0 ? Math.max(5, (v / maxV) * ch) : 2.5;
+        return `<rect x="${padL + i * bw + 1}" y="${padT + ch - bh}" width="${Math.max(3, bw - 3)}" height="${bh}" rx="2.5" fill="${v > 0 ? 'url(#sparkGrad)' : 'var(--border)'}" opacity="${v > 0 ? '0.92' : '0.35'}"><title>Day ${i + 1}: ${fmtMoney(v)}</title></rect>`;
+      }).join('');
+      const labels = [1, 10, 20, daysInMonth].map(d => `<text x="${padL + (d - 0.5) * bw}" y="${h - 3}" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">${d}</text>`).join('');
+      return `<svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">${defs}${bars}${labels}</svg>`;
+    }
+
+    function renderYearBarChartSVG(ys) {
+      const w = 740, h = 240, padL = 56, padR = 14, padT = 20, padB = 34;
+      const cw = w - padL - padR, ch = h - padT - padB;
+      const maxVal = Math.max(1000, ...ys.months.map(m => Math.max(m.income, m.expense)));
+      const niceMax = Math.ceil(maxVal / 10000) * 10000, slotW = cw / 12, barW = Math.max(7, slotW * 0.28);
+      const defs = `<defs>
+        <linearGradient id="incG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#0d9488"/></linearGradient>
+        <linearGradient id="expG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+      </defs>`;
+      const grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
+        const y = padT + ch - f * ch;
+        return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" opacity="0.6"/><text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="var(--muted-foreground)" font-size="11">${Math.round(niceMax * f / 1000)}k</text>`;
+      }).join('');
+      const bars = ys.months.map((m, i) => {
+        const cx = padL + i * slotW + slotW / 2, hI = (m.income / niceMax) * ch, hE = (m.expense / niceMax) * ch;
+        return `<g>
+          <rect x="${cx - barW - 1}" y="${padT + ch - hI}" width="${barW}" height="${Math.max(0, hI)}" rx="3.5" fill="url(#incG)"/>
+          <rect x="${cx + 1}" y="${padT + ch - hE}" width="${barW}" height="${Math.max(0, hE)}" rx="3.5" fill="url(#expG)"/>
+          <text x="${cx}" y="${h - 12}" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">${ui.lang === 'bn' ? MONTHS_SHORT_BN[i] : MONTHS_SHORT_EN[i]}</text>
+        </g>`;
+      }).join('');
+      const pts = ys.months.map((m, i) => `${padL + i * slotW + slotW / 2},${padT + ch - (Math.max(0, m.savings) / niceMax) * ch}`).join(' ');
+      return `<div class="w-full overflow-x-auto"><svg viewBox="0 0 ${w} ${h}" class="w-full min-w-[560px] h-auto">${defs}${grid}${bars}
+        <polyline fill="none" stroke="#6366f1" stroke-width="2.5" stroke-linejoin="round" points="${pts}"/>
+        ${ys.months.map((m, i) => `<circle cx="${padL + i * slotW + slotW / 2}" cy="${padT + ch - (Math.max(0, m.savings) / niceMax) * ch}" r="3.5" fill="#6366f1" stroke="#fff" stroke-width="1.5"/>`).join('')}
+      </svg></div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs mt-1.5 font-medium">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#10b981"></span>${t().incomeCol}</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm inline-block" style="background:#f43f5e"></span>${t().expenseCol}</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-1 rounded-full inline-block" style="background:#6366f1"></span>${t().savingsCol}</span>
+      </div>`;
+    }
+
+    function renderDashboard() {
+      const st = computeMonthStats(ui.selectedMonth), prevSt = computeMonthStats(prevMonthStr(ui.selectedMonth));
+
+      const quickBar = `
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-[var(--muted-foreground)] whitespace-nowrap shrink-0">
+            <span style="color:#d97706">${ic('zap', 'w-3.5 h-3.5')}</span>${ui.lang === 'bn' ? 'দ্রুত যোগ:' : 'Quick:'}
+          </span>
+          ${QUICK_TEMPLATES.map((q, i) => `
+            <button onclick="quickAdd(${i})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-emerald-500 text-xs font-semibold whitespace-nowrap shrink-0 transition-all card-lift">
+              <span style="color:${q.color}" class="flex items-center">${ic(q.icon, 'w-3.5 h-3.5')}</span>
+              <span>${ui.lang === 'bn' ? q.labelBn : q.labelEn}</span>
+              <span class="tabular-nums font-bold" style="color:${q.color}">৳${q.amt}</span>
+            </button>`).join('')}
+        </div>`;
+
+      const kpis = `
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-2xl p-4 kpi-income card-lift space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold kpi-sub">${t().totalIncome}</span>
+              <span class="w-8 h-8 rounded-xl kpi-chip flex items-center justify-center">${ic('trendUp', 'w-4 h-4')}</span>
+            </div>
+            <div class="text-lg sm:text-2xl font-extrabold tabular-nums sensitive">${fmtMoney(st.income)}</div>
+            <div class="flex items-center gap-1.5 text-xs kpi-sub">${deltaChip(st.income, prevSt.income, false) || monthLabel(ui.selectedMonth)}</div>
+          </div>
+          <div class="rounded-2xl p-4 kpi-expense card-lift space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold kpi-sub">${t().totalExpense}</span>
+              <span class="w-8 h-8 rounded-xl kpi-chip flex items-center justify-center">${ic('trendDown', 'w-4 h-4')}</span>
+            </div>
+            <div class="text-lg sm:text-2xl font-extrabold tabular-nums sensitive">${fmtMoney(st.expense)}</div>
+            <div class="flex items-center gap-1.5 text-xs kpi-sub">${deltaChip(st.expense, prevSt.expense, true) || `${t().dailyAvg}: ${fmtMoney(st.dailyAvg)}`}</div>
+          </div>
+          <div class="rounded-2xl p-4 kpi-savings card-lift space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold kpi-sub">${t().netSavings}</span>
+              <span class="w-8 h-8 rounded-xl kpi-chip flex items-center justify-center">${ic('wallet', 'w-4 h-4')}</span>
+            </div>
+            <div class="text-lg sm:text-2xl font-extrabold tabular-nums sensitive">${fmtMoney(st.savings)}</div>
+            <div class="flex items-center gap-1.5 text-xs kpi-sub tabular-nums">${t().savingsRate}: <span class="kpi-chip px-2 py-0.5 rounded-full font-bold">${st.rate.toFixed(1)}%</span></div>
+          </div>
+          <div class="rounded-2xl p-4 kpi-highest card-lift space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold kpi-sub">${t().highestSpend}</span>
+              <span class="w-8 h-8 rounded-xl kpi-chip flex items-center justify-center">${ic('flame', 'w-4 h-4')}</span>
+            </div>
+            <div class="text-sm sm:text-base font-extrabold truncate pt-0.5">${st.highest ? catName(st.highest.cat) : '—'}</div>
+            <div class="text-xs kpi-sub tabular-nums sensitive">${st.highest ? `${fmtMoney(st.highest.amount)} · ${st.highest.pct.toFixed(0)}%` : '—'}</div>
+          </div>
+        </div>`;
+
+      const catBars = st.catArr.map(item => {
+        const budget = Number(state.budgets[item.cat.id] || 0), over = budget > 0 && item.amount > budget;
+        const barPct = budget > 0 ? Math.min(100, (item.amount / budget) * 100) : Math.min(100, item.pct);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="flex items-center gap-2 font-semibold truncate">
+                ${catBadge(item.cat, 'w-7 h-7', 'w-3.5 h-3.5')}
+                <span class="truncate">${catName(item.cat)}</span>
+              </span>
+              <span class="tabular-nums shrink-0 font-bold sensitive" style="color:${over ? '#e11d48' : 'inherit'}">
+                ${fmtMoney(item.amount)}${budget > 0 ? `<span class="text-[var(--muted-foreground)] font-normal"> / ${fmtMoney(budget)}</span>` : `<span class="text-[var(--muted-foreground)] font-normal"> (${item.pct.toFixed(1)}%)</span>`}
+              </span>
+            </div>
+            <div class="h-2 rounded-full bg-[var(--background)] overflow-hidden">
+              <div class="h-full rounded-full transition-all" style="width:${barPct}%; background:${over ? '#e11d48' : item.cat.color};"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const recentRows = st.list.slice(0, 6).map(e => {
+        const c = getCat(e.type, e.category), isInc = e.type === 'income';
+        return `
+          <div class="flex items-center justify-between gap-3 py-2.5 border-b border-[var(--border)] last:border-b-0">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${catBadge(c, 'w-9 h-9', 'w-4 h-4')}
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-semibold truncate">${e.note || catName(c)}</div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate">${e.date} · ${methodName(e.method)}</div>
+              </div>
+            </div>
+            <div class="text-xs sm:text-sm font-extrabold tabular-nums shrink-0 sensitive" style="color:${isInc ? '#059669' : '#e11d48'}">
+              ${isInc ? '+' : '-'}${fmtMoney(e.amount)}
+            </div>
+          </div>`;
+      }).join('');
+
+      const walletCards = Object.entries(st.byMethod).map(([id, v]) => {
+        const m = methodObj(id);
+        return `
+          <div class="rounded-xl border border-[var(--border)] px-3 py-2.5 flex items-center justify-between gap-2" style="background:${m.bg}">
+            <div class="flex items-center gap-2 min-w-0">
+              <span style="color:${m.badge}" class="flex items-center shrink-0">${ic(m.icon, 'w-4 h-4')}</span>
+              <span class="text-xs font-bold truncate">${methodName(id)}</span>
+            </div>
+            <div class="text-right tabular-nums text-xs shrink-0 sensitive">
+              ${v.inc > 0 ? `<div class="font-bold" style="color:#059669">+${fmtMoney(v.inc)}</div>` : ''}
+              ${v.exp > 0 ? `<div class="font-semibold" style="color:#e11d48">-${fmtMoney(v.exp)}</div>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+
+      const openRecv = state.dues.filter(d => !d.settled && d.type === 'receivable').reduce((s, d) => s + Number(d.amount), 0);
+      const openPay = state.dues.filter(d => !d.settled && d.type === 'payable').reduce((s, d) => s + Number(d.amount), 0);
+      const totalGoalSaved = state.goals.reduce((s, g) => s + Number(g.saved || 0), 0);
+
+      const overCats = st.catArr.filter(x => { const b = Number(state.budgets[x.cat.id] || 0); return b > 0 && x.amount > b; });
+      const alertStrip = overCats.length ? `
+        <div class="rounded-2xl border border-rose-500/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs" style="background:rgba(225,29,72,0.08)">
+          <div class="flex items-center gap-2 font-semibold" style="color:#e11d48">
+            ${ic('bell', 'w-4 h-4')}
+            <span>${ui.lang === 'bn'
+              ? `সতর্কতা: ${overCats.map(x => catName(x.cat)).join(', ')} — এই মাসে নির্ধারিত বাজেট ছাড়িয়ে গেছে!`
+              : `Budget alert: ${overCats.map(x => catName(x.cat)).join(', ')} exceeded monthly budget.`}</span>
+          </div>
+          <button onclick="switchTab('savings')" class="font-bold underline whitespace-nowrap" style="color:#e11d48">${ui.lang === 'bn' ? 'সেভিংস গাইড দেখুন →' : 'See Savings Tips →'}</button>
+        </div>` : (st.income > 0 && st.rate >= 20 ? `
+        <div class="rounded-2xl border border-emerald-500/30 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs" style="background:rgba(5,150,105,0.09)">
+          <div class="flex items-center gap-2 font-semibold" style="color:#059669">
+            ${ic('sparkles', 'w-4 h-4')}
+            <span>${ui.lang === 'bn'
+              ? `দারুণ! এই মাসে আপনার সঞ্চয়ের হার ${st.rate.toFixed(1)}% (২০% লক্ষ্যের উপরে)।`
+              : `Great job! Your savings rate is ${st.rate.toFixed(1)}% (above the 20% target).`}</span>
+          </div>
+          <button onclick="switchTab('goals')" class="font-bold underline whitespace-nowrap" style="color:#059669">${ui.lang === 'bn' ? 'DPS লক্ষ্য দেখুন →' : 'View Goals →'}</button>
+        </div>` : '');
+
+      // 1. Financial Health Score (0-100)
+      const savScore = Math.min(40, Math.max(0, (st.rate / 25) * 40));
+      const budgetedCount = Object.keys(state.budgets).length;
+      const budgetScore = budgetedCount > 0 ? Math.max(0, 25 - (overCats.length / budgetedCount) * 25) : (st.expense <= st.income ? 18 : 8);
+      const goalScore = state.goals.length > 0 ? Math.min(20, (state.goals.reduce((s, g) => s + (g.target > 0 ? Math.min(1, g.saved / g.target) : 0), 0) / state.goals.length) * 20) : 10;
+      const duesScore = st.income > 0 ? Math.max(0, 15 - (openPay / st.income) * 30) : (openPay === 0 ? 15 : 8);
+      const healthScore = Math.round(Math.min(100, Math.max(0, st.income > 0 || st.expense > 0 ? savScore + budgetScore + goalScore + duesScore : 0)));
+      const scoreColor = healthScore >= 75 ? '#059669' : (healthScore >= 50 ? '#d97706' : '#e11d48');
+      const scoreGrade = ui.lang === 'bn'
+        ? (healthScore >= 75 ? 'চমৎকার' : (healthScore >= 50 ? 'ভালো' : 'সতর্ক হোন'))
+        : (healthScore >= 75 ? 'Excellent' : (healthScore >= 50 ? 'Good' : 'Needs Focus'));
+      const scoreCircum = 2 * Math.PI * 28;
+      const scoreDash = (healthScore / 100) * scoreCircum;
+
+      // 2. Emergency Fund Runway
+      const runwayMonths = st.expense > 0 ? (totalGoalSaved / st.expense) : 0;
+
+      // 3. Monthly Fixed Bill Checklist
+      const watchBills = ['rent', 'utilities', 'internet', 'family', 'charity'];
+      const billStatus = watchBills.map(id => {
+        const c = getCat('expense', id);
+        const paidAmt = st.list.filter(e => e.type === 'expense' && e.category === id).reduce((s, e) => s + Number(e.amount), 0);
+        return { c, paid: paidAmt > 0, paidAmt };
+      });
+      const paidBillsCount = billStatus.filter(b => b.paid).length;
+
+      const smartInsights = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="surface-card lg:col-span-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex items-center gap-4 card-lift">
+            <div class="relative w-[72px] h-[72px] shrink-0">
+              <svg viewBox="0 0 72 72" class="w-full h-full">
+                <circle cx="36" cy="36" r="28" fill="none" stroke="var(--border)" stroke-width="7" opacity="0.45"/>
+                <circle cx="36" cy="36" r="28" fill="none" stroke="${scoreColor}" stroke-width="7" stroke-linecap="round"
+                  stroke-dasharray="${scoreDash} ${scoreCircum - scoreDash}" transform="rotate(-90 36 36)"/>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center text-sm font-extrabold tabular-nums" style="color:${scoreColor}">${healthScore}</div>
+            </div>
+            <div class="min-w-0 space-y-0.5">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">${ui.lang === 'bn' ? 'ফিন্যান্সিয়াল হেলথ স্কোর' : 'Financial Health Score'}</div>
+              <div class="text-sm font-extrabold" style="color:${scoreColor}">${scoreGrade} (${healthScore}/100)</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-snug">
+                ${ui.lang === 'bn' ? 'সঞ্চয়ের হার, বাজেট, লক্ষ্য ও ঋণের অনুপাতে হিসাবকৃত।' : 'Based on savings rate, budgets, goals & dues.'}
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card lg:col-span-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 flex flex-col justify-between gap-2 card-lift">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-[var(--muted-foreground)]">${ui.lang === 'bn' ? 'জরুরি তহবিল রানওয়ে' : 'Emergency Runway'}</span>
+              <span style="color:#4f46e5">${ic('shield', 'w-4 h-4')}</span>
+            </div>
+            <div class="text-2xl font-extrabold tabular-nums sensitive" style="color:#4f46e5">${runwayMonths.toFixed(1)} <span class="text-xs font-bold text-[var(--muted-foreground)]">${ui.lang === 'bn' ? 'মাস' : 'mo'}</span></div>
+            <div class="text-xs text-[var(--muted-foreground)]">${ui.lang === 'bn' ? 'লক্ষ্য: কমপক্ষে ৬ মাসের খরচ জমা রাখা।' : 'Target: 6 months of expenses saved.'}</div>
+          </div>
+
+          <div class="surface-card lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 card-lift">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-extrabold flex items-center gap-1.5"><span style="color:#059669">${ic('check', 'w-4 h-4')}</span>${ui.lang === 'bn' ? 'মাসিক জরুরি বিল চেকলিস্ট' : 'Monthly Bill Checklist'}</span>
+              <span class="px-2 py-0.5 rounded-full font-bold tabular-nums" style="background:rgba(5,150,105,0.14); color:#059669">${paidBillsCount}/${billStatus.length}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${billStatus.map(b => b.paid
+                ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold" style="background:rgba(5,150,105,0.13); color:#059669">${ic('check', 'w-3 h-3')}${catName(b.c)}</span>`
+                : `<button onclick="logBillQuick('${b.c.id}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border border-dashed border-amber-500/60 hover:bg-amber-500/10 transition-colors" style="color:#d97706">${ic('plus', 'w-3 h-3')}${catName(b.c)}</button>`
+              ).join('')}
+            </div>
+          </div>
+        </div>`;
+
+      return `
+        <div class="space-y-4">
+          ${quickBar}
+          ${alertStrip}
+          ${kpis}
+          ${smartInsights}
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <section class="surface-card lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4 surface-tint">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-sm font-extrabold flex items-center gap-2"><span style="color:#0891b2">${ic('dashboard', 'w-4 h-4')}</span>${t().categoryBreakdown}</h2>
+                <button onclick="switchTab('settings')" class="text-xs font-bold accent-link hover:underline">${t().editBudget}</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 items-center">
+                <div class="sm:col-span-2">${renderDonutSVG(st.catArr, st.expense)}</div>
+                <div class="sm:col-span-3 space-y-3 max-h-[290px] overflow-y-auto pr-1">${catBars || `<div class="text-xs text-[var(--muted-foreground)] py-6 text-center">${t().noExpenseData}</div>`}</div>
+              </div>
+              ${st.catArr.length ? `<div class="grid grid-cols-2 gap-3 pt-3 border-t border-[var(--border)] text-xs">
+                <div><span class="text-[var(--muted-foreground)]">${t().highestSpend}:</span> <strong class="ml-1" style="color:${st.highest.cat.color}">${catName(st.highest.cat)}</strong></div>
+                <div class="text-right"><span class="text-[var(--muted-foreground)]">${t().lowestSpend}:</span> <strong class="ml-1" style="color:#059669">${catName(st.lowest.cat)}</strong></div>
+              </div>` : ''}
+            </section>
+            <section class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <h2 class="text-sm font-extrabold flex items-center gap-2"><span style="color:#6366f1">${ic('list', 'w-4 h-4')}</span>${t().recentTx}</h2>
+                  <button onclick="switchTab('transactions')" class="text-xs font-bold info-link hover:underline">${t().viewAll}</button>
+                </div>
+                <div>${recentRows || `<div class="py-8 text-center text-xs text-[var(--muted-foreground)]">${t().noTxData}</div>`}</div>
+              </div>
+              <button onclick="copyFixedFromPrevMonth()" class="w-full py-2.5 px-3 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-emerald-500 text-xs font-bold flex items-center justify-center gap-2 transition-colors">
+                ${ic('copy', 'w-3.5 h-3.5')} ${t().copyFixed}
+              </button>
+            </section>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <section class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-2">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold flex items-center gap-2"><span style="color:#06b6d4">${ic('trendUp', 'w-4 h-4')}</span>${t().dailyTrend}</h2>
+                <span class="text-xs text-[var(--muted-foreground)] tabular-nums sensitive">${t().dailyAvg}: ${fmtMoney(st.dailyAvg)}</span>
+              </div>
+              ${renderSparklineSVG(st.byDay, st.daysInMonth)}
+            </section>
+            <section class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+              <h2 class="text-sm font-extrabold flex items-center gap-2"><span style="color:#e2136e">${ic('wallet', 'w-4 h-4')}</span>${t().walletFlow}</h2>
+              <div class="grid grid-cols-2 gap-2">${walletCards || `<div class="col-span-2 text-xs text-[var(--muted-foreground)] py-4 text-center">${t().noTxData}</div>`}</div>
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border)] text-xs">
+                <button onclick="switchTab('goals')" class="rounded-xl p-2 text-left border border-[var(--border)] hover:border-indigo-500" style="background:rgba(79,70,229,0.08)">
+                  <div class="flex items-center gap-1 font-semibold" style="color:#4f46e5">${ic('target', 'w-3.5 h-3.5')} DPS</div>
+                  <div class="font-extrabold tabular-nums mt-0.5 sensitive">${fmtMoney(totalGoalSaved)}</div>
+                </button>
+                <button onclick="switchTab('dues')" class="rounded-xl p-2 text-left border border-[var(--border)] hover:border-emerald-500" style="background:rgba(5,150,105,0.08)">
+                  <div class="font-semibold truncate" style="color:#059669">${t().receivable}</div>
+                  <div class="font-extrabold tabular-nums mt-0.5 sensitive" style="color:#059669">${fmtMoney(openRecv)}</div>
+                </button>
+                <button onclick="switchTab('dues')" class="rounded-xl p-2 text-left border border-[var(--border)] hover:border-rose-500" style="background:rgba(225,29,72,0.08)">
+                  <div class="font-semibold truncate" style="color:#e11d48">${t().payable}</div>
+                  <div class="font-extrabold tabular-nums mt-0.5 sensitive" style="color:#e11d48">${fmtMoney(openPay)}</div>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>`;
+    }
+
+    function renderTransactions() {
+      const monthList = getMonthEntries(ui.selectedMonth), q = ui.txSearch.trim().toLowerCase();
+      const filtered = monthList.filter(e => {
+        if (ui.txTypeFilter !== 'all' && e.type !== ui.txTypeFilter) return false;
+        if (ui.txCatFilter !== 'all' && e.category !== ui.txCatFilter) return false;
+        if (q) {
+          const c = getCat(e.type, e.category);
+          if (!`${e.note || ''} ${c.bn} ${c.en} ${methodName(e.method)} ${e.date}`.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+      const allCats = [...CATEGORIES.expense, ...CATEGORIES.income];
+      const filtInc = filtered.filter(x => x.type === 'income').reduce((s, x) => s + Number(x.amount), 0);
+      const filtExp = filtered.filter(x => x.type === 'expense').reduce((s, x) => s + Number(x.amount), 0);
+      return `
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 flex-1">
+              <input id="tx-search" type="text" value="${ui.txSearch.replace(/"/g, '&quot;')}" placeholder="${t().searchPlaceholder}" class="w-full sm:w-64 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <select id="tx-type-filter" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-xs">
+                <option value="all" ${ui.txTypeFilter === 'all' ? 'selected' : ''}>${t().allTypes}</option>
+                <option value="expense" ${ui.txTypeFilter === 'expense' ? 'selected' : ''}>${t().expense}</option>
+                <option value="income" ${ui.txTypeFilter === 'income' ? 'selected' : ''}>${t().income}</option>
+              </select>
+              <select id="tx-cat-filter" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-xs">
+                <option value="all" ${ui.txCatFilter === 'all' ? 'selected' : ''}>${t().allCategories}</option>
+                ${allCats.map(c => `<option value="${c.id}" ${ui.txCatFilter === c.id ? 'selected' : ''}>${catName(c)}</option>`).join('')}
+              </select>
+            </div>
+            <button onclick="copyFixedFromPrevMonth()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-emerald-500 text-xs font-bold whitespace-nowrap">${ic('copy', 'w-3.5 h-3.5')} ${t().copyFixed}</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-4 text-xs border-y border-[var(--border)] py-2.5">
+            <span class="font-semibold">${filtered.length} ${t().entriesCount}</span>
+            <span class="font-bold tabular-nums sensitive" style="color:#059669">+${fmtMoney(filtInc)}</span>
+            <span class="font-bold tabular-nums sensitive" style="color:#e11d48">-${fmtMoney(filtExp)}</span>
+            <span class="font-bold tabular-nums sensitive">${t().netSavings}: ${fmtMoney(filtInc - filtExp)}</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]"><th class="px-3 py-2">${t().date}</th><th class="px-3 py-2">${t().category}</th><th class="px-3 py-2">${t().note}</th><th class="px-3 py-2">${t().method}</th><th class="px-3 py-2 text-right">${t().amount}</th><th class="px-3 py-2 text-right"></th></tr></thead>
+              <tbody>${filtered.length ? filtered.map(e => {
+                const c = getCat(e.type, e.category), m = methodObj(e.method), isInc = e.type === 'income';
+                return `<tr class="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--background)]/60">
+                  <td class="px-3 py-2.5 text-xs tabular-nums whitespace-nowrap">${e.date}</td>
+                  <td class="px-3 py-2.5 text-xs whitespace-nowrap"><span class="inline-flex items-center gap-2 font-semibold">${catBadge(c, 'w-7 h-7', 'w-3.5 h-3.5')}${catName(c)}</span></td>
+                  <td class="px-3 py-2.5 text-xs text-[var(--muted-foreground)] min-w-[140px]">${e.note || '—'}</td>
+                  <td class="px-3 py-2.5 text-xs whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-semibold" style="background:${m.bg}; color:${m.badge}">${methodName(e.method)}</span></td>
+                  <td class="px-3 py-2.5 text-xs font-extrabold tabular-nums text-right whitespace-nowrap sensitive" style="color:${isInc ? '#059669' : '#e11d48'}">${isInc ? '+' : '-'}${fmtMoney(e.amount)}</td>
+                  <td class="px-3 py-2.5 text-xs text-right whitespace-nowrap space-x-2">
+                    <button onclick="openEditModal('${e.id}')" class="inline-flex items-center info-link hover:underline font-semibold" title="${t().edit}">${ic('edit', 'w-3.5 h-3.5')}</button>
+                    <button onclick="deleteEntry('${e.id}')" class="inline-flex items-center danger-link hover:underline font-semibold" title="${t().delete}">${ic('trash', 'w-3.5 h-3.5')}</button>
+                  </td>
+                </tr>`;
+              }).join('') : `<tr><td colspan="6" class="px-3 py-8 text-center text-xs text-[var(--muted-foreground)]">${t().noTxData}</td></tr>`}</tbody>
+            </table>
+          </div>
+        </section>`;
+    }
+
+    function renderGoals() {
+      const colors = ['#059669', '#4f46e5', '#d97706', '#0284c7'];
+      const cards = state.goals.map((g, i) => {
+        const pct = g.target > 0 ? Math.min(100, (g.saved / g.target) * 100) : 0;
+        const rem = Math.max(0, g.target - g.saved), monthsLeft = g.monthly > 0 && rem > 0 ? Math.ceil(rem / g.monthly) : 0;
+        const clr = colors[i % colors.length], grad = GOAL_GRADS[i % GOAL_GRADS.length];
+        return `<div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3 card-lift">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white" style="background:${grad}">${ic(g.icon || 'target', 'w-5 h-5')}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-bold truncate">${g.name}</div>
+                <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${pct.toFixed(1)}% · ${monthsLeft > 0 ? `${monthsLeft} ${ui.lang === 'bn' ? 'মাস বাকি' : 'mo left'}` : (rem === 0 ? 'Done!' : '')}</div>
+              </div>
+            </div>
+            <button onclick="deleteGoal('${g.id}')" class="text-rose-500 hover:bg-rose-500/10 rounded-lg p-1">${ic('x', 'w-4 h-4')}</button>
+          </div>
+          <div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full transition-all" style="width:${pct}%; background:${grad}"></div></div>
+          <div class="flex items-center justify-between text-xs tabular-nums sensitive"><span class="font-extrabold" style="color:${clr}">${fmtMoney(g.saved)}</span><span class="text-[var(--muted-foreground)]">/ ${fmtMoney(g.target)}</span></div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+            <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${t().goalMonthly}: ${fmtMoney(g.monthly || 0)}</span>
+            <button onclick="depositGoal('${g.id}')" class="px-3 py-1.5 rounded-lg text-white text-xs font-bold" style="background:${grad}">${t().deposit}</button>
+          </div>
+        </div>`;
+      }).join('');
+      return `<div class="space-y-4">
+        <h2 class="text-base font-extrabold flex items-center gap-2"><span style="color:#4f46e5">${ic('target', 'w-5 h-5')}</span>${t().goalsTitle}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">${cards}</div>
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-bold flex items-center gap-1.5">${ic('plusCircle', 'w-4 h-4')} ${t().addGoal}</h3>
+          <form id="goal-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <input id="goal-name" required placeholder="${t().goalName}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs" />
+            <input id="goal-target" type="number" min="1" required placeholder="${t().goalTarget}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs tabular-nums" />
+            <input id="goal-saved" type="number" min="0" placeholder="${t().goalSaved}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs tabular-nums" />
+            <input id="goal-monthly" type="number" min="0" placeholder="${t().goalMonthly}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs tabular-nums" />
+            <button type="submit" class="px-4 py-2 rounded-xl btn-primary-grad text-xs font-bold">${t().save}</button>
+          </form>
+        </section>
+      </div>`;
+    }
+
+    function renderDues() {
+      const openRecv = state.dues.filter(d => !d.settled && d.type === 'receivable').reduce((s, d) => s + Number(d.amount), 0);
+      const openPay = state.dues.filter(d => !d.settled && d.type === 'payable').reduce((s, d) => s + Number(d.amount), 0);
+      return `<div class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-2xl p-4 kpi-income"><div class="text-xs kpi-sub">${t().receivable}</div><div class="text-xl font-extrabold tabular-nums mt-1 sensitive">${fmtMoney(openRecv)}</div></div>
+          <div class="rounded-2xl p-4 kpi-expense"><div class="text-xs kpi-sub">${t().payable}</div><div class="text-xl font-extrabold tabular-nums mt-1 sensitive">${fmtMoney(openPay)}</div></div>
+          <div class="rounded-2xl p-4 kpi-savings"><div class="text-xs kpi-sub">${ui.lang === 'bn' ? 'নিট অবস্থান' : 'Net Position'}</div><div class="text-xl font-extrabold tabular-nums mt-1 sensitive">${fmtMoney(openRecv - openPay)}</div></div>
+        </div>
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-bold flex items-center gap-1.5">${ic('plusCircle', 'w-4 h-4')} ${t().addDue}</h3>
+          <form id="due-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+            <select id="due-type" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs"><option value="receivable">${t().receivable}</option><option value="payable">${t().payable}</option></select>
+            <input id="due-person" required placeholder="${t().personName}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs" />
+            <input id="due-amount" type="number" min="1" required placeholder="${t().amount}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs tabular-nums" />
+            <input id="due-date" type="date" value="${new Date().toISOString().slice(0, 10)}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs tabular-nums" />
+            <input id="due-note" placeholder="${t().note}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs" />
+            <button type="submit" class="px-4 py-2 rounded-xl btn-primary-grad text-xs font-bold">${t().save}</button>
+          </form>
+        </section>
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead><tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]"><th class="px-3 py-2">${t().personName}</th><th class="px-3 py-2">${t().typeCol}</th><th class="px-3 py-2">${t().note}</th><th class="px-3 py-2">${t().date}</th><th class="px-3 py-2 text-right">${t().amount}</th><th class="px-3 py-2 text-right"></th></tr></thead>
+            <tbody>${state.dues.map(d => `<tr class="border-b border-[var(--border)] last:border-b-0 ${d.settled ? 'opacity-55' : ''}">
+              <td class="px-3 py-2.5 text-xs font-bold">${d.person}</td>
+              <td class="px-3 py-2.5 text-xs whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:${d.type === 'receivable' ? 'rgba(5,150,105,0.14)' : 'rgba(225,29,72,0.14)'}; color:${d.type === 'receivable' ? '#059669' : '#e11d48'}">${d.type === 'receivable' ? t().receivable : t().payable}</span></td>
+              <td class="px-3 py-2.5 text-xs text-[var(--muted-foreground)]">${d.note || '—'}</td>
+              <td class="px-3 py-2.5 text-xs tabular-nums whitespace-nowrap">${d.date || '—'}</td>
+              <td class="px-3 py-2.5 text-xs font-extrabold tabular-nums text-right sensitive" style="color:${d.type === 'receivable' ? '#059669' : '#e11d48'}">${fmtMoney(d.amount)}</td>
+              <td class="px-3 py-2.5 text-xs text-right whitespace-nowrap space-x-2">
+                <button onclick="toggleDueSettled('${d.id}')" class="inline-flex items-center gap-1 accent-link hover:underline font-bold">${ic('check', 'w-3.5 h-3.5')}${d.settled ? '↺' : t().markSettled}</button>
+                <button onclick="deleteDue('${d.id}')" class="inline-flex items-center text-rose-500 hover:underline">${ic('trash', 'w-3.5 h-3.5')}</button>
+              </td>
+            </tr>`).join('') || `<tr><td colspan="6" class="py-8 text-center text-xs text-[var(--muted-foreground)]">${t().noTxData}</td></tr>`}</tbody>
+          </table>
+        </section>
+      </div>`;
+    }
+
+    function renderYearly() {
+      const yr = ui.selectedYear, ys = computeYearStats(yr);
+      const years = [...new Set(['2026', '2027', ...state.entries.map(e => (e.date || '').slice(0, 4)).filter(Boolean)])].sort().reverse();
+      return `<div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-base font-extrabold flex items-center gap-2"><span style="color:#0891b2">${ic('calendar', 'w-5 h-5')}</span>${t().yearlyTitle} — ${yr}</h2>
+          <div class="flex items-center gap-2">
+            <select id="year-selector" class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-bold tabular-nums">${years.map(y => `<option value="${y}" ${y === yr ? 'selected' : ''}>${y}</option>`).join('')}</select>
+            <button onclick="openYearlyPrint()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-emerald-500 text-xs font-bold">${ic('printer', 'w-3.5 h-3.5')} ${t().yearlyReport}</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-2xl p-4 kpi-income"><div class="text-xs kpi-sub">${t().totalYearIncome}</div><div class="text-lg font-extrabold tabular-nums mt-1 sensitive">${fmtMoney(ys.totalInc)}</div><div class="text-xs kpi-sub mt-1 tabular-nums">${t().monthlyAvg}: ${fmtMoney(ys.totalInc / ys.activeCount)}</div></div>
+          <div class="rounded-2xl p-4 kpi-expense"><div class="text-xs kpi-sub">${t().totalYearExpense}</div><div class="text-lg font-extrabold tabular-nums mt-1 sensitive">${fmtMoney(ys.totalExp)}</div><div class="text-xs kpi-sub mt-1 tabular-nums">${t().monthlyAvg}: ${fmtMoney(ys.totalExp / ys.activeCount)}</div></div>
+          <div class="rounded-2xl p-4 kpi-savings"><div class="text-xs kpi-sub">${t().totalYearSavings}</div><div class="text-lg font-extrabold tabular-nums mt-1 sensitive">${fmtMoney(ys.totalSav)}</div><div class="text-xs kpi-sub mt-1 tabular-nums">${t().savingsRate}: ${ys.rate.toFixed(1)}%</div></div>
+          <div class="rounded-2xl p-4 kpi-highest"><div class="text-xs kpi-sub">${t().bestMonth}</div><div class="text-sm font-extrabold mt-1 truncate">${ys.bestMonth ? monthLabel(ys.bestMonth.ym) : '—'}</div><div class="text-xs kpi-sub mt-1 tabular-nums sensitive">${ys.bestMonth ? fmtMoney(ys.bestMonth.savings) : '—'}</div></div>
+        </div>
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5">${renderYearBarChartSVG(ys)}</section>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="lg:col-span-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]"><th class="px-3 py-2">${t().monthCol}</th><th class="px-3 py-2 text-right">${t().incomeCol}</th><th class="px-3 py-2 text-right">${t().expenseCol}</th><th class="px-3 py-2 text-right">${t().savingsCol}</th><th class="px-3 py-2 text-right">${t().rateCol}</th></tr></thead>
+              <tbody>${ys.months.map((m, i) => `<tr class="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--background)]/60 cursor-pointer" onclick="jumpToMonth('${m.ym}')">
+                <td class="px-3 py-2 text-xs font-bold whitespace-nowrap">${ui.lang === 'bn' ? MONTHS_BN[i] : MONTHS_EN[i]}</td>
+                <td class="px-3 py-2 text-xs text-right tabular-nums font-semibold sensitive" style="color:#059669">${fmtMoney(m.income)}</td>
+                <td class="px-3 py-2 text-xs text-right tabular-nums font-semibold sensitive" style="color:#e11d48">${fmtMoney(m.expense)}</td>
+                <td class="px-3 py-2 text-xs text-right tabular-nums font-extrabold sensitive" style="color:${m.savings >= 0 ? '#4f46e5' : '#e11d48'}">${fmtMoney(m.savings)}</td>
+                <td class="px-3 py-2 text-xs text-right tabular-nums">${m.income > 0 ? m.rate.toFixed(1) + '%' : '—'}</td>
+              </tr>`).join('')}</tbody>
+            </table>
+          </section>
+          <section class="lg:col-span-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-2">
+            <h3 class="text-sm font-extrabold mb-2">${t().categoryBreakdown} (${yr})</h3>
+            ${ys.catArr.map(i => `<div class="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-[var(--border)] last:border-b-0">
+              <span class="flex items-center gap-2 truncate font-semibold">${catBadge(i.cat, 'w-6 h-6', 'w-3.5 h-3.5')}<span class="truncate">${catName(i.cat)}</span></span>
+              <span class="tabular-nums shrink-0 font-bold sensitive">${fmtMoney(i.amount)} <span class="text-[var(--muted-foreground)] font-normal">(${i.pct.toFixed(1)}%)</span></span>
+            </div>`).join('') || `<div class="text-xs text-[var(--muted-foreground)] py-6 text-center">${t().noExpenseData}</div>`}
+          </section>
+        </div>
+      </div>`;
+    }
+
+    function renderSavings() {
+      const st = computeMonthStats(ui.selectedMonth), flexible = st.catArr.filter(x => !x.cat.fixed);
+      const top3 = [...flexible].sort((a, b) => (b.cat.group === 'want' ? b.amount * 1.4 : b.amount) - (a.cat.group === 'want' ? a.amount * 1.4 : a.amount)).slice(0, 3);
+      flexible.forEach(item => { if (ui.simCuts[item.cat.id] === undefined) ui.simCuts[item.cat.id] = item.cat.group === 'want' ? 20 : 10; });
+      const simM = flexible.reduce((s, item) => s + (item.amount * (ui.simCuts[item.cat.id] || 0)) / 100, 0);
+      const newRate = st.income > 0 ? ((st.savings + simM) / st.income) * 100 : 0;
+      const needsPct = st.income > 0 ? (st.needs / st.income) * 100 : 0;
+      const wantsPct = st.income > 0 ? (st.wants / st.income) * 100 : 0;
+      const savPct = st.income > 0 ? Math.max(0, (st.savings / st.income) * 100) : 0;
+      const rankGrads = ['linear-gradient(135deg,#e11d48,#f97316)', 'linear-gradient(135deg,#d97706,#eab308)', 'linear-gradient(135deg,#4f46e5,#06b6d4)'];
+
+      return `<div class="space-y-4">
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+          <div><h2 class="text-base font-extrabold flex items-center gap-2"><span style="color:#059669">${ic('sparkles', 'w-5 h-5')}</span>${t().savingsTitle}</h2><p class="text-xs text-[var(--muted-foreground)] mt-0.5">${t().savingsSub}</p></div>
+          <h3 class="text-sm font-bold pt-1">${t().topCutTitle}</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            ${top3.map((item, idx) => {
+              const rec = item.cat.group === 'want' ? 25 : 10, mSave = item.amount * rec / 100;
+              return `<div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-4 space-y-2.5 card-lift">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full text-white" style="background:${rankGrads[idx]}">#${idx + 1}</span>
+                  <span class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">${item.pct.toFixed(1)}%</span>
+                </div>
+                <div class="flex items-center gap-2.5">${catBadge(item.cat, 'w-9 h-9', 'w-4 h-4')}<div><div class="text-sm font-bold">${catName(item.cat)}</div><div class="text-xs text-[var(--muted-foreground)] tabular-nums sensitive">${fmtMoney(item.amount)}</div></div></div>
+                <div class="pt-2 border-t border-[var(--border)] text-xs font-extrabold tabular-nums sensitive" style="color:#059669">-${rec}% → ${fmtMoney(mSave)}/${ui.lang === 'bn' ? 'মাস' : 'mo'} · ${fmtMoney(mSave * 12)}/${ui.lang === 'bn' ? 'বছর' : 'yr'}</div>
+              </div>`;
+            }).join('') || `<div class="col-span-3 text-xs text-[var(--muted-foreground)] py-4 text-center">${t().noExpenseData}</div>`}
+          </div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <section class="lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+            <div><h3 class="text-sm font-extrabold">${t().simulatorTitle}</h3><p class="text-xs text-[var(--muted-foreground)]">${t().simulatorSub}</p></div>
+            <div class="grid grid-cols-3 gap-2 rounded-2xl hero-soft border p-3 text-center">
+              <div><div class="text-xs text-[var(--muted-foreground)]">${t().savePerMonth}</div><div id="sim-monthly" class="text-sm sm:text-base font-extrabold tabular-nums mt-0.5 sensitive" style="color:#059669">${fmtMoney(simM)}</div></div>
+              <div><div class="text-xs text-[var(--muted-foreground)]">${t().savePerYear}</div><div id="sim-yearly" class="text-sm sm:text-base font-extrabold tabular-nums mt-0.5 sensitive" style="color:#0891b2">${fmtMoney(simM * 12)}</div></div>
+              <div><div class="text-xs text-[var(--muted-foreground)]">${t().newSavingsRate}</div><div id="sim-rate" class="text-sm sm:text-base font-extrabold tabular-nums mt-0.5" style="color:#4f46e5">${newRate.toFixed(1)}%</div></div>
+            </div>
+            <div>${flexible.map(item => {
+              const pct = ui.simCuts[item.cat.id] || 0;
+              return `<div class="space-y-1.5 py-2 border-b border-[var(--border)] last:border-b-0">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span class="flex items-center gap-2 font-semibold">${catBadge(item.cat, 'w-6 h-6', 'w-3.5 h-3.5')}${catName(item.cat)} <span class="text-[var(--muted-foreground)] tabular-nums sensitive">(${fmtMoney(item.amount)})</span></span>
+                  <span class="tabular-nums font-bold sensitive" style="color:#059669">-${pct}% → ${fmtMoney(item.amount * pct / 100)}/${ui.lang === 'bn' ? 'মাস' : 'mo'}</span>
+                </div>
+                <input type="range" min="0" max="50" step="5" value="${pct}" data-sim-cat="${item.cat.id}" class="sim-slider w-full accent-emerald-600" />
+              </div>`;
+            }).join('')}</div>
+          </section>
+          <section class="lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+            <h3 class="text-sm font-extrabold">${t().ruleTitle}</h3>
+            <div class="space-y-3.5 text-xs">
+              <div><div class="flex justify-between mb-1"><span>${t().needsLbl}</span><span class="font-bold tabular-nums">${needsPct.toFixed(1)}%</span></div><div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, needsPct)}%; background:linear-gradient(90deg,#2563eb,#06b6d4)"></div></div><div class="text-[var(--muted-foreground)] tabular-nums mt-1 sensitive">${fmtMoney(st.needs)}</div></div>
+              <div><div class="flex justify-between mb-1"><span>${t().wantsLbl}</span><span class="font-bold tabular-nums" style="color:${wantsPct > 30 ? '#e11d48' : '#059669'}">${wantsPct.toFixed(1)}%</span></div><div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, wantsPct)}%; background:linear-gradient(90deg,#f59e0b,#f43f5e)"></div></div><div class="text-[var(--muted-foreground)] tabular-nums mt-1 sensitive">${fmtMoney(st.wants)}</div></div>
+              <div><div class="flex justify-between mb-1"><span>${t().savingsGoalLbl}</span><span class="font-bold tabular-nums" style="color:${savPct < 20 ? '#e11d48' : '#059669'}">${savPct.toFixed(1)}%</span></div><div class="h-3 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100, savPct)}%; background:linear-gradient(90deg,#059669,#14b8a6)"></div></div><div class="text-[var(--muted-foreground)] tabular-nums mt-1 sensitive">${fmtMoney(st.savings)}</div></div>
+            </div>
+            <div class="rounded-xl hero-soft border p-3 text-xs text-[var(--foreground)] leading-relaxed">
+              ${ui.lang === 'bn' ? 'টিপস: বেতন পাওয়ার দিনেই অন্তত ২০% আলাদা DPS বা সেভিংস অ্যাকাউন্টে সরিয়ে রাখুন—বাকি টাকায় পুরো মাস চালালে সঞ্চয় নিশ্চিত হবে।' : 'Tip: Move at least 20% to a DPS or savings account on payday, then budget the rest for the month.'}
+            </div>
+          </section>
+        </div>
+      </div>`;
+    }
+
+    function renderTools() {
+      const c = ui.calc, r = (c.dpsRate / 100) / 12, n = c.dpsYears * 12, dpsDeposit = c.dpsMonthly * n;
+      const dpsTotal = r > 0 ? c.dpsMonthly * (((Math.pow(1 + r, n) - 1) / r) * (1 + r)) : dpsDeposit;
+      const zakatNet = Math.max(0, c.zakatCash + c.zakatGold - c.zakatDebt), zakatDue = zakatNet * 0.025;
+      const er = (c.emiRate / 100) / 12, en = c.emiYears * 12;
+      const emi = er > 0 ? (c.emiAmount * er * Math.pow(1 + er, en)) / (Math.pow(1 + er, en) - 1) : c.emiAmount / Math.max(1, en);
+
+      return `<div class="space-y-4">
+        <h2 class="text-base font-extrabold flex items-center gap-2"><span style="color:#7c3aed">${ic('calculator', 'w-5 h-5')}</span>${t().toolsTitle}</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3 card-lift">
+            <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl text-white flex items-center justify-center" style="background:linear-gradient(135deg,#059669,#0d9488)">${ic('bank', 'w-4 h-4')}</span><h3 class="text-sm font-extrabold">${t().dpsCalc}</h3></div>
+            <div class="space-y-2 text-xs">
+              <label class="block font-medium">${ui.lang === 'bn' ? 'মাসিক জমা (৳)' : 'Monthly Deposit (৳)'}<input data-calc="dpsMonthly" type="number" value="${c.dpsMonthly}" class="calc-inp mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums font-bold" /></label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="block font-medium">${ui.lang === 'bn' ? 'বছর' : 'Years'}<input data-calc="dpsYears" type="number" min="1" max="30" value="${c.dpsYears}" class="calc-inp mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums" /></label>
+                <label class="block font-medium">${ui.lang === 'bn' ? 'হার (%)' : 'Rate (%)'}<input data-calc="dpsRate" type="number" step="0.1" value="${c.dpsRate}" class="calc-inp mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums" /></label>
+              </div>
+            </div>
+            <div class="rounded-xl p-3 space-y-1 text-xs text-white" style="background:linear-gradient(135deg,#059669,#0d9488)">
+              <div class="flex justify-between"><span>${ui.lang === 'bn' ? 'মোট জমা:' : 'Deposited:'}</span><strong class="tabular-nums">${fmtMoney(dpsDeposit)}</strong></div>
+              <div class="flex justify-between"><span>${ui.lang === 'bn' ? 'মুনাফা:' : 'Profit:'}</span><strong class="tabular-nums">+${fmtMoney(dpsTotal - dpsDeposit)}</strong></div>
+              <div class="flex justify-between pt-1.5 border-t border-white/25 text-sm"><span>${ui.lang === 'bn' ? 'মেয়াদ শেষে:' : 'Maturity:'}</span><strong class="tabular-nums">${fmtMoney(dpsTotal)}</strong></div>
+            </div>
+          </section>
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3 card-lift">
+            <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl text-white flex items-center justify-center" style="background:linear-gradient(135deg,#7c3aed,#db2777)">${ic('handHeart', 'w-4 h-4')}</span><h3 class="text-sm font-extrabold">${t().zakatCalc}</h3></div>
+            <div class="space-y-2 text-xs">
+              <label class="block font-medium">${ui.lang === 'bn' ? 'নগদ / ব্যাংক / সঞ্চয় (৳)' : 'Cash / Bank (৳)'}<input data-calc="zakatCash" type="number" value="${c.zakatCash}" class="calc-inp mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums font-bold" /></label>
+              <label class="block font-medium">${ui.lang === 'bn' ? 'সোনা / রুপা / বিনিয়োগ (৳)' : 'Gold / Invest (৳)'}<input data-calc="zakatGold" type="number" value="${c.zakatGold}" class="calc-inp mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums" /></label>
+              <label class="block font-medium">${ui.lang === 'bn' ? 'চলতি ঋণ বাদ (৳)' : 'Debt / Liabilities (৳)'}<input data-calc="zakatDebt" type="number" value="${c.zakatDebt}" class="calc-inp mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums" /></label>
+            </div>
+            <div class="rounded-xl p-3 space-y-1 text-xs text-white" style="background:linear-gradient(135deg,#7c3aed,#db2777)">
+              <div class="flex justify-between"><span>${ui.lang === 'bn' ? 'যাকাতযোগ্য সম্পদ:' : 'Net Wealth:'}</span><strong class="tabular-nums">${fmtMoney(zakatNet)}</strong></div>
+              <div class="flex justify-between pt-1.5 border-t border-white/25 text-sm"><span>${ui.lang === 'bn' ? 'প্রদেয় যাকাত:' : 'Zakat (2.5%):'}</span><strong class="tabular-nums">${fmtMoney(zakatDue)}</strong></div>
+            </div>
+          </section>
+          <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3 card-lift">
+            <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl text-white flex items-center justify-center" style="background:linear-gradient(135deg,#2563eb,#0891b2)">${ic('home', 'w-4 h-4')}</span><h3 class="text-sm font-extrabold">${t().emiCalc}</h3></div>
+            <div class="space-y-2 text-xs">
+              <label class="block font-medium">${ui.lang === 'bn' ? 'ঋণের পরিমাণ (৳)' : 'Loan Amount (৳)'}<input data-calc="emiAmount" type="number" value="${c.emiAmount}" class="calc-inp mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums font-bold" /></label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="block font-medium">${ui.lang === 'bn' ? 'সুদ (%)' : 'Interest (%)'}<input data-calc="emiRate" type="number" step="0.1" value="${c.emiRate}" class="calc-inp mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums" /></label>
+                <label class="block font-medium">${ui.lang === 'bn' ? 'বছর' : 'Years'}<input data-calc="emiYears" type="number" min="1" max="30" value="${c.emiYears}" class="calc-inp mt-1 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums" /></label>
+              </div>
+            </div>
+            <div class="rounded-xl p-3 space-y-1 text-xs text-white" style="background:linear-gradient(135deg,#2563eb,#0891b2)">
+              <div class="flex justify-between"><span>${ui.lang === 'bn' ? 'মোট পরিশোধ:' : 'Total Payment:'}</span><strong class="tabular-nums">${fmtMoney(emi * en)}</strong></div>
+              <div class="flex justify-between pt-1.5 border-t border-white/25 text-sm"><span>${ui.lang === 'bn' ? 'মাসিক কিস্তি:' : 'Monthly EMI:'}</span><strong class="tabular-nums">${fmtMoney(emi)}</strong></div>
+            </div>
+          </section>
+        </div>
+      </div>`;
+    }
+
+    function renderReport() {
+      const isM = ui.reportMode === 'monthly', today = new Date().toISOString().slice(0, 10);
+      const logoMark = `<div class="w-10 h-10 rounded-xl logo-grad flex items-center justify-center shrink-0"><span style="color:#fff;font-weight:800;font-size:18px;">৳</span></div>`;
+      let body = '';
+      if (isM) {
+        const st = computeMonthStats(ui.selectedMonth);
+        body = `<div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+          <div class="flex items-center gap-3">${logoMark}<div><h2 class="text-lg font-extrabold">${t().brandTitle} — ${t().monthlyReport}</h2><p class="text-xs text-[var(--muted-foreground)] print-muted">${state.profileName} · ${monthLabel(ui.selectedMonth)}</p></div></div>
+          <div class="text-xs text-right text-[var(--muted-foreground)] print-muted tabular-nums">${t().preparedOn}: ${today}</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">
+          <div class="p-3 rounded-xl border border-[var(--border)]"><div class="text-xs print-muted text-[var(--muted-foreground)]">${t().totalIncome}</div><div class="text-base font-bold tabular-nums">${fmtMoney(st.income)}</div></div>
+          <div class="p-3 rounded-xl border border-[var(--border)]"><div class="text-xs print-muted text-[var(--muted-foreground)]">${t().totalExpense}</div><div class="text-base font-bold tabular-nums">${fmtMoney(st.expense)}</div></div>
+          <div class="p-3 rounded-xl border border-[var(--border)]"><div class="text-xs print-muted text-[var(--muted-foreground)]">${t().netSavings}</div><div class="text-base font-bold tabular-nums">${fmtMoney(st.savings)}</div></div>
+          <div class="p-3 rounded-xl border border-[var(--border)]"><div class="text-xs print-muted text-[var(--muted-foreground)]">${t().savingsRate}</div><div class="text-base font-bold tabular-nums">${st.rate.toFixed(1)}%</div></div>
+        </div>
+        <h4 class="text-sm font-bold mb-2">${t().categoryBreakdown}</h4>
+        <table class="print-table w-full text-left border-collapse border border-[var(--border)]">
+          <thead><tr class="bg-[var(--background)] border-b border-[var(--border)] text-xs"><th class="py-2 px-3">${t().catCol}</th><th class="py-2 px-3">${t().typeCol}</th><th class="py-2 px-3 text-right">${t().amount}</th><th class="py-2 px-3 text-right">${t().shareCol}</th></tr></thead>
+          <tbody>${st.catArr.map(i => `<tr class="border-b border-[var(--border)] text-xs"><td class="py-2 px-3">${catName(i.cat)}</td><td class="py-2 px-3">${i.cat.fixed ? t().fixedTag : t().flexTag}</td><td class="py-2 px-3 text-right tabular-nums">${fmtMoney(i.amount)}</td><td class="py-2 px-3 text-right tabular-nums">${i.pct.toFixed(1)}%</td></tr>`).join('') || `<tr><td colspan="4" class="py-4 text-center text-xs">${t().noExpenseData}</td></tr>`}</tbody>
+        </table>
+        ${ui.reportIncludeLedger ? `<div class="mt-6"><h4 class="text-sm font-bold mb-2">${t().tabs.transactions} (${st.list.length})</h4>
+          <table class="print-table w-full text-left border-collapse border border-[var(--border)]">
+            <thead><tr class="bg-[var(--background)] border-b border-[var(--border)] text-xs"><th class="py-2 px-2">${t().date}</th><th class="py-2 px-2">${t().category}</th><th class="py-2 px-2">${t().note}</th><th class="py-2 px-2">${t().method}</th><th class="py-2 px-2 text-right">${t().amount}</th></tr></thead>
+            <tbody>${st.list.map(e => `<tr class="border-b border-[var(--border)] text-xs"><td class="py-1.5 px-2 tabular-nums whitespace-nowrap">${e.date}</td><td class="py-1.5 px-2">${catName(getCat(e.type, e.category))}</td><td class="py-1.5 px-2">${e.note || '—'}</td><td class="py-1.5 px-2">${methodName(e.method)}</td><td class="py-1.5 px-2 text-right tabular-nums font-medium">${e.type === 'income' ? '+' : '-'}${fmtMoney(e.amount)}</td></tr>`).join('')}</tbody>
+          </table></div>` : ''}`;
+      } else {
+        const ys = computeYearStats(ui.selectedYear);
+        body = `<div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+          <div class="flex items-center gap-3">${logoMark}<div><h2 class="text-lg font-extrabold">${t().brandTitle} — ${t().yearlyReport}</h2><p class="text-xs text-[var(--muted-foreground)] print-muted">${state.profileName} · ${ui.selectedYear}</p></div></div>
+          <div class="text-xs text-right text-[var(--muted-foreground)] print-muted tabular-nums">${t().preparedOn}: ${today}</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">
+          <div class="p-3 rounded-xl border border-[var(--border)]"><div class="text-xs print-muted text-[var(--muted-foreground)]">${t().totalYearIncome}</div><div class="text-base font-bold tabular-nums">${fmtMoney(ys.totalInc)}</div></div>
+          <div class="p-3 rounded-xl border border-[var(--border)]"><div class="text-xs print-muted text-[var(--muted-foreground)]">${t().totalYearExpense}</div><div class="text-base font-bold tabular-nums">${fmtMoney(ys.totalExp)}</div></div>
+          <div class="p-3 rounded-xl border border-[var(--border)]"><div class="text-xs print-muted text-[var(--muted-foreground)]">${t().totalYearSavings}</div><div class="text-base font-bold tabular-nums">${fmtMoney(ys.totalSav)}</div></div>
+          <div class="p-3 rounded-xl border border-[var(--border)]"><div class="text-xs print-muted text-[var(--muted-foreground)]">${t().savingsRate}</div><div class="text-base font-bold tabular-nums">${ys.rate.toFixed(1)}%</div></div>
+        </div>
+        <table class="print-table w-full text-left border-collapse border border-[var(--border)]">
+          <thead><tr class="bg-[var(--background)] border-b border-[var(--border)] text-xs"><th class="py-2 px-3">${t().monthCol}</th><th class="py-2 px-3 text-right">${t().incomeCol}</th><th class="py-2 px-3 text-right">${t().expenseCol}</th><th class="py-2 px-3 text-right">${t().savingsCol}</th><th class="py-2 px-3 text-right">${t().rateCol}</th></tr></thead>
+          <tbody>${ys.months.map((m, i) => `<tr class="border-b border-[var(--border)] text-xs"><td class="py-1.5 px-3 font-medium">${ui.lang === 'bn' ? MONTHS_BN[i] : MONTHS_EN[i]}</td><td class="py-1.5 px-3 text-right tabular-nums">${fmtMoney(m.income)}</td><td class="py-1.5 px-3 text-right tabular-nums">${fmtMoney(m.expense)}</td><td class="py-1.5 px-3 text-right tabular-nums font-semibold">${fmtMoney(m.savings)}</td><td class="py-1.5 px-3 text-right tabular-nums">${m.income > 0 ? m.rate.toFixed(1) + '%' : '—'}</td></tr>`).join('')}</tbody>
+        </table>`;
+      }
+      return `<div class="space-y-4">
+        <div class="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="inline-flex rounded-xl border border-[var(--border)] overflow-hidden">
+              <button onclick="setReportMode('monthly')" class="px-3.5 py-1.5 text-xs font-bold ${isM ? 'tab-active' : 'bg-[var(--background)]'}">${t().monthlyReport}</button>
+              <button onclick="setReportMode('yearly')" class="px-3.5 py-1.5 text-xs font-bold ${!isM ? 'tab-active' : 'bg-[var(--background)]'}">${t().yearlyReport}</button>
+            </div>
+            ${isM ? `<label class="inline-flex items-center gap-1.5 text-xs cursor-pointer"><input type="checkbox" id="toggle-ledger" ${ui.reportIncludeLedger ? 'checked' : ''} class="accent-emerald-600"/><span>${t().includeLedger}</span></label>` : ''}
+          </div>
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl btn-primary-grad text-xs font-bold">${ic('printer', 'w-3.5 h-3.5')} ${t().printNow}</button>
+        </div>
+        <section class="print-surface rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 sm:p-8">
+          ${body}
+          <div class="mt-10 pt-4 border-t border-[var(--border)] flex justify-between text-xs text-[var(--muted-foreground)] print-muted"><span>${t().brandTitle} · ${state.profileName}</span><span class="border-t border-[var(--border)] px-6 pt-1">${t().signature}</span></div>
+        </section>
+      </div>`;
+    }
+
+    function renderSettings() {
+      const themeCards = THEMES.map(th => {
+        const active = ui.theme === th.id;
+        return `<button type="button" onclick="setTheme('${th.id}')" class="rounded-xl p-2.5 border text-left transition-all flex items-center gap-2 ${active ? 'border-2 font-bold shadow-xs' : 'border-[var(--border)] opacity-85 hover:opacity-100'}" style="border-color:${active ? th.accent : ''}; background:${th.id === 'dark' ? '#0f172a' : th.swatch}; color:${th.id === 'dark' ? '#f8fafc' : '#0f172a'}">
+          <span class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 text-white" style="background:${th.accent}">${ic(th.icon, 'w-3.5 h-3.5')}</span>
+          <span class="text-xs truncate">${ui.lang === 'bn' ? th.bn : th.en}</span>
+        </button>`;
+      }).join('');
+      const budgetInputs = CATEGORIES.expense.map(c => `
+        <div class="flex items-center justify-between gap-2">
+          <label class="flex items-center gap-2 text-xs font-semibold truncate">${catBadge(c, 'w-7 h-7', 'w-3.5 h-3.5')}<span class="truncate">${catName(c)}</span></label>
+          <input type="number" min="0" data-budget-cat="${c.id}" value="${state.budgets[c.id] || ''}" placeholder="0" class="budget-input w-28 rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-xs text-right tabular-nums font-bold" />
+        </div>`).join('');
+      return `<div class="space-y-4">
+        <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+          <h2 class="text-sm font-extrabold flex items-center gap-2"><span style="color:#0891b2">${ic('palette', 'w-4 h-4')}</span>${ui.lang === 'bn' ? 'অ্যাপের থিম ও ব্যাকগ্রাউন্ড পছন্দ করুন' : 'Choose App Theme & Background'}</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">${themeCards}</div>
+        </section>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-4">
+          <h2 class="text-sm font-extrabold flex items-center gap-2"><span style="color:#4f46e5">${ic('share', 'w-4 h-4')}</span>${t().backupTitle}</h2>
+          <div class="space-y-1.5">
+            <label class="text-xs text-[var(--muted-foreground)] font-medium">${t().profileName}</label>
+            <div class="flex gap-2">
+              <input id="profile-name-inp" value="${(state.profileName || '').replace(/"/g, '&quot;')}" class="flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-xs font-bold" />
+              <button onclick="saveProfileName()" class="px-4 py-2 rounded-xl btn-primary-grad text-xs font-bold">${t().saveProfile}</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="exportCSV()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-emerald-500 text-xs font-semibold">${ic('download', 'w-4 h-4')} ${t().exportCsv}</button>
+            <button onclick="exportJSON()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-indigo-500 text-xs font-semibold">${ic('download', 'w-4 h-4')} ${t().exportJson}</button>
+            <label class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-cyan-500 text-xs font-semibold cursor-pointer">${ic('upload', 'w-4 h-4')} ${t().importJson}<input id="import-json-input" type="file" accept=".json" class="hidden" /></label>
+            <button onclick="loadDemoData()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:border-amber-500 text-xs font-semibold">${ic('refresh', 'w-4 h-4')} ${t().loadDemo}</button>
+          </div>
+          <div class="rounded-xl hero-soft border p-3 text-xs leading-relaxed">${t().shareHint}</div>
+          <div class="pt-2 border-t border-[var(--border)]">
+            <button onclick="clearAllData()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-rose-500 danger-link hover:bg-rose-600 hover:text-white text-xs font-bold transition-colors">${ic('trash', 'w-3.5 h-3.5')} ${t().clearAll}</button>
+          </div>
+        </section>
+        <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3">
+          <h2 class="text-sm font-extrabold flex items-center gap-2"><span style="color:#059669">${ic('target', 'w-4 h-4')}</span>${t().budgetTitle}</h2>
+          <div class="space-y-2.5 max-h-[370px] overflow-y-auto pr-1">${budgetInputs}</div>
+          <button onclick="saveBudgets()" class="w-full py-2.5 rounded-xl btn-primary-grad text-xs font-bold">${t().saveBudgets}</button>
+        </section>
+      </div></div>`;
+    }
+
+    function updateChrome() {
+      document.body.dataset.theme = ui.theme;
+      document.body.classList.toggle('privacy-blur', ui.privacy);
+      const curTh = THEMES.find(x => x.id === ui.theme) || THEMES[0];
+      document.getElementById('theme-icon').innerHTML = ic(curTh.icon, 'w-4 h-4');
+      document.getElementById('theme-lbl').textContent = ui.lang === 'bn' ? curTh.bn : curTh.en;
+      document.getElementById('theme-toggle-mobile').innerHTML = ic(curTh.icon, 'w-4 h-4');
+      document.getElementById('brand-title').textContent = t().brandTitle;
+      document.getElementById('brand-subtitle').textContent = t().brandSubtitle;
+      document.getElementById('lbl-print-btn').textContent = t().printBtn;
+      document.getElementById('lbl-add-btn').textContent = t().addBtn;
+      document.getElementById('prev-month').innerHTML = ic('chevL', 'w-4 h-4');
+      document.getElementById('next-month').innerHTML = ic('chevR', 'w-4 h-4');
+      document.getElementById('privacy-icon').innerHTML = ic(ui.privacy ? 'eyeOff' : 'eye', 'w-4 h-4');
+      document.getElementById('privacy-lbl').textContent = ui.privacy ? t().show : t().hide;
+      document.getElementById('privacy-toggle-mobile').innerHTML = ic(ui.privacy ? 'eyeOff' : 'eye', 'w-4 h-4');
+      document.getElementById('lang-icon').innerHTML = ic('globe', 'w-4 h-4');
+      document.getElementById('lang-toggle-mobile').textContent = ui.lang === 'bn' ? 'EN' : 'বাং';
+      document.getElementById('print-btn-icon').innerHTML = ic('printer', 'w-4 h-4');
+      document.getElementById('add-btn-icon').innerHTML = ic('plus', 'w-4 h-4');
+      document.getElementById('fab-add-btn').innerHTML = ic('plus', 'w-6 h-6');
+      document.getElementById('close-modal-btn').innerHTML = ic('x', 'w-5 h-5');
+      document.getElementById('footer-note').textContent = t().footerNote;
+      document.getElementById('footer-share-btn').textContent = t().shareBtn;
+      document.getElementById('footer-storage').textContent = `${state.entries.length} ${t().entriesCount}`;
+      document.getElementById('month-picker').value = ui.selectedMonth;
+
+      const banner = document.getElementById('demo-banner');
+      if (state.isDemo) { banner.classList.remove('hidden'); document.getElementById('demo-banner-text').textContent = t().demoBanner; document.getElementById('clear-demo-inline').textContent = t().clearDemoStart; }
+      else banner.classList.add('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const k = btn.dataset.tab, meta = TAB_META.find(x => x.key === k) || { icon: 'box' };
+        btn.innerHTML = `<span class="inline-flex items-center gap-1.5">${ic(meta.icon, 'w-3.5 h-3.5')}<span>${t().tabs[k]}</span></span>`;
+        btn.className = k === ui.tab
+          ? 'tab-btn px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap tab-active transition-all'
+          : 'tab-btn px-3 py-2 rounded-xl text-xs font-semibold whitespace-nowrap text-[var(--muted-foreground)] hover:bg-[var(--card)] hover:text-[var(--foreground)] transition-colors';
+      });
+    }
+
+    function render() {
+      updateChrome();
+      const c = document.getElementById('tab-content');
+      if (ui.tab === 'dashboard') c.innerHTML = renderDashboard();
+      else if (ui.tab === 'transactions') c.innerHTML = renderTransactions();
+      else if (ui.tab === 'goals') c.innerHTML = renderGoals();
+      else if (ui.tab === 'dues') c.innerHTML = renderDues();
+      else if (ui.tab === 'yearly') c.innerHTML = renderYearly();
+      else if (ui.tab === 'savings') c.innerHTML = renderSavings();
+      else if (ui.tab === 'tools') c.innerHTML = renderTools();
+      else if (ui.tab === 'report') c.innerHTML = renderReport();
+      else if (ui.tab === 'settings') c.innerHTML = renderSettings();
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      const bind = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
+      bind('tx-search', 'input', e => { ui.txSearch = e.target.value; render(); });
+      bind('tx-type-filter', 'change', e => { ui.txTypeFilter = e.target.value; render(); });
+      bind('tx-cat-filter', 'change', e => { ui.txCatFilter = e.target.value; render(); });
+      bind('year-selector', 'change', e => { ui.selectedYear = e.target.value; render(); });
+      bind('toggle-ledger', 'change', e => { ui.reportIncludeLedger = e.target.checked; render(); });
+      bind('import-json-input', 'change', handleImportJSON);
+      bind('goal-form', 'submit', e => {
+        e.preventDefault();
+        state.goals.push({ id: 'g_' + Date.now(), name: document.getElementById('goal-name').value.trim(), target: Number(document.getElementById('goal-target').value) || 0, saved: Number(document.getElementById('goal-saved').value) || 0, monthly: Number(document.getElementById('goal-monthly').value) || 0, icon: 'target' });
+        state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
+      });
+      bind('due-form', 'submit', e => {
+        e.preventDefault();
+        state.dues.unshift({ id: 'd_' + Date.now(), type: document.getElementById('due-type').value, person: document.getElementById('due-person').value.trim(), amount: Number(document.getElementById('due-amount').value) || 0, date: document.getElementById('due-date').value, note: document.getElementById('due-note').value.trim(), settled: false });
+        state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
+      });
+      document.querySelectorAll('.calc-inp').forEach(inp => inp.addEventListener('change', e => { ui.calc[e.target.dataset.calc] = Number(e.target.value) || 0; render(); }));
+      document.querySelectorAll('.sim-slider').forEach(slider => {
+        slider.addEventListener('input', e => {
+          const catId = e.target.dataset.simCat; ui.simCuts[catId] = Number(e.target.value);
+          const st = computeMonthStats(ui.selectedMonth), flex = st.catArr.filter(x => !x.cat.fixed);
+          const simM = flex.reduce((s, item) => s + (item.amount * (ui.simCuts[item.cat.id] || 0)) / 100, 0);
+          const nr = st.income > 0 ? ((st.savings + simM) / st.income) * 100 : 0;
+          const mEl = document.getElementById('sim-monthly'), yEl = document.getElementById('sim-yearly'), rEl = document.getElementById('sim-rate');
+          if (mEl) mEl.textContent = fmtMoney(simM); if (yEl) yEl.textContent = fmtMoney(simM * 12); if (rEl) rEl.textContent = nr.toFixed(1) + '%';
+          const item = flex.find(x => x.cat.id === catId), lbl = e.target.previousElementSibling?.querySelector('span:last-child');
+          if (item && lbl) lbl.textContent = `-${ui.simCuts[catId]}% → ${fmtMoney(item.amount * ui.simCuts[catId] / 100)}/${ui.lang === 'bn' ? 'মাস' : 'mo'}`;
+        });
+      });
+    }
+
+    window.switchTab = tab => { ui.tab = tab; render(); };
+    window.jumpToMonth = ym => { ui.selectedMonth = ym; ui.selectedYear = ym.slice(0, 4); ui.tab = 'dashboard'; render(); };
+    window.setReportMode = m => { ui.reportMode = m; render(); };
+    window.openYearlyPrint = () => { ui.reportMode = 'yearly'; ui.tab = 'report'; render(); };
+    window.logBillQuick = catId => {
+      openAddModal();
+      setModalType('expense', catId);
+      const bAmt = state.budgets[catId];
+      if (bAmt) document.getElementById('entry-amount').value = bAmt;
+    };
+    window.quickAdd = idx => {
+      const q = QUICK_TEMPLATES[idx];
+      const date = ui.selectedMonth === new Date().toISOString().slice(0, 7) ? new Date().toISOString().slice(0, 10) : ui.selectedMonth + '-15';
+      const entry = { id: 'tx_' + Date.now() + '_' + idx, date, type: 'expense', category: q.cat, amount: q.amt, method: q.method, note: ui.lang === 'bn' ? q.labelBn : q.labelEn };
+      state.entries.push(entry); state.isDemo = false; saveState(state);
+      showToast(`${entry.note} (${fmtMoney(q.amt)})`, () => { state.entries = state.entries.filter(x => x.id !== entry.id); saveState(state); });
+      render();
+    };
+    window.depositGoal = id => {
+      const g = state.goals.find(x => x.id === id); if (!g) return;
+      const amt = Number(prompt(ui.lang === 'bn' ? `${g.name} — কত টাকা জমা দেবেন (৳)?` : `Deposit amount for ${g.name} (৳):`, g.monthly || 1000));
+      if (!amt || amt <= 0) return; g.saved = (Number(g.saved) || 0) + amt; state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
+    };
+    window.deleteGoal = id => { const prev = [...state.goals]; state.goals = state.goals.filter(x => x.id !== id); saveState(state); showToast(t().deletedMsg, () => { state.goals = prev; saveState(state); }); render(); };
+    window.toggleDueSettled = id => { const d = state.dues.find(x => x.id === id); if (d) { d.settled = !d.settled; saveState(state); showToast(t().savedMsg); render(); } };
+    window.deleteDue = id => { const prev = [...state.dues]; state.dues = state.dues.filter(x => x.id !== id); saveState(state); showToast(t().deletedMsg, () => { state.dues = prev; saveState(state); }); render(); };
+    window.saveProfileName = () => { state.profileName = document.getElementById('profile-name-inp').value.trim() || 'Personal Account'; saveState(state); showToast(t().savedMsg); };
+    window.deleteEntry = id => { const backup = state.entries.find(x => x.id === id); state.entries = state.entries.filter(x => x.id !== id); state.isDemo = false; saveState(state); showToast(t().deletedMsg, backup ? () => { state.entries.push(backup); saveState(state); } : null); render(); };
+    window.copyFixedFromPrevMonth = () => {
+      const prevFixed = getMonthEntries(prevMonthStr(ui.selectedMonth)).filter(e => e.type === 'expense' && getCat('expense', e.category).fixed);
+      if (!prevFixed.length) { showToast(t().noPrevFixed); return; }
+      prevFixed.forEach(e => state.entries.push({ id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), date: ui.selectedMonth + '-01', type: 'expense', category: e.category, amount: e.amount, method: e.method, note: e.note }));
+      state.isDemo = false; saveState(state); showToast(t().copiedMsg); render();
+    };
+    window.saveBudgets = () => {
+      document.querySelectorAll('.budget-input').forEach(inp => { const v = Number(inp.value); if (v > 0) state.budgets[inp.dataset.budgetCat] = v; else delete state.budgets[inp.dataset.budgetCat]; });
+      saveState(state); showToast(t().savedMsg); render();
+    };
+    const dl = (blob, name) => { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(u); };
+    window.exportCSV = () => dl(new Blob([['id,date,type,category,amount,method,note', ...state.entries.map(e => `${e.id},${e.date},${e.type},${e.category},${e.amount},${e.method},"${String(e.note || '').replace(/"/g, '""')}"`)].join('\n')], { type: 'text/csv;charset=utf-8;' }), `takakhata-${ui.selectedYear}.csv`);
+    window.exportJSON = () => dl(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), `takakhata-backup-${new Date().toISOString().slice(0, 10)}.json`);
+    function handleImportJSON(e) {
+      const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
+      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.entries)) { state = { profileName: p.profileName || 'Personal Account', entries: p.entries, budgets: p.budgets || {}, goals: p.goals || [], dues: p.dues || [], isDemo: false }; saveState(state); showToast(t().backupLoaded); render(); } } catch (err) {} };
+      r.readAsText(f);
+    }
+    window.loadDemoData = () => { state = createDemoState(); saveState(state); ui.selectedMonth = '2027-01'; ui.selectedYear = '2027'; showToast(t().savedMsg); render(); };
+    window.clearAllData = () => { if (!confirm(t().confirmClear)) return; state = { profileName: state.profileName || 'Personal Account', entries: [], budgets: {}, goals: [], dues: [], isDemo: false }; saveState(state); ui.simCuts = {}; showToast(t().deletedMsg); render(); };
+
+    function populateModalCategories(type, selId) {
+      const sel = document.getElementById('entry-category'), chips = document.getElementById('category-chips'), list = CATEGORIES[type];
+      sel.innerHTML = list.map(c => `<option value="${c.id}" ${c.id === selId ? 'selected' : ''}>${catName(c)}</option>`).join('');
+      chips.innerHTML = list.slice(0, 6).map(c => `<button type="button" data-chip="${c.id}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-semibold hover:opacity-85" style="background:${c.bg}; color:${c.color}">${ic(c.icon, 'w-3.5 h-3.5')}${catName(c)}</button>`).join('');
+      chips.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { sel.value = b.dataset.chip; }));
+    }
+    function setModalType(type, selCatId) {
+      ui.modalType = type;
+      const eB = document.getElementById('type-expense-btn'), iB = document.getElementById('type-income-btn');
+      eB.textContent = t().expense; iB.textContent = t().income;
+      eB.className = type === 'expense' ? 'type-btn py-2 rounded-lg text-xs font-bold text-white' : 'type-btn py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)]';
+      eB.style.background = type === 'expense' ? 'linear-gradient(135deg,#e11d48,#f97316)' : 'transparent';
+      iB.className = type === 'income' ? 'type-btn py-2 rounded-lg text-xs font-bold text-white' : 'type-btn py-2 rounded-lg text-xs font-semibold text-[var(--muted-foreground)]';
+      iB.style.background = type === 'income' ? 'linear-gradient(135deg,#059669,#0d9488)' : 'transparent';
+      populateModalCategories(type, selCatId);
+    }
+    function openAddModal() {
+      document.getElementById('entry-id').value = ''; document.getElementById('entry-amount').value = ''; document.getElementById('entry-note').value = '';
+      document.getElementById('entry-date').value = ui.selectedMonth === new Date().toISOString().slice(0, 7) ? new Date().toISOString().slice(0, 10) : ui.selectedMonth + '-01';
+      document.getElementById('entry-method').innerHTML = PAYMENT_METHODS.map(m => `<option value="${m.id}">${ui.lang === 'bn' ? m.bn : m.en}</option>`).join('');
+      document.getElementById('modal-title').textContent = t().modalAdd; document.getElementById('lbl-amount').textContent = t().amount;
+      document.getElementById('lbl-date').textContent = t().date; document.getElementById('lbl-category').textContent = t().category;
+      document.getElementById('lbl-method').textContent = t().method; document.getElementById('lbl-note').textContent = t().note;
+      document.getElementById('cancel-modal-btn').textContent = t().cancel; document.getElementById('save-entry-btn').textContent = t().save;
+      setModalType('expense'); const m = document.getElementById('entry-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      document.getElementById('entry-amount').focus();
+    }
+    window.openEditModal = id => {
+      const e = state.entries.find(x => x.id === id); if (!e) return; openAddModal();
+      document.getElementById('modal-title').textContent = t().modalEdit; document.getElementById('entry-id').value = e.id;
+      document.getElementById('entry-amount').value = e.amount; document.getElementById('entry-date').value = e.date;
+      document.getElementById('entry-note').value = e.note || ''; document.getElementById('entry-method').value = e.method || 'cash';
+      setModalType(e.type, e.category);
+    };
+    const closeModal = () => { const m = document.getElementById('entry-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+    const shiftMonth = delta => { const [y, m] = ui.selectedMonth.split('-').map(Number), d = new Date(y, m - 1 + delta, 1); ui.selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; ui.selectedYear = String(d.getFullYear()); render(); };
+    const togglePrivacy = () => { ui.privacy = !ui.privacy; updateChrome(); };
+    const toggleLang = () => { ui.lang = ui.lang === 'bn' ? 'en' : 'bn'; render(); };
+    window.setTheme = id => {
+      if (!THEMES.some(x => x.id === id)) return;
+      ui.theme = id;
+      try { localStorage.setItem('amar_hisab_theme', id); } catch (e) {}
+      render();
+    };
+    const cycleTheme = () => {
+      const idx = THEMES.findIndex(x => x.id === ui.theme);
+      const next = THEMES[(idx + 1) % THEMES.length];
+      window.setTheme(next.id);
+    };
+
+    document.getElementById('prev-month').addEventListener('click', () => shiftMonth(-1));
+    document.getElementById('next-month').addEventListener('click', () => shiftMonth(1));
+    document.getElementById('month-picker').addEventListener('change', e => { if (e.target.value) { ui.selectedMonth = e.target.value; ui.selectedYear = e.target.value.slice(0, 4); render(); } });
+    document.getElementById('theme-toggle').addEventListener('click', cycleTheme);
+    document.getElementById('theme-toggle-mobile').addEventListener('click', cycleTheme);
+    document.getElementById('privacy-toggle').addEventListener('click', togglePrivacy);
+    document.getElementById('privacy-toggle-mobile').addEventListener('click', togglePrivacy);
+    document.getElementById('lang-toggle').addEventListener('click', toggleLang);
+    document.getElementById('lang-toggle-mobile').addEventListener('click', toggleLang);
+    document.getElementById('open-add-btn').addEventListener('click', openAddModal);
+    document.getElementById('fab-add-btn').addEventListener('click', openAddModal);
+    document.getElementById('quick-print-btn').addEventListener('click', () => { ui.tab = 'report'; ui.reportMode = 'monthly'; render(); });
+    document.getElementById('clear-demo-inline').addEventListener('click', window.clearAllData);
+    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+    document.getElementById('type-expense-btn').addEventListener('click', () => setModalType('expense'));
+    document.getElementById('type-income-btn').addEventListener('click', () => setModalType('income'));
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('entry-modal').addEventListener('click', e => { if (e.target.id === 'entry-modal') closeModal(); });
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openAddModal(); }
+      else if (e.key === 'Escape') { closeModal(); }
+    });
+    document.getElementById('entry-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('entry-id').value, amount = Number(document.getElementById('entry-amount').value);
+      const date = document.getElementById('entry-date').value, category = document.getElementById('entry-category').value;
+      const method = document.getElementById('entry-method').value, note = document.getElementById('entry-note').value.trim();
+      if (!amount || amount <= 0 || !date) return;
+      if (id) { const idx = state.entries.findIndex(x => x.id === id); if (idx >= 0) state.entries[idx] = { id, date, type: ui.modalType, category, amount, method, note }; }
+      else state.entries.push({ id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), date, type: ui.modalType, category, amount, method, note });
+      state.isDemo = false; ui.selectedMonth = date.slice(0, 7); ui.selectedYear = date.slice(0, 4);
+      saveState(state); closeModal(); showToast(t().savedMsg); render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
