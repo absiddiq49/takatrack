@@ -2,7 +2,7 @@
 
 বাংলাদেশের ব্যক্তিগত ও পারিবারিক **মাসিক ও বার্ষিক হিসাবখাতা (আয়-ব্যয়)**, **বাকি খাতা (দেনা-পাওনা)**, **DPS / সঞ্চয় লক্ষ্য**, **যাকাত ও EMI ক্যালকুলেটর** এবং **প্রিন্টেবল A4 রিপোর্ট** অ্যাপ।
 
-**Live (GitHub Pages):** https://absiddiq49.github.io/takakhata/
+**Live (GitHub Pages):** https://absiddiq49.github.io/takatrack/
 
 ---
 
@@ -32,6 +32,6 @@
 কোনো বিল্ড স্টেপ বা সার্ভারের প্রয়োজন নেই! শুধু `index.html` যেকোনো আধুনিক ব্রাউজারে ওপেন করুন।
 
 ```bash
-git clone https://github.com/absiddiq49/takakhata.git
+git clone https://github.com/absiddiq49/takatrack.git
 # তারপর index.html ব্রাউজারে ওপেন করুন
 ```
