@@ -1,7 +1,7 @@
 {
-  "name": "টাকাখাতা (TakaKhata) — Personal Finance BD",
-  "short_name": "TakaKhata",
-  "description": "Smart monthly & yearly expense tracker, baki khata, DPS goals, Zakat & EMI calculators, and printable reports for Bangladesh.",
+  "name": "TakaTrack (টাকাট্র্যাক) — মাসিক হিসাবখাতা ও সেভিংস ম্যানেজার BD",
+  "short_name": "TakaTrack",
+  "description": "TakaTrack (টাকাট্র্যাক) — মাসিক হিসাবখাতা, খরচ ও সেভিংস ম্যানেজার, বাকি খাতা, DPS লক্ষ্য, যাকাত ও EMI ক্যালকুলেটর এবং প্রিন্টেবল A4 রিপোর্ট BD।",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f3f6fb",

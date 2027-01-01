@@ -1,8 +1,8 @@
-# টাকাখাতা (TakaKhata)
+# TakaTrack (টাকাট্র্যাক) — মাসিক হিসাবখাতা, খরচ ও সেভিংস ম্যানেজার BD
 
-বাংলাদেশের ব্যক্তিগত ও পারিবারিক **মাসিক ও বার্ষিক আয়-ব্যয় হিসাব**, **বাকি খাতা (দেনা-পাওনা)**, **DPS / সঞ্চয় লক্ষ্য**, **যাকাত ও EMI ক্যালকুলেটর** এবং **প্রিন্টেবল A4 রিপোর্ট** অ্যাপ।
+বাংলাদেশের ব্যক্তিগত ও পারিবারিক **মাসিক ও বার্ষিক হিসাবখাতা (আয়-ব্যয়)**, **বাকি খাতা (দেনা-পাওনা)**, **DPS / সঞ্চয় লক্ষ্য**, **যাকাত ও EMI ক্যালকুলেটর** এবং **প্রিন্টেবল A4 রিপোর্ট** অ্যাপ।
 
-**Live (GitHub Pages):** `https://absiddiq49.github.io/takakhata/`
+**Live (GitHub Pages):** https://absiddiq49.github.io/takakhata/
 
 ---
 
@@ -34,6 +34,3 @@
 git clone https://github.com/absiddiq49/takakhata.git
 # তারপর index.html ব্রাউজারে ওপেন করুন
 ```
-
-## GitHub Pages চালু করতে
-`Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root)` সেট করুন।
