@@ -228,7 +228,7 @@
       <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <!-- Brand -->
         <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="switchTab('dashboard'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="flex items-center gap-3 min-w-0 text-left cursor-pointer hover:opacity-90 active:scale-[0.98] transition-all focus:outline-none rounded-2xl" title="Home">
             <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl shadow-md overflow-hidden shrink-0 ring-1 ring-black/5 bg-white">
               <img src="./assets/logo.png" alt="TakaTrack Logo" class="brand-img" />
             </div>
@@ -239,7 +239,7 @@
               </div>
               <p class="text-xs text-[var(--muted-foreground)] truncate" id="brand-subtitle">স্মার্ট ব্যক্তিগত ও পারিবারিক ফাইন্যান্স ম্যানেজার</p>
             </div>
-          </div>
+          </button>
           <div class="flex items-center gap-1.5 lg:hidden">
             <button id="theme-toggle-mobile" class="w-9 h-9 rounded-xl border border-[var(--border)] bg-[var(--card)] flex items-center justify-center" title="Switch Theme"></button>
             <button id="install-btn-mobile" class="w-9 h-9 rounded-xl border border-emerald-500/40 bg-[var(--card)] accent-link flex items-center justify-center" title="Install / Download App"></button>

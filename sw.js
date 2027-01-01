@@ -1,4 +1,4 @@
-const CACHE_NAME = 'takatrack-v4';
+const CACHE_NAME = 'takatrack-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
