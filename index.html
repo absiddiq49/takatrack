@@ -806,6 +806,21 @@
           { id: 'ms3', date: '2027-01-08', name: 'রহিম প্লাম্বার', workType: 'plumber', phone: '01811-987654', payType: 'wage', amount: 1200, method: 'cash', note: 'বাথরুমের কল ও পাইপ লিকেজ ঠিক', synced: false },
           { id: 'ms4', date: '2027-01-11', name: 'জসিম রঙমিস্ত্রি', workType: 'painter', phone: '01915-445566', payType: 'advance', amount: 3000, method: 'nagad', note: 'ড্রইং রুম রঙের অগ্রিম', synced: false }
         ],
+        mistriHajira: [
+          { id: 'hj1', date: '2027-01-02', name: 'আলমগীর মিস্ত্রি', workType: 'electric', status: 'full', dailyRate: 900, note: 'লাইন চেকিং' },
+          { id: 'hj2', date: '2027-01-03', name: 'আলমগীর মিস্ত্রি', workType: 'electric', status: 'full', dailyRate: 900, note: 'ফ্যান ও লাইট ফিটিং' },
+          { id: 'hj3', date: '2027-01-04', name: 'আলমগীর মিস্ত্রি', workType: 'electric', status: 'half', dailyRate: 900, note: 'হাফ দিন কাজ' },
+          { id: 'hj4', date: '2027-01-05', name: 'রহিম প্লাম্বার', workType: 'plumber', status: 'full', dailyRate: 800, note: 'পাইপ ফিটিং' },
+          { id: 'hj5', date: '2027-01-06', name: 'রহিম প্লাম্বার', workType: 'plumber', status: 'half', dailyRate: 800, note: 'কল পরিবর্তন' },
+          { id: 'hj6', date: '2027-01-07', name: 'জসিম রঙমিস্ত্রি', workType: 'painter', status: 'full', dailyRate: 1000, note: 'প্রাইমার কোট' },
+          { id: 'hj7', date: '2027-01-08', name: 'জসিম রঙমিস্ত্রি', workType: 'painter', status: 'absent', dailyRate: 1000, note: 'ছুটি' },
+          { id: 'hj8', date: '2027-01-09', name: 'জসিম রঙমিস্ত্রি', workType: 'painter', status: 'full', dailyRate: 1000, note: '১ম কোট রঙ' }
+        ],
+        mistriRates: {
+          'আলমগীর মিস্ত্রি': 900,
+          'রহিম প্লাম্বার': 800,
+          'জসিম রঙমিস্ত্রি': 1000
+        },
         calcItems: [
           { id: 'ci1', label: 'সকালের বাজার', qty: 1, rate: 450, category: 'groceries' },
           { id: 'ci2', label: 'রিকশা ভাড়া', qty: 2, rate: 60, category: 'transport' },
@@ -835,6 +850,8 @@
             staffLedger: Array.isArray(p.staffLedger) ? p.staffLedger : [],
             ispExpenseCats: Array.isArray(p.ispExpenseCats) && p.ispExpenseCats.length ? p.ispExpenseCats : ['তার ও কানেক্টর', 'অপটিক্যাল ফাইবার', 'রাউটার / ONU', 'ব্যান্ডউইথ / আপস্ট্রিম', 'অফিস ভাড়া', 'বিদ্যুৎ বিল', 'যাতায়াত / তেল', 'স্টাফ নাস্তা', 'রক্ষণাবেক্ষণ', 'অন্যান্য'],
             mistriRecords: Array.isArray(p.mistriRecords) ? p.mistriRecords : [],
+            mistriHajira: Array.isArray(p.mistriHajira) ? p.mistriHajira : [],
+            mistriRates: p.mistriRates && typeof p.mistriRates === 'object' ? p.mistriRates : {},
             calcItems: Array.isArray(p.calcItems) ? p.calcItems : [],
             calcHistory: Array.isArray(p.calcHistory) ? p.calcHistory : [],
             isDemo: !!p.isDemo
@@ -863,7 +880,7 @@
       txSearch: '', txTypeFilter: 'all', txCatFilter: 'all', reportMode: 'monthly', reportIncludeLedger: true,
       bizScope: 'month', bizSearch: '', bizStatusFilter: 'all', editingOrderId: '', invoiceOrderId: '',
       ispSearch: '', ispServiceFilter: 'all', ispStaffFilter: 'all', ispPayFilter: 'all', editingIspId: '', ispExpFilter: 'all', ispShowStaffMgr: false,
-      mistriScope: 'all', mistriSearch: '', mistriTypeFilter: 'all', mistriWorkerFilter: 'all', editingMistriId: '',
+      mistriScope: 'all', mistriSearch: '', mistriTypeFilter: 'all', mistriWorkerFilter: 'all', editingMistriId: '', hajiraDate: new Date().toISOString().slice(0, 10),
       calcExpr: '', calcResult: '0',
       simCuts: {}, modalType: 'expense',
       calc: { dpsMonthly: 5000, dpsYears: 5, dpsRate: 9.5, zakatCash: 250000, zakatGold: 0, zakatDebt: 20000, emiAmount: 500000, emiRate: 12, emiYears: 3 }
@@ -1568,6 +1585,137 @@
             </div>
           </form>
         </section>
+
+
+        <!-- Daily Attendance / Hajira Section (Date-wise) -->
+        ${(() => {
+          const hajiraAll = Array.isArray(state.mistriHajira) ? state.mistriHajira : [];
+          const rates = state.mistriRates || {};
+          const hScoped = ui.mistriScope === 'month' ? hajiraAll.filter(h => (h.date || '').startsWith(ui.selectedMonth)) : hajiraAll;
+          const totalPresentDays = hScoped.reduce((s, h) => s + (h.status === 'full' ? 1 : (h.status === 'half' ? 0.5 : 0)), 0);
+          const totalEarnedAll = hScoped.reduce((s, h) => {
+            const mult = h.status === 'full' ? 1 : (h.status === 'half' ? 0.5 : 0);
+            const rt = Number(h.dailyRate) || Number(rates[h.name]) || 0;
+            return s + (mult * rt);
+          }, 0);
+          const knownNames = [...new Set([...allWorkerNames, ...hajiraAll.map(h => (h.name || '').trim()).filter(Boolean)])];
+          const dayMap = {};
+          hajiraAll.filter(h => h.date === ui.hajiraDate).forEach(h => { dayMap[(h.name || '').trim()] = h; });
+
+          const hWorkerSummary = knownNames.map(wName => {
+            const wh = hScoped.filter(h => (h.name || '').trim() === wName);
+            const fullDays = wh.filter(h => h.status === 'full').length;
+            const halfDays = wh.filter(h => h.status === 'half').length;
+            const absentDays = wh.filter(h => h.status === 'absent').length;
+            const effDays = fullDays + halfDays * 0.5;
+            const lastRate = Number(rates[wName]) || Number((wh.find(x => Number(x.dailyRate) > 0) || {}).dailyRate) || 0;
+            const earned = wh.reduce((s, h) => s + ((h.status === 'full' ? 1 : (h.status === 'half' ? 0.5 : 0)) * (Number(h.dailyRate) || lastRate)), 0);
+            const paidWage = scoped.filter(r => (r.name || '').trim() === wName && (r.payType === 'wage' || r.payType === 'advance' || r.payType === 'due_paid')).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+            const balanceDue = earned - paidWage;
+            return { name: wName, fullDays, halfDays, absentDays, effDays, rate: lastRate, earned, paidWage, balanceDue };
+          }).sort((a, b) => b.effDays - a.effDays);
+
+          const hFiltered = hScoped.filter(h => {
+            if (ui.mistriWorkerFilter !== 'all' && (h.name || '').trim() !== ui.mistriWorkerFilter) return false;
+            if (ui.mistriTypeFilter !== 'all' && h.workType !== ui.mistriTypeFilter) return false;
+            return true;
+          }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+          const stBadge = st => {
+            if (st === 'full') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:rgba(5,150,105,0.14); color:#059669">${bn ? 'হাজির (১ দিন)' : 'Full (1)'}</span>`;
+            if (st === 'half') return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:rgba(217,119,6,0.15); color:#d97706">${bn ? 'হাফ (০.৫ দিন)' : 'Half (0.5)'}</span>`;
+            return `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:rgba(225,29,72,0.14); color:#e11d48">${bn ? 'অনুপস্থিত' : 'Absent'}</span>`;
+          };
+
+          return `<section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold flex items-center gap-1.5"><span style="color:#059669">${ic('calendar', 'w-4 h-4')}</span>${bn ? 'দৈনিক হাজিরা ও মজুরি হিসাব (Date-wise)' : 'Daily Attendance (Hajira) & Wage Ledger'}</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">${bn ? 'তারিখ বেছে ১ ক্লিকে হাজির / হাফ দিন / অনুপস্থিত মার্ক করুন — মোট দিন ও মজুরি অটো হিসাব হবে!' : 'Pick a date and tap Present / Half / Absent for automatic day & wage totals.'}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-full font-bold tabular-nums" style="background:rgba(5,150,105,0.13); color:#059669">${totalPresentDays} ${bn ? 'দিন' : 'days'}</span>
+                <span class="px-2.5 py-1 rounded-full font-bold tabular-nums sensitive" style="background:rgba(79,70,229,0.13); color:#4f46e5">${bn ? 'মোট প্রাপ্য:' : 'Earned:'} ${fmtMoney(totalEarnedAll)}</span>
+                <button onclick="exportHajiraCSV()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border)] font-semibold">${ic('download', 'w-3.5 h-3.5')}CSV</button>
+              </div>
+            </div>
+
+            <!-- 1-Click Quick Attendance for Selected Date -->
+            <div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs font-extrabold flex items-center gap-2">
+                  <span>${bn ? 'তারিখ:' : 'Date:'}</span>
+                  <input id="hajira-date-picker" type="date" value="${ui.hajiraDate}" class="rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-xs font-bold tabular-nums" />
+                </label>
+                <span class="text-[11px] text-[var(--muted-foreground)]">${bn ? '১ ক্লিকে আজকের হাজিরা দিন' : '1-tap mark for selected date'}</span>
+              </div>
+              ${knownNames.length ? `<div class="space-y-2">
+                ${knownNames.map(wName => {
+                  const rec = dayMap[wName];
+                  const curSt = rec ? rec.status : '';
+                  const rt = Number(rates[wName]) || Number((all.find(x => (x.name || '').trim() === wName) || {}).dailyRate) || 0;
+                  const safeName = wName.replace(/'/g, "\\'");
+                  return `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-xs">
+                    <div class="min-w-0">
+                      <span class="font-bold">${wName}</span>
+                      <button onclick="setMistriRate('${safeName}')" class="ml-2 text-[11px] accent-link font-semibold hover:underline tabular-nums">${rt > 0 ? fmtMoney(rt) + '/' + (bn ? 'দিন' : 'd') : (bn ? '+ রেট সেট' : '+ Set Rate')}</button>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button onclick="markHajira('${safeName}', 'full')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all" style="${curSt === 'full' ? 'background:#059669; color:#fff; border-color:#059669' : 'border-color:var(--border)'}">${bn ? 'হাজির' : 'P'}</button>
+                      <button onclick="markHajira('${safeName}', 'half')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all" style="${curSt === 'half' ? 'background:#d97706; color:#fff; border-color:#d97706' : 'border-color:var(--border)'}">${bn ? 'হাফ' : '½'}</button>
+                      <button onclick="markHajira('${safeName}', 'absent')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all" style="${curSt === 'absent' ? 'background:#e11d48; color:#fff; border-color:#e11d48' : 'border-color:var(--border)'}">${bn ? 'না' : 'A'}</button>
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>` : `<div class="text-xs text-[var(--muted-foreground)]">${bn ? 'নিচের ফর্ম থেকে নতুন মিস্ত্রির হাজিরা যোগ করুন।' : 'Add a worker hajira using the form below.'}</div>`}
+            </div>
+
+            <!-- Add Custom Hajira Form -->
+            <form id="hajira-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 text-xs">
+              <input id="hj-name" list="mistri-names-list" required placeholder="${bn ? 'মিস্ত্রির নাম *' : 'Worker Name *'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-semibold" />
+              <input id="hj-date" type="date" required value="${ui.hajiraDate}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 tabular-nums" />
+              <select id="hj-status" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-semibold">
+                <option value="full">${bn ? 'হাজির (১ দিন)' : 'Full Day (1)'}</option>
+                <option value="half">${bn ? 'হাফ দিন (০.৫ দিন)' : 'Half Day (0.5)'}</option>
+                <option value="absent">${bn ? 'অনুপস্থিত (০)' : 'Absent (0)'}</option>
+              </select>
+              <input id="hj-rate" type="number" min="0" placeholder="${bn ? 'দৈনিক রেট (৳)' : 'Daily Rate (৳)'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums font-bold" />
+              <input id="hj-note" placeholder="${bn ? 'নোট (ঐচ্ছিক)' : 'Note (optional)'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2" />
+              <button type="submit" class="px-4 py-2 rounded-xl btn-primary-grad font-bold">${bn ? 'হাজিরা সেভ' : 'Save'}</button>
+            </form>
+
+            <!-- Per-Worker Hajira & Wage Summary -->
+            ${hWorkerSummary.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              ${hWorkerSummary.map(w => `<div class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-3 text-xs space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold truncate">${w.name}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background:rgba(5,150,105,0.14); color:#059669">${w.effDays} ${bn ? 'দিন' : 'd'}</span>
+                </div>
+                <div class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${bn ? 'পূর্ণ:' : 'Full:'} ${w.fullDays} · ${bn ? 'হাফ:' : 'Half:'} ${w.halfDays} · ${bn ? 'না:' : 'Abs:'} ${w.absentDays}</div>
+                <div class="flex items-center justify-between pt-1.5 border-t border-[var(--border)] tabular-nums sensitive">
+                  <span>${bn ? 'প্রাপ্য:' : 'Earned:'} <strong>${fmtMoney(w.earned)}</strong></span>
+                  <span class="font-extrabold" style="color:${w.balanceDue > 0 ? '#e11d48' : '#059669'}">${w.balanceDue > 0 ? (bn ? 'বাকি ' : 'Due ') + fmtMoney(w.balanceDue) : (w.balanceDue < 0 ? (bn ? 'অগ্রিম ' : 'Adv ') + fmtMoney(Math.abs(w.balanceDue)) : (bn ? 'পরিশোধিত' : 'Settled'))}</span>
+                </div>
+              </div>`).join('')}
+            </div>` : ''}
+
+            <!-- Date-wise Hajira History -->
+            ${hFiltered.length ? `<div class="space-y-1.5 max-h-[260px] overflow-y-auto pr-0.5">
+              ${hFiltered.map(h => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                  <span class="font-extrabold tabular-nums">${h.date}</span>
+                  <span class="font-bold">${h.name}</span>
+                  ${stBadge(h.status)}
+                  ${h.note ? `<span class="text-[var(--muted-foreground)]">${h.note}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2.5 shrink-0">
+                  <span class="tabular-nums font-bold sensitive">${h.status === 'absent' ? '৳ 0' : fmtMoney((h.status === 'half' ? 0.5 : 1) * (Number(h.dailyRate) || Number(rates[h.name]) || 0))}</span>
+                  <button onclick="deleteHajira('${h.id}')" class="danger-link">${ic('trash', 'w-3.5 h-3.5')}</button>
+                </div>
+              </div>`).join('')}
+            </div>` : ''}
+          </section>`;
+        })()}
 
         <!-- Payment History (Mobile Cards + Desktop Table) -->
         <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-5 space-y-3">
@@ -2638,6 +2786,24 @@
       bind('ms-search', 'input', e => { ui.mistriSearch = e.target.value; render(); });
       bind('ms-type-filter', 'change', e => { ui.mistriTypeFilter = e.target.value; render(); });
       bind('ms-worker-filter', 'change', e => { ui.mistriWorkerFilter = e.target.value; render(); });
+      bind('hajira-date-picker', 'change', e => { if (e.target.value) { ui.hajiraDate = e.target.value; render(); } });
+      bind('hajira-form', 'submit', e => {
+        e.preventDefault();
+        if (!Array.isArray(state.mistriHajira)) state.mistriHajira = [];
+        if (!state.mistriRates) state.mistriRates = {};
+        const name = document.getElementById('hj-name').value.trim();
+        const date = document.getElementById('hj-date').value;
+        const status = document.getElementById('hj-status').value;
+        const rate = Number(document.getElementById('hj-rate').value) || Number(state.mistriRates[name]) || 0;
+        const note = document.getElementById('hj-note').value.trim();
+        if (rate > 0) state.mistriRates[name] = rate;
+        const match = (state.mistriRecords || []).find(r => (r.name || '').trim() === name);
+        const existingIdx = state.mistriHajira.findIndex(h => h.date === date && (h.name || '').trim() === name);
+        const obj = { id: existingIdx >= 0 ? state.mistriHajira[existingIdx].id : ('hj_' + Date.now()), date, name, workType: match ? match.workType : 'other', status, dailyRate: rate, note };
+        if (existingIdx >= 0) state.mistriHajira[existingIdx] = obj;
+        else state.mistriHajira.unshift(obj);
+        ui.hajiraDate = date; state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
+      });
       bind('isp-add-staff-form', 'submit', e => {
         e.preventDefault();
         const st = getIspStaff();
@@ -2901,6 +3067,50 @@
       r.synced = true; state.isDemo = false; saveState(state);
       showToast(ui.lang === 'bn' ? 'মিস্ত্রির পেমেন্ট মূল খরচে যোগ হয়েছে!' : 'Synced to main expenses!'); render();
     };
+
+    window.markHajira = (name, status) => {
+      if (!Array.isArray(state.mistriHajira)) state.mistriHajira = [];
+      if (!state.mistriRates) state.mistriRates = {};
+      const date = ui.hajiraDate || new Date().toISOString().slice(0, 10);
+      const match = (state.mistriRecords || []).find(r => (r.name || '').trim() === name);
+      const existingIdx = state.mistriHajira.findIndex(h => h.date === date && (h.name || '').trim() === name);
+      const rate = Number(state.mistriRates[name]) || 0;
+      if (existingIdx >= 0) {
+        state.mistriHajira[existingIdx].status = status;
+        if (!state.mistriHajira[existingIdx].dailyRate && rate > 0) state.mistriHajira[existingIdx].dailyRate = rate;
+      } else {
+        state.mistriHajira.unshift({
+          id: 'hj_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          date, name, workType: match ? match.workType : 'other', status, dailyRate: rate, note: ''
+        });
+      }
+      state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
+    };
+    window.setMistriRate = name => {
+      if (!state.mistriRates) state.mistriRates = {};
+      const cur = state.mistriRates[name] || 800;
+      const val = Number(prompt(ui.lang === 'bn' ? `${name} — দৈনিক হাজিরা রেট (৳):` : `Daily rate for ${name} (৳):`, cur));
+      if (!val || val < 0) return;
+      state.mistriRates[name] = val;
+      (state.mistriHajira || []).forEach(h => { if ((h.name || '').trim() === name && !h.dailyRate) h.dailyRate = val; });
+      saveState(state); showToast(t().savedMsg); render();
+    };
+    window.deleteHajira = id => {
+      const prev = [...(state.mistriHajira || [])];
+      state.mistriHajira = prev.filter(h => h.id !== id);
+      saveState(state); showToast(t().deletedMsg, () => { state.mistriHajira = prev; saveState(state); }); render();
+    };
+    window.exportHajiraCSV = () => {
+      const rates = state.mistriRates || {};
+      const lines = ['date,name,work_type,status,daily_rate,earned,note',
+        ...(state.mistriHajira || []).map(h => {
+          const rt = Number(h.dailyRate) || Number(rates[h.name]) || 0;
+          const mult = h.status === 'full' ? 1 : (h.status === 'half' ? 0.5 : 0);
+          return `${h.date},"${String(h.name || '').replace(/"/g, '""')}",${h.workType},${h.status},${rt},${mult * rt},"${String(h.note || '').replace(/"/g, '""')}"`;
+        })];
+      dl(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), `takatrack-hajira-${ui.selectedMonth}.csv`);
+    };
+
     window.exportMistriCSV = () => {
       const lines = ['date,name,phone,work_type,pay_type,amount,method,note',
         ...(state.mistriRecords || []).map(r => `${r.date},"${String(r.name || '').replace(/"/g, '""')}",${r.phone || ''},${r.workType},${r.payType},${r.amount},${r.method},"${String(r.note || '').replace(/"/g, '""')}"`)];
@@ -3079,11 +3289,11 @@
     window.exportJSON = () => dl(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), `takatrack-backup-${new Date().toISOString().slice(0, 10)}.json`);
     function handleImportJSON(e) {
       const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
-      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.entries)) { state = { profileName: p.profileName || 'Personal Account', bizName: p.bizName || 'My Shop', entries: p.entries, budgets: p.budgets || {}, goals: p.goals || [], dues: p.dues || [], orders: Array.isArray(p.orders) ? p.orders : [], ispStaff: Array.isArray(p.ispStaff) ? p.ispStaff : getIspStaff(), ispCustomers: Array.isArray(p.ispCustomers) ? p.ispCustomers : [], ispPayments: p.ispPayments || {}, staffLedger: Array.isArray(p.staffLedger) ? p.staffLedger : [], ispExpenseCats: Array.isArray(p.ispExpenseCats) ? p.ispExpenseCats : ['তার ও কানেক্টর', 'অপটিক্যাল ফাইবার', 'রাউটার / ONU', 'ব্যান্ডউইথ / আপস্ট্রিম', 'অফিস ভাড়া', 'বিদ্যুৎ বিল', 'যাতায়াত / তেল', 'স্টাফ নাস্তা', 'রক্ষণাবেক্ষণ', 'অন্যান্য'], mistriRecords: Array.isArray(p.mistriRecords) ? p.mistriRecords : [], calcItems: Array.isArray(p.calcItems) ? p.calcItems : [], calcHistory: Array.isArray(p.calcHistory) ? p.calcHistory : [], isDemo: false }; saveState(state); showToast(t().backupLoaded); render(); } } catch (err) {} };
+      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.entries)) { state = { profileName: p.profileName || 'Personal Account', bizName: p.bizName || 'My Shop', entries: p.entries, budgets: p.budgets || {}, goals: p.goals || [], dues: p.dues || [], orders: Array.isArray(p.orders) ? p.orders : [], ispStaff: Array.isArray(p.ispStaff) ? p.ispStaff : getIspStaff(), ispCustomers: Array.isArray(p.ispCustomers) ? p.ispCustomers : [], ispPayments: p.ispPayments || {}, staffLedger: Array.isArray(p.staffLedger) ? p.staffLedger : [], ispExpenseCats: Array.isArray(p.ispExpenseCats) ? p.ispExpenseCats : ['তার ও কানেক্টর', 'অপটিক্যাল ফাইবার', 'রাউটার / ONU', 'ব্যান্ডউইথ / আপস্ট্রিম', 'অফিস ভাড়া', 'বিদ্যুৎ বিল', 'যাতায়াত / তেল', 'স্টাফ নাস্তা', 'রক্ষণাবেক্ষণ', 'অন্যান্য'], mistriRecords: Array.isArray(p.mistriRecords) ? p.mistriRecords : [], mistriHajira: Array.isArray(p.mistriHajira) ? p.mistriHajira : [], mistriRates: p.mistriRates && typeof p.mistriRates === 'object' ? p.mistriRates : {}, calcItems: Array.isArray(p.calcItems) ? p.calcItems : [], calcHistory: Array.isArray(p.calcHistory) ? p.calcHistory : [], isDemo: false }; saveState(state); showToast(t().backupLoaded); render(); } } catch (err) {} };
       r.readAsText(f);
     }
     window.loadDemoData = () => { state = createDemoState(); saveState(state); ui.selectedMonth = '2027-01'; ui.selectedYear = '2027'; showToast(t().savedMsg); render(); };
-    window.clearAllData = () => { if (!confirm(t().confirmClear)) return; state = { profileName: state.profileName || 'Personal Account', bizName: state.bizName || 'My Shop', entries: [], budgets: {}, goals: [], dues: [], orders: [], ispStaff: getIspStaff(), ispCustomers: [], ispPayments: {}, staffLedger: [], ispExpenseCats: state.ispExpenseCats || ['তার ও কানেক্টর', 'অপটিক্যাল ফাইবার', 'রাউটার / ONU', 'ব্যান্ডউইথ / আপস্ট্রিম', 'অফিস ভাড়া', 'বিদ্যুৎ বিল', 'যাতায়াত / তেল', 'স্টাফ নাস্তা', 'রক্ষণাবেক্ষণ', 'অন্যান্য'], mistriRecords: [], calcItems: [], calcHistory: [], isDemo: false }; saveState(state); ui.simCuts = {}; ui.editingIspId = ''; ui.editingMistriId = ''; ui.editingOrderId = ''; ui.invoiceOrderId = ''; showToast(t().deletedMsg); render(); };
+    window.clearAllData = () => { if (!confirm(t().confirmClear)) return; state = { profileName: state.profileName || 'Personal Account', bizName: state.bizName || 'My Shop', entries: [], budgets: {}, goals: [], dues: [], orders: [], ispStaff: getIspStaff(), ispCustomers: [], ispPayments: {}, staffLedger: [], ispExpenseCats: state.ispExpenseCats || ['তার ও কানেক্টর', 'অপটিক্যাল ফাইবার', 'রাউটার / ONU', 'ব্যান্ডউইথ / আপস্ট্রিম', 'অফিস ভাড়া', 'বিদ্যুৎ বিল', 'যাতায়াত / তেল', 'স্টাফ নাস্তা', 'রক্ষণাবেক্ষণ', 'অন্যান্য'], mistriRecords: [], mistriHajira: [], mistriRates: {}, calcItems: [], calcHistory: [], isDemo: false }; saveState(state); ui.simCuts = {}; ui.editingIspId = ''; ui.editingMistriId = ''; ui.editingOrderId = ''; ui.invoiceOrderId = ''; showToast(t().deletedMsg); render(); };
 
     function populateModalCategories(type, selId) {
       const sel = document.getElementById('entry-category'), chips = document.getElementById('category-chips'), list = CATEGORIES[type];
