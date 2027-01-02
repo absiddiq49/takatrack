@@ -48,7 +48,27 @@
       background: var(--background);
       padding: 0.75rem;
     }
-    input, select, button { touch-action: manipulation; }
+    input, select, button { touch-action: manipulation; max-width: 100%; }
+    .calc-key {
+      border-radius: 0.85rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.7rem 0.25rem;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--foreground);
+      transition: transform 0.08s ease, background-color 0.12s ease;
+    }
+    .calc-key:active { transform: scale(0.95); }
+    .calc-key.op { background: rgba(79,70,229,0.12); color: #4f46e5; border-color: rgba(79,70,229,0.25); }
+    body[data-theme="dark"] .calc-key.op { color: #a5b4fc; }
+    .calc-key.eq { background: linear-gradient(135deg,#059669,#0d9488); color: #fff; border-color: transparent; }
+    .calc-key.clr { background: rgba(225,29,72,0.12); color: #e11d48; border-color: rgba(225,29,72,0.25); }
+    @media (max-width: 380px) {
+      #brand-subtitle { display: none; }
+      .header-actions-row { gap: 0.375rem; }
+      .mtab-btn { min-width: 50px !important; padding-left: 0.35rem !important; padding-right: 0.35rem !important; }
+    }
     select, option { background-color: var(--card); color: var(--foreground); }
     input::placeholder { color: var(--muted-foreground); opacity: 0.72; }
     .accent-link { color: var(--primary); }
@@ -288,6 +308,7 @@
         <button data-tab="transactions" class="tab-btn"></button>
         <button data-tab="goals" class="tab-btn"></button>
         <button data-tab="dues" class="tab-btn"></button>
+        <button data-tab="mistri" class="tab-btn"></button>
         <button data-tab="business" class="tab-btn"></button>
         <button data-tab="isp" class="tab-btn"></button>
         <button data-tab="yearly" class="tab-btn"></button>
@@ -496,7 +517,8 @@
       sun: '<circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>',
       moon: '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>',
       palette: '<circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 00-3.16 19.49c.9.3 1.66-.34 1.66-1.22v-.77a2 2 0 012-2h1.5a6 6 0 006-6A9.5 9.5 0 0012 2z"/>',
-      bell: '<path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>'
+      bell: '<path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>',
+      wrench: '<path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>'
     };
 
     const ic = (name, cls = 'w-4 h-4') =>
@@ -553,6 +575,7 @@
       { key: 'transactions', icon: 'list' },
       { key: 'goals', icon: 'target' },
       { key: 'dues', icon: 'users' },
+      { key: 'mistri', icon: 'wrench' },
       { key: 'business', icon: 'store' },
       { key: 'isp', icon: 'wifi' },
       { key: 'yearly', icon: 'calendar' },
@@ -578,7 +601,7 @@
       bn: {
         brandTitle: 'টাকাট্র্যাক', brandSubtitle: 'স্মার্ট ব্যক্তিগত ও পারিবারিক ফাইন্যান্স ম্যানেজার',
         printBtn: 'প্রিন্ট', addBtn: 'নতুন এন্ট্রি', hide: 'লুকান', show: 'দেখুন',
-        tabs: { dashboard: 'ড্যাশবোর্ড', transactions: 'লেনদেন', goals: 'লক্ষ্য ও DPS', dues: 'দেনা-পাওনা', business: 'ব্যবসা ও অর্ডার', isp: 'ডিশ ও ইন্টারনেট', yearly: 'বার্ষিক হিসাব', savings: 'সেভিংস গাইড', tools: 'ক্যালকুলেটর', report: 'রিপোর্ট', settings: 'সেটিংস' },
+        tabs: { dashboard: 'ড্যাশবোর্ড', transactions: 'লেনদেন', goals: 'লক্ষ্য ও DPS', dues: 'দেনা-পাওনা', mistri: 'মিস্ত্রি ও কাজ', business: 'ব্যবসা ও অর্ডার', isp: 'ডিশ ও ইন্টারনেট', yearly: 'বার্ষিক হিসাব', savings: 'সেভিংস গাইড', tools: 'ক্যালকুলেটর', report: 'রিপোর্ট', settings: 'সেটিংস' },
         demoBanner: 'নমুনা ডেটা (Demo Data) দেখানো হচ্ছে যেন সব চার্ট, লক্ষ্য ও দেনা-পাওনা ফিচার দেখতে পারেন।',
         clearDemoStart: 'নিজের হিসাব শুরু করুন →',
         footerNote: 'টাকাট্র্যাক · সব ডেটা নিরাপদে আপনার ডিভাইসে (localStorage) সংরক্ষিত থাকে।',
@@ -633,7 +656,7 @@
       en: {
         brandTitle: 'TakaTrack', brandSubtitle: 'Smart Personal & Family Finance Manager',
         printBtn: 'Print', addBtn: 'Add Entry', hide: 'Hide', show: 'Show',
-        tabs: { dashboard: 'Dashboard', transactions: 'Transactions', goals: 'Goals & DPS', dues: 'Loans / Dues', business: 'Business & Orders', isp: 'Dish & ISP', yearly: 'Yearly', savings: 'Savings Guide', tools: 'Calculators', report: 'Report', settings: 'Settings' },
+        tabs: { dashboard: 'Dashboard', transactions: 'Transactions', goals: 'Goals & DPS', dues: 'Loans / Dues', mistri: 'Workers / Mistri', business: 'Business & Orders', isp: 'Dish & ISP', yearly: 'Yearly', savings: 'Savings Guide', tools: 'Calculators', report: 'Report', settings: 'Settings' },
         demoBanner: 'Showing sample demo data so you can explore charts, goals & loans/dues right away.',
         clearDemoStart: 'Start Fresh with My Data →',
         footerNote: 'TakaTrack · All data is stored privately on your device (localStorage).',
@@ -776,6 +799,19 @@
           { id: 'sl3', date: '2027-01-11', staffId: 'st2', type: 'handover', amount: 1000, note: 'নগদ জমা' },
           { id: 'sl4', date: '2027-01-12', staffId: 'st2', type: 'advance', amount: 500, note: 'বেতন থেকে অগ্রিম' }
         ],
+        ispExpenseCats: ['তার ও কানেক্টর', 'অপটিক্যাল ফাইবার', 'রাউটার / ONU', 'ব্যান্ডউইথ / আপস্ট্রিম', 'অফিস ভাড়া', 'বিদ্যুৎ বিল', 'যাতায়াত / তেল', 'স্টাফ নাস্তা', 'রক্ষণাবেক্ষণ', 'অন্যান্য'],
+        mistriRecords: [
+          { id: 'ms1', date: '2027-01-03', name: 'আলমগীর মিস্ত্রি', workType: 'electric', phone: '01712-345678', payType: 'wage', amount: 1800, method: 'cash', note: 'বেডরুমের ফ্যান ও লাইট লাইন মেরামত', synced: false },
+          { id: 'ms2', date: '2027-01-06', name: 'আলমগীর মিস্ত্রি', workType: 'electric', phone: '01712-345678', payType: 'material', amount: 1250, method: 'bkash', note: 'সুইচ বোর্ড, তার ও হোল্ডার', synced: false },
+          { id: 'ms3', date: '2027-01-08', name: 'রহিম প্লাম্বার', workType: 'plumber', phone: '01811-987654', payType: 'wage', amount: 1200, method: 'cash', note: 'বাথরুমের কল ও পাইপ লিকেজ ঠিক', synced: false },
+          { id: 'ms4', date: '2027-01-11', name: 'জসিম রঙমিস্ত্রি', workType: 'painter', phone: '01915-445566', payType: 'advance', amount: 3000, method: 'nagad', note: 'ড্রইং রুম রঙের অগ্রিম', synced: false }
+        ],
+        calcItems: [
+          { id: 'ci1', label: 'সকালের বাজার', qty: 1, rate: 450, category: 'groceries' },
+          { id: 'ci2', label: 'রিকশা ভাড়া', qty: 2, rate: 60, category: 'transport' },
+          { id: 'ci3', label: 'ওষুধ', qty: 1, rate: 320, category: 'health' }
+        ],
+        calcHistory: [],
         isDemo: true
       };
     }
@@ -797,6 +833,10 @@
             ispCustomers: Array.isArray(p.ispCustomers) ? p.ispCustomers : [],
             ispPayments: p.ispPayments && typeof p.ispPayments === 'object' ? p.ispPayments : {},
             staffLedger: Array.isArray(p.staffLedger) ? p.staffLedger : [],
+            ispExpenseCats: Array.isArray(p.ispExpenseCats) && p.ispExpenseCats.length ? p.ispExpenseCats : ['তার ও কানেক্টর', 'অপটিক্যাল ফাইবার', 'রাউটার / ONU', 'ব্যান্ডউইথ / আপস্ট্রিম', 'অফিস ভাড়া', 'বিদ্যুৎ বিল', 'যাতায়াত / তেল', 'স্টাফ নাস্তা', 'রক্ষণাবেক্ষণ', 'অন্যান্য'],
+            mistriRecords: Array.isArray(p.mistriRecords) ? p.mistriRecords : [],
+            calcItems: Array.isArray(p.calcItems) ? p.calcItems : [],
+            calcHistory: Array.isArray(p.calcHistory) ? p.calcHistory : [],
             isDemo: !!p.isDemo
           };
         }
@@ -822,7 +862,9 @@
       lang: 'bn', tab: 'dashboard', selectedMonth: '2027-01', selectedYear: '2027', privacy: false,
       txSearch: '', txTypeFilter: 'all', txCatFilter: 'all', reportMode: 'monthly', reportIncludeLedger: true,
       bizScope: 'month', bizSearch: '', bizStatusFilter: 'all', editingOrderId: '', invoiceOrderId: '',
-      ispSearch: '', ispServiceFilter: 'all', ispStaffFilter: 'all', ispPayFilter: 'all', editingIspId: '',
+      ispSearch: '', ispServiceFilter: 'all', ispStaffFilter: 'all', ispPayFilter: 'all', editingIspId: '', ispExpFilter: 'all', ispShowStaffMgr: false,
+      mistriScope: 'all', mistriSearch: '', mistriTypeFilter: 'all', mistriWorkerFilter: 'all', editingMistriId: '',
+      calcExpr: '', calcResult: '0',
       simCuts: {}, modalType: 'expense',
       calc: { dpsMonthly: 5000, dpsYears: 5, dpsRate: 9.5, zakatCash: 250000, zakatGold: 0, zakatDebt: 20000, emiAmount: 500000, emiRate: 12, emiYears: 3 }
     };
@@ -970,6 +1012,12 @@
               <span>${ui.lang === 'bn' ? q.labelBn : q.labelEn}</span>
               <span class="tabular-nums font-bold" style="color:${q.color}">৳${q.amt}</span>
             </button>`).join('')}
+          <button onclick="switchTab('tools')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-indigo-500/40 bg-[var(--card)] info-link text-xs font-bold whitespace-nowrap shrink-0 card-lift">
+            ${ic('calculator', 'w-3.5 h-3.5')}<span>${ui.lang === 'bn' ? 'হিসাব ক্যালকুলেটর' : 'Calc'}</span>
+          </button>
+          <button onclick="switchTab('mistri')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-amber-500/40 bg-[var(--card)] text-xs font-bold whitespace-nowrap shrink-0 card-lift" style="color:#d97706">
+            ${ic('wrench', 'w-3.5 h-3.5')}<span>${ui.lang === 'bn' ? 'মিস্ত্রি হিসাব' : 'Mistri'}</span>
+          </button>
         </div>`;
 
       const kpis = `
@@ -1366,6 +1414,235 @@
     ];
     const getOrderStatus = id => ORDER_STATUSES.find(s => s.id === id) || ORDER_STATUSES[0];
 
+
+    const MISTRI_TYPES = [
+      { id: 'mason', bn: 'রাজমিস্ত্রি', en: 'Mason', color: '#ea580c', bg: 'rgba(234,88,12,0.14)' },
+      { id: 'electric', bn: 'ইলেকট্রিশিয়ান', en: 'Electrician', color: '#d97706', bg: 'rgba(217,119,6,0.14)' },
+      { id: 'plumber', bn: 'প্লাম্বার', en: 'Plumber', color: '#0284c7', bg: 'rgba(2,132,199,0.14)' },
+      { id: 'carpenter', bn: 'কাঠমিস্ত্রি', en: 'Carpenter', color: '#92400e', bg: 'rgba(146,64,14,0.14)' },
+      { id: 'painter', bn: 'রঙমিস্ত্রি', en: 'Painter', color: '#7c3aed', bg: 'rgba(124,58,237,0.14)' },
+      { id: 'tiles', bn: 'টাইলস মিস্ত্রি', en: 'Tiles Worker', color: '#0d9488', bg: 'rgba(13,148,136,0.14)' },
+      { id: 'ac', bn: 'এসি / ফ্রিজ', en: 'AC / Fridge', color: '#0891b2', bg: 'rgba(8,145,178,0.14)' },
+      { id: 'welding', bn: 'ওয়েল্ডিং / গ্রিল', en: 'Welding / Grill', color: '#475569', bg: 'rgba(71,85,105,0.14)' },
+      { id: 'helper', bn: 'শ্রমিক / হেল্পার', en: 'Helper / Labor', color: '#059669', bg: 'rgba(5,150,105,0.14)' },
+      { id: 'other', bn: 'অন্যান্য কাজ', en: 'Other Work', color: '#64748b', bg: 'rgba(100,116,139,0.14)' }
+    ];
+    const MISTRI_PAY_TYPES = [
+      { id: 'wage', bn: 'মজুরি', en: 'Wage', color: '#059669', bg: 'rgba(5,150,105,0.14)' },
+      { id: 'advance', bn: 'অগ্রিম', en: 'Advance', color: '#d97706', bg: 'rgba(217,119,6,0.14)' },
+      { id: 'material', bn: 'মালামাল', en: 'Materials', color: '#4f46e5', bg: 'rgba(79,70,229,0.14)' },
+      { id: 'due_paid', bn: 'বকেয়া পরিশোধ', en: 'Due Paid', color: '#0284c7', bg: 'rgba(2,132,199,0.14)' }
+    ];
+    const getMistriType = id => MISTRI_TYPES.find(x => x.id === id) || MISTRI_TYPES[MISTRI_TYPES.length - 1];
+    const getMistriPay = id => MISTRI_PAY_TYPES.find(x => x.id === id) || MISTRI_PAY_TYPES[0];
+
+    function renderMistri() {
+      const bn = ui.lang === 'bn';
+      const all = Array.isArray(state.mistriRecords) ? state.mistriRecords : [];
+      const scoped = ui.mistriScope === 'month' ? all.filter(r => (r.date || '').startsWith(ui.selectedMonth)) : all;
+      const totalPaid = scoped.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const monthPaid = all.filter(r => (r.date || '').startsWith(ui.selectedMonth)).reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      // Group by worker name
+      const byWorker = {};
+      scoped.forEach(r => {
+        const key = (r.name || 'অজানা মিস্ত্রি').trim();
+        if (!byWorker[key]) byWorker[key] = { name: key, phone: r.phone || '', workType: r.workType, total: 0, count: 0, lastDate: r.date || '', records: [] };
+        byWorker[key].total += Number(r.amount) || 0;
+        byWorker[key].count += 1;
+        if (r.phone && !byWorker[key].phone) byWorker[key].phone = r.phone;
+        if ((r.date || '') >= byWorker[key].lastDate) byWorker[key].lastDate = r.date || '';
+        byWorker[key].records.push(r);
+      });
+      const workerCards = Object.values(byWorker).sort((a, b) => b.total - a.total);
+      const allWorkerNames = [...new Set(all.map(r => (r.name || '').trim()).filter(Boolean))];
+
+      // Top work type
+      const byType = {};
+      scoped.forEach(r => { byType[r.workType] = (byType[r.workType] || 0) + (Number(r.amount) || 0); });
+      const topTypeEntry = Object.entries(byType).sort((a, b) => b[1] - a[1])[0];
+      const topTypeObj = topTypeEntry ? getMistriType(topTypeEntry[0]) : null;
+
+      const q = ui.mistriSearch.trim().toLowerCase();
+      const filtered = scoped.filter(r => {
+        if (ui.mistriTypeFilter !== 'all' && r.workType !== ui.mistriTypeFilter) return false;
+        if (ui.mistriWorkerFilter !== 'all' && (r.name || '').trim() !== ui.mistriWorkerFilter) return false;
+        if (q) {
+          const hay = `${r.name || ''} ${r.phone || ''} ${r.note || ''} ${getMistriType(r.workType).bn} ${getMistriType(r.workType).en}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const editing = ui.editingMistriId ? all.find(r => r.id === ui.editingMistriId) : null;
+
+      return `<div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold flex items-center gap-2"><span style="color:#ea580c">${ic('wrench', 'w-5 h-5')}</span>${bn ? 'বাসার মিস্ত্রি ও কাজের হিসাব' : 'Home Workers / Mistri Ledger'}</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--card)]">
+              <button onclick="setMistriScope('all')" class="px-3 py-1.5 text-xs font-bold ${ui.mistriScope === 'all' ? 'tab-active' : ''}">${bn ? 'সব হিসাব' : 'All'}</button>
+              <button onclick="setMistriScope('month')" class="px-3 py-1.5 text-xs font-bold ${ui.mistriScope === 'month' ? 'tab-active' : ''}">${bn ? 'এই মাস' : 'This Month'}</button>
+            </div>
+            <button onclick="exportMistriCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-semibold">${ic('download', 'w-3.5 h-3.5')}CSV</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+          <div class="rounded-2xl p-3.5 sm:p-4 kpi-expense card-lift space-y-1">
+            <div class="text-xs font-semibold kpi-sub">${bn ? 'মোট টাকা দিয়েছি' : 'Total Paid'}</div>
+            <div class="text-lg sm:text-xl font-extrabold tabular-nums sensitive">${fmtMoney(totalPaid)}</div>
+            <div class="text-xs kpi-sub tabular-nums">${scoped.length} ${bn ? 'টি পেমেন্ট' : 'payments'}</div>
+          </div>
+          <div class="rounded-2xl p-3.5 sm:p-4 kpi-savings card-lift space-y-1">
+            <div class="text-xs font-semibold kpi-sub">${bn ? 'এই মাসের খরচ' : 'This Month'}</div>
+            <div class="text-lg sm:text-xl font-extrabold tabular-nums sensitive">${fmtMoney(monthPaid)}</div>
+            <div class="text-xs kpi-sub">${monthLabel(ui.selectedMonth)}</div>
+          </div>
+          <div class="rounded-2xl p-3.5 sm:p-4 kpi-income card-lift space-y-1">
+            <div class="text-xs font-semibold kpi-sub">${bn ? 'মোট মিস্ত্রি' : 'Total Workers'}</div>
+            <div class="text-lg sm:text-xl font-extrabold tabular-nums">${workerCards.length}</div>
+            <div class="text-xs kpi-sub">${bn ? 'জন তালিকাভুক্ত' : 'workers'}</div>
+          </div>
+          <div class="rounded-2xl p-3.5 sm:p-4 kpi-highest card-lift space-y-1">
+            <div class="text-xs font-semibold kpi-sub">${bn ? 'সর্বোচ্চ কাজের খাত' : 'Top Work Type'}</div>
+            <div class="text-sm sm:text-base font-extrabold truncate">${topTypeObj ? (bn ? topTypeObj.bn : topTypeObj.en) : '—'}</div>
+            <div class="text-xs kpi-sub tabular-nums sensitive">${topTypeEntry ? fmtMoney(topTypeEntry[1]) : '—'}</div>
+          </div>
+        </div>
+
+        <!-- Worker-wise Summary Cards -->
+        ${workerCards.length ? `<section class="space-y-2.5">
+          <h3 class="text-sm font-extrabold flex items-center gap-1.5">${ic('users', 'w-4 h-4')}${bn ? 'মিস্ত্রি অনুযায়ী সারাংশ' : 'Summary by Worker'}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${workerCards.map(w => {
+              const wt = getMistriType(w.workType);
+              return `<div class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5 card-lift">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold truncate">${w.name}</div>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:${wt.bg}; color:${wt.color}">${bn ? wt.bn : wt.en}</span>
+                      ${w.phone ? `<a href="tel:${w.phone}" class="text-[11px] accent-link tabular-nums font-semibold">${w.phone}</a>` : ''}
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-base font-extrabold tabular-nums sensitive" style="color:#e11d48">${fmtMoney(w.total)}</div>
+                    <div class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${w.count} ${bn ? 'বার' : 'txns'}</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
+                  <span class="text-[var(--muted-foreground)] tabular-nums">${bn ? 'শেষ:' : 'Last:'} ${w.lastDate || '—'}</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="filterMistriWorker('${w.name.replace(/'/g, "\\'")}')" class="info-link font-bold hover:underline">${bn ? 'ইতিহাস' : 'History'}</button>
+                    <button onclick="quickPayMistri('${w.name.replace(/'/g, "\\'")}', '${w.workType}', '${(w.phone || '').replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-white" style="background:linear-gradient(135deg,#059669,#0d9488)">+ ${bn ? 'টাকা দিন' : 'Pay'}</button>
+                  </div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </section>` : ''}
+
+        <!-- Add / Edit Mistri Payment Form -->
+        <section id="mistri-form-card" class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-5 space-y-3">
+          <h3 class="text-sm font-extrabold flex items-center gap-1.5">${ic(editing ? 'edit' : 'plusCircle', 'w-4 h-4')}${editing ? (bn ? 'মিস্ত্রির হিসাব এডিট করুন' : 'Edit Payment') : (bn ? 'মিস্ত্রিকে টাকা দেওয়া / কাজের হিসাব যোগ করুন' : 'Add Worker Payment')}</h3>
+          <form id="mistri-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+            <input id="ms-name" list="mistri-names-list" required value="${editing ? (editing.name || '').replace(/"/g, '&quot;') : ''}" placeholder="${bn ? 'মিস্ত্রির নাম *' : 'Worker Name *'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-semibold" />
+            <datalist id="mistri-names-list">${allWorkerNames.map(n => `<option value="${n.replace(/"/g, '&quot;')}">`).join('')}</datalist>
+            <select id="ms-worktype" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              ${MISTRI_TYPES.map(mt => `<option value="${mt.id}" ${(editing ? editing.workType : 'electric') === mt.id ? 'selected' : ''}>${bn ? mt.bn : mt.en}</option>`).join('')}
+            </select>
+            <input id="ms-phone" value="${editing ? (editing.phone || '').replace(/"/g, '&quot;') : ''}" placeholder="${bn ? 'মোবাইল নম্বর (ঐচ্ছিক)' : 'Phone (optional)'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums" />
+            <input id="ms-date" type="date" required value="${editing ? editing.date : new Date().toISOString().slice(0, 10)}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 tabular-nums" />
+            <input id="ms-amount" type="number" min="1" step="any" required value="${editing ? editing.amount : ''}" placeholder="${bn ? 'কত টাকা দিলেন (৳) *' : 'Amount Paid (৳) *'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums font-bold" />
+            <select id="ms-paytype" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              ${MISTRI_PAY_TYPES.map(pt => `<option value="${pt.id}" ${(editing ? editing.payType : 'wage') === pt.id ? 'selected' : ''}>${bn ? pt.bn : pt.en}</option>`).join('')}
+            </select>
+            <select id="ms-method" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              ${PAYMENT_METHODS.map(m => `<option value="${m.id}" ${(editing ? editing.method : 'cash') === m.id ? 'selected' : ''}>${bn ? m.bn : m.en}</option>`).join('')}
+            </select>
+            <input id="ms-note" value="${editing ? (editing.note || '').replace(/"/g, '&quot;') : ''}" placeholder="${bn ? 'কাজের বিবরণ / নোট' : 'Work details / note'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 sm:col-span-2 lg:col-span-3" />
+            <div class="flex gap-2">
+              ${editing ? `<button type="button" onclick="cancelEditMistri()" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] font-semibold">${t().cancel}</button>` : ''}
+              <button type="submit" class="flex-1 px-4 py-2 rounded-xl btn-primary-grad font-bold">${editing ? (bn ? 'আপডেট' : 'Update') : (bn ? 'সেভ করুন' : 'Save')}</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Payment History (Mobile Cards + Desktop Table) -->
+        <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <input id="ms-search" type="text" value="${ui.mistriSearch.replace(/"/g, '&quot;')}" placeholder="${bn ? 'মিস্ত্রির নাম বা কাজের বিবরণ...' : 'Search worker or note...'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2" />
+            <select id="ms-type-filter" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <option value="all" ${ui.mistriTypeFilter === 'all' ? 'selected' : ''}>${bn ? 'সব ধরনের কাজ' : 'All Work Types'}</option>
+              ${MISTRI_TYPES.map(mt => `<option value="${mt.id}" ${ui.mistriTypeFilter === mt.id ? 'selected' : ''}>${bn ? mt.bn : mt.en}</option>`).join('')}
+            </select>
+            <select id="ms-worker-filter" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <option value="all" ${ui.mistriWorkerFilter === 'all' ? 'selected' : ''}>${bn ? 'সব মিস্ত্রি' : 'All Workers'}</option>
+              ${allWorkerNames.map(n => `<option value="${n.replace(/"/g, '&quot;')}" ${ui.mistriWorkerFilter === n ? 'selected' : ''}>${n}</option>`).join('')}
+            </select>
+          </div>
+
+          <div class="md:hidden space-y-2.5">
+            ${filtered.length ? filtered.map(r => {
+              const wt = getMistriType(r.workType), pt = getMistriPay(r.payType);
+              return `<div class="mobile-card-row space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-sm font-extrabold truncate">${r.name}</div>
+                    <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${r.date} · ${methodName(r.method)}</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-sm font-extrabold tabular-nums sensitive" style="color:#e11d48">${fmtMoney(r.amount)}</div>
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:${pt.bg}; color:${pt.color}">${bn ? pt.bn : pt.en}</span>
+                  </div>
+                </div>
+                <div class="text-xs text-[var(--muted-foreground)]">${r.note || '—'}</div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:${wt.bg}; color:${wt.color}">${bn ? wt.bn : wt.en}</span>
+                  <div class="flex items-center gap-2">
+                    ${!r.synced ? `<button onclick="syncMistriToExpense('${r.id}')" class="px-2 py-1 rounded-lg text-[11px] font-bold" style="background:rgba(79,70,229,0.14); color:#4f46e5">+খরচ</button>` : `<span class="accent-link font-bold">✓</span>`}
+                    <button onclick="editMistri('${r.id}')" class="info-link p-1">${ic('edit', 'w-4 h-4')}</button>
+                    <button onclick="deleteMistri('${r.id}')" class="danger-link p-1">${ic('trash', 'w-4 h-4')}</button>
+                  </div>
+                </div>
+              </div>`;
+            }).join('') : `<div class="py-6 text-center text-xs text-[var(--muted-foreground)]">${bn ? 'কোনো মিস্ত্রির হিসাব পাওয়া যায়নি।' : 'No worker records found.'}</div>`}
+          </div>
+
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                <th class="px-3 py-2">${t().date}</th>
+                <th class="px-3 py-2">${bn ? 'মিস্ত্রির নাম' : 'Worker'}</th>
+                <th class="px-3 py-2">${bn ? 'কাজের ধরন' : 'Work Type'}</th>
+                <th class="px-3 py-2">${bn ? 'ধরন' : 'Pay Type'}</th>
+                <th class="px-3 py-2">${bn ? 'বিবরণ' : 'Details'}</th>
+                <th class="px-3 py-2 text-right">${t().amount}</th>
+                <th class="px-3 py-2 text-right">${bn ? 'অ্যাকশন' : 'Actions'}</th>
+              </tr></thead>
+              <tbody>${filtered.length ? filtered.map(r => {
+                const wt = getMistriType(r.workType), pt = getMistriPay(r.payType);
+                return `<tr class="border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--background)]/60 text-xs">
+                  <td class="px-3 py-2.5 tabular-nums whitespace-nowrap">${r.date}</td>
+                  <td class="px-3 py-2.5 font-bold">${r.name}${r.phone ? `<div class="text-[11px] font-normal"><a href="tel:${r.phone}" class="accent-link tabular-nums">${r.phone}</a></div>` : ''}</td>
+                  <td class="px-3 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:${wt.bg}; color:${wt.color}">${bn ? wt.bn : wt.en}</span></td>
+                  <td class="px-3 py-2.5 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:${pt.bg}; color:${pt.color}">${bn ? pt.bn : pt.en}</span></td>
+                  <td class="px-3 py-2.5 text-[var(--muted-foreground)]">${r.note || '—'}</td>
+                  <td class="px-3 py-2.5 text-right tabular-nums font-extrabold sensitive" style="color:#e11d48">${fmtMoney(r.amount)}</td>
+                  <td class="px-3 py-2.5 text-right whitespace-nowrap space-x-1.5">
+                    ${!r.synced ? `<button onclick="syncMistriToExpense('${r.id}')" class="px-2 py-1 rounded-lg text-[11px] font-bold" style="background:rgba(79,70,229,0.14); color:#4f46e5" title="${bn ? 'মূল খরচে যোগ' : 'Sync to Expenses'}">+খরচ</button>` : `<span class="accent-link font-bold">✓</span>`}
+                    <button onclick="editMistri('${r.id}')" class="inline-flex items-center info-link">${ic('edit', 'w-3.5 h-3.5')}</button>
+                    <button onclick="deleteMistri('${r.id}')" class="inline-flex items-center danger-link">${ic('trash', 'w-3.5 h-3.5')}</button>
+                  </td>
+                </tr>`;
+              }).join('') : `<tr><td colspan="7" class="py-8 text-center text-xs text-[var(--muted-foreground)]">${bn ? 'কোনো মিস্ত্রির হিসাব পাওয়া যায়নি।' : 'No worker records found.'}</td></tr>`}</tbody>
+            </table>
+          </div>
+        </section>
+      </div>`;
+    }
+
     function renderBusiness() {
       const bn = ui.lang === 'bn';
       const allOrders = Array.isArray(state.orders) ? state.orders : [];
@@ -1591,7 +1868,7 @@
       }
       return state.ispStaff;
     }
-    const staffNameById = id => (getIspStaff().find(s => s.id === id) || {}).name || 'Staff';
+    const staffNameById = id => id === 'office' ? (ui.lang === 'bn' ? 'অফিস / সাধারণ' : 'Office / General') : ((getIspStaff().find(s => s.id === id) || {}).name || 'Staff');
     const ispServiceLabel = svc => {
       const bn = ui.lang === 'bn';
       if (svc === 'dish') return bn ? 'ডিশ' : 'Dish';
@@ -1648,6 +1925,14 @@
 
       const editing = ui.editingIspId ? customers.find(c => c.id === ui.editingIspId) : null;
       const monthLedger = ledger.filter(l => (l.date || '').startsWith(ui.selectedMonth)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      const expCats = Array.isArray(state.ispExpenseCats) && state.ispExpenseCats.length ? state.ispExpenseCats : ['তার ও কানেক্টর', 'অপটিক্যাল ফাইবার', 'রাউটার / ONU', 'ব্যান্ডউইথ / আপস্ট্রিম', 'অফিস ভাড়া', 'বিদ্যুৎ বিল', 'যাতায়াত / তেল', 'স্টাফ নাস্তা', 'রক্ষণাবেক্ষণ', 'অন্যান্য'];
+      const totalIspExpenses = ledger.filter(l => (l.date || '').startsWith(ui.selectedMonth) && (l.type === 'expense' || l.type === 'salary')).reduce((s, l) => s + (Number(l.amount) || 0), 0);
+      const netIspProfit = collected - totalIspExpenses;
+      const expByCat = {};
+      ledger.filter(l => (l.date || '').startsWith(ui.selectedMonth) && l.type === 'expense').forEach(l => {
+        const k = l.expCat || (bn ? 'অন্যান্য' : 'Other');
+        expByCat[k] = (expByCat[k] || 0) + (Number(l.amount) || 0);
+      });
       const ledgerLabel = tp => ({
         handover: bn ? 'মালিককে জমা' : 'Handover',
         advance: bn ? 'অগ্রিম / ঋণ' : 'Advance',
@@ -1665,6 +1950,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-base font-extrabold flex items-center gap-2"><span style="color:#0284c7">${ic('wifi', 'w-5 h-5')}</span>${bn ? 'ডিশ ও ইন্টারনেট বিলিং + স্টাফ হিসাব' : 'Dish & ISP Billing + Staff'}</h2>
           <div class="flex flex-wrap items-center gap-2">
+            <button onclick="toggleIspStaffMgr()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-bold">${ic('users', 'w-3.5 h-3.5')}${bn ? 'কর্মী ম্যানেজ (' + staff.length + ')' : 'Staff (' + staff.length + ')'}</button>
             <button onclick="syncIspToIncome()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-500/40 bg-[var(--card)] info-link text-xs font-bold">${ic('plusCircle', 'w-3.5 h-3.5')}${bn ? 'আদায়ে সিঙ্ক (+আয়)' : 'Sync Income'}</button>
             <button onclick="exportIspCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-semibold">${ic('download', 'w-3.5 h-3.5')}CSV</button>
           </div>
@@ -1693,6 +1979,19 @@
           </div>
         </div>
 
+        ${ui.ispShowStaffMgr ? `<section class="surface-card rounded-2xl bg-[var(--card)] border border-emerald-500/40 p-4 space-y-3">
+          <div class="flex items-center justify-between"><h3 class="text-sm font-extrabold">${bn ? '+ নতুন কর্মী (কালেক্টর) যোগ করুন' : '+ Add New Staff Member'}</h3><button onclick="toggleIspStaffMgr()" class="text-xs font-bold">${ic('x', 'w-4 h-4')}</button></div>
+          <form id="isp-add-staff-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+            <input id="new-st-name" required placeholder="${bn ? 'কর্মীর নাম *' : 'Staff Name *'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-semibold" />
+            <input id="new-st-phone" placeholder="${bn ? 'মোবাইল নম্বর' : 'Phone'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums" />
+            <input id="new-st-salary" type="number" min="0" placeholder="${bn ? 'মাসিক বেতন (৳)' : 'Monthly Salary (৳)'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums" />
+            <button type="submit" class="px-4 py-2 rounded-xl btn-primary-grad font-bold">${bn ? 'কর্মী যোগ করুন' : 'Add Staff'}</button>
+          </form>
+        </section>` : ''}
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span>${bn ? 'এই মাসের মোট খরচ (ফিল্ড + বেতন):' : 'Monthly Expenses (Field + Salary):'} <strong class="tabular-nums sensitive" style="color:#e11d48">${fmtMoney(totalIspExpenses)}</strong></span>
+          <span>${bn ? 'নিট লাভ (আদায় − খরচ):' : 'Net Profit:'} <strong class="tabular-nums text-sm sensitive" style="color:${netIspProfit >= 0 ? '#059669' : '#e11d48'}">${fmtMoney(netIspProfit)}</strong></span>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           ${staffStats.map(x => `
             <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-3">
@@ -1704,7 +2003,10 @@
                     <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${x.assignedCount} ${bn ? 'লাইন' : 'lines'}${x.st.phone ? ' · ' + x.st.phone : ''}</div>
                   </div>
                 </div>
-                <button onclick="renameIspStaff('${x.st.id}')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[11px] font-bold hover:border-emerald-500">${bn ? 'নাম এডিট' : 'Rename'}</button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button onclick="renameIspStaff('${x.st.id}')" class="px-2 py-1 rounded-lg border border-[var(--border)] text-[11px] font-bold hover:border-emerald-500">${bn ? 'এডিট' : 'Edit'}</button>
+                  ${staff.length > 1 ? `<button onclick="deleteIspStaff('${x.st.id}')" class="p-1 rounded-lg border border-[var(--border)] danger-link" title="${bn ? 'কর্মী মুছুন' : 'Remove Staff'}">${ic('trash', 'w-3.5 h-3.5')}</button>` : ''}
+                </div>
               </div>
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                 <div class="rounded-xl bg-[var(--background)] p-2.5"><div class="text-[11px] text-[var(--muted-foreground)]">${bn ? 'সংগ্রহ' : 'Collected'}</div><div class="font-extrabold tabular-nums sensitive" style="color:#059669">${fmtMoney(x.monthCol)}</div></div>
@@ -1717,26 +2019,40 @@
 
         <section class="surface-card rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-5 space-y-3">
           <h3 class="text-sm font-extrabold flex items-center gap-1.5">${ic('wallet', 'w-4 h-4')}${bn ? 'স্টাফের সাথে লেনদেন (জমা / বেতন / অগ্রিম / খরচ)' : 'Staff Ledger Entry'}</h3>
-          <form id="staff-ledger-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="text-[var(--muted-foreground)] font-semibold">${bn ? 'খরচের খাত:' : 'Expense Cats:'}</span>
+            ${expCats.map(ec => `<button type="button" onclick="pickIspExpCat('${ec.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)] hover:border-emerald-500 text-[11px] font-semibold">${ec}</button>`).join('')}
+            <button type="button" onclick="addIspExpCat()" class="px-2.5 py-1 rounded-full border border-dashed border-emerald-500 accent-link text-[11px] font-bold">+ ${bn ? 'নতুন খাত' : 'Add Cat'}</button>
+          </div>
+          <form id="staff-ledger-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
             <select id="sl-staff" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-semibold">
+              <option value="office">${bn ? 'সাধারণ / অফিস খরচ' : 'General / Office'}</option>
               ${staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
             </select>
             <select id="sl-type" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <option value="expense">${bn ? 'খরচ (Expense)' : 'Expense'}</option>
               <option value="handover">${bn ? 'মালিককে জমা (Handover)' : 'Cash Handover'}</option>
               <option value="salary">${bn ? 'বেতন প্রদান (Salary)' : 'Salary Paid'}</option>
               <option value="advance">${bn ? 'অগ্রিম / ঋণ (Advance)' : 'Advance'}</option>
-              <option value="expense">${bn ? 'ফিল্ড / তার খরচ (Expense)' : 'Field Expense'}</option>
             </select>
-            <input id="sl-amount" type="number" min="1" required placeholder="${bn ? 'টাকা (৳)' : 'Amount (৳)'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums font-bold" />
+            <select id="sl-expcat" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2">
+              <option value="">${bn ? 'খরচের ধরন (ঐচ্ছিক)' : 'Category (optional)'}</option>
+              ${expCats.map(ec => `<option value="${ec.replace(/"/g, '&quot;')}">${ec}</option>`).join('')}
+            </select>
+            <input id="sl-amount" type="number" min="1" required placeholder="${bn ? 'টাকা (৳) *' : 'Amount (৳) *'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 tabular-nums font-bold" />
             <input id="sl-date" type="date" required value="${ui.selectedMonth === new Date().toISOString().slice(0, 7) ? new Date().toISOString().slice(0, 10) : ui.selectedMonth + '-01'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 tabular-nums" />
-            <input id="sl-note" placeholder="${bn ? 'বিবরণ / নোট' : 'Note'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2" />
+            <input id="sl-note" placeholder="${bn ? 'বিবরণ / নোট' : 'Note'}" class="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 sm:col-span-1 lg:col-span-2" />
             <button type="submit" class="px-4 py-2 rounded-xl btn-primary-grad font-bold">${bn ? 'হিসাবে যোগ' : 'Add'}</button>
           </form>
+          ${Object.keys(expByCat).length ? `<div class="flex flex-wrap gap-2 pt-1 text-xs">
+            ${Object.entries(expByCat).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] font-semibold">${k}: <strong class="tabular-nums" style="color:#e11d48">${fmtMoney(v)}</strong></span>`).join('')}
+          </div>` : ''}
           ${monthLedger.length ? `<div class="space-y-1.5 pt-1">
             ${monthLedger.map(l => `<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-xs">
               <div class="flex flex-wrap items-center gap-2 min-w-0">
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="${ledgerColor(l.type)}">${ledgerLabel(l.type)}</span>
                 <span class="font-bold">${staffNameById(l.staffId)}</span>
+                ${l.expCat ? `<span class="px-2 py-0.5 rounded-full text-[11px] border border-[var(--border)] bg-[var(--card)] font-semibold">${l.expCat}</span>` : ''}
                 <span class="text-[var(--muted-foreground)]">${l.note || '—'}</span>
                 <span class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${l.date}</span>
               </div>
@@ -1962,8 +2278,114 @@
       const er = (c.emiRate / 100) / 12, en = c.emiYears * 12;
       const emi = er > 0 ? (c.emiAmount * er * Math.pow(1 + er, en)) / (Math.pow(1 + er, en) - 1) : c.emiAmount / Math.max(1, en);
 
+      
+      const bn = ui.lang === 'bn';
+      const calcItems = Array.isArray(state.calcItems) ? state.calcItems : [];
+      const calcGrandTotal = calcItems.reduce((s, it) => s + ((Number(it.qty) || 1) * (Number(it.rate) || 0)), 0);
+      const calcByCat = {};
+      calcItems.forEach(it => {
+        const k = it.category || 'other_exp';
+        calcByCat[k] = (calcByCat[k] || 0) + ((Number(it.qty) || 1) * (Number(it.rate) || 0));
+      });
+      const calcHistory = Array.isArray(state.calcHistory) ? state.calcHistory : [];
+
+      const smartCalcSection = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- Multi-Item Daily Expense Calculator -->
+          <section class="surface-card lg:col-span-7 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold flex items-center gap-1.5"><span style="color:#059669">${ic('list', 'w-4 h-4')}</span>${bn ? 'দৈনিক খরচ ও মাল্টি-খাত ক্যালকুলেটর' : 'Multi-Item Daily Expense Calculator'}</h3>
+                <p class="text-xs text-[var(--muted-foreground)]">${bn ? 'কোন খাতে কত খরচ হলো যোগ করুন — অটো মোট হিসাব হবে এবং ১ ক্লিকেই মূল লেনদেনে সেভ হবে!' : 'Add items with qty & rate for instant total and 1-click save to ledger.'}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-sm font-extrabold tabular-nums text-white" style="background:linear-gradient(135deg,#059669,#0d9488)">${fmtMoney(calcGrandTotal)}</span>
+            </div>
+
+            <form id="calc-item-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 text-xs">
+              <input id="ci-label" required placeholder="${bn ? 'বিবরণ (যেমন: বাজার, রিকশা)' : 'Item (e.g. Bazar, Tea)'}" class="sm:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-medium" />
+              <select id="ci-cat" class="sm:col-span-3 rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2">
+                ${CATEGORIES.expense.map(ec => `<option value="${ec.id}">${catName(ec)}</option>`).join('')}
+              </select>
+              <input id="ci-qty" type="number" min="0.1" step="any" value="1" placeholder="${bn ? 'সংখ্যা' : 'Qty'}" class="sm:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 tabular-nums" />
+              <input id="ci-rate" type="number" min="1" step="any" required placeholder="${bn ? 'দর (৳)' : 'Rate (৳)'}" class="sm:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 tabular-nums font-bold" />
+              <button type="submit" class="sm:col-span-1 px-2 py-2 rounded-xl btn-primary-grad font-bold flex items-center justify-center" title="Add">${ic('plus', 'w-4 h-4')}</button>
+            </form>
+
+            <div class="space-y-1.5 max-h-[260px] overflow-y-auto pr-0.5">
+              ${calcItems.length ? calcItems.map(it => {
+                const ec = getCat('expense', it.category);
+                const sub = (Number(it.qty) || 1) * (Number(it.rate) || 0);
+                return `<div class="flex items-center justify-between gap-2 rounded-xl bg-[var(--background)] border border-[var(--border)] px-3 py-2 text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    ${catBadge(ec, 'w-7 h-7', 'w-3.5 h-3.5')}
+                    <div class="min-w-0">
+                      <div class="font-bold truncate">${it.label}</div>
+                      <div class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${it.qty} × ${fmtMoney(it.rate)} · ${catName(ec)}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="font-extrabold tabular-nums">${fmtMoney(sub)}</span>
+                    <button onclick="removeCalcItem('${it.id}')" class="danger-link p-1">${ic('x', 'w-3.5 h-3.5')}</button>
+                  </div>
+                </div>`;
+              }).join('') : `<div class="py-5 text-center text-xs text-[var(--muted-foreground)]">${bn ? 'এখনো কোনো আইটেম যোগ করা হয়নি।' : 'No items yet.'}</div>`}
+            </div>
+
+            ${Object.keys(calcByCat).length ? `<div class="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--border)] text-xs">
+              ${Object.entries(calcByCat).sort((a, b) => b[1] - a[1]).map(([cid, sum]) => {
+                const ec = getCat('expense', cid);
+                return `<span class="px-2.5 py-1 rounded-full font-semibold" style="background:${ec.bg}; color:${ec.color}">${catName(ec)}: ${fmtMoney(sum)}</span>`;
+              }).join('')}
+            </div>` : ''}
+
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)] text-xs">
+              <button onclick="saveCalcTotalAsOne()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl btn-primary-grad font-bold">${bn ? 'মোট খরচ লেনদেনে সেভ' : 'Save Total'}</button>
+              <button onclick="saveCalcItemsIndividually()" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl border border-indigo-500/40 bg-[var(--background)] info-link font-bold">${bn ? 'আলাদাভাবে সব সেভ' : 'Save Each Item'}</button>
+              <button onclick="clearCalcItems()" class="px-3 py-2 rounded-xl border border-[var(--border)] danger-link font-semibold">${bn ? 'ক্লিয়ার' : 'Clear'}</button>
+            </div>
+          </section>
+
+          <!-- Built-in Quick Keypad Calculator -->
+          <section class="surface-card lg:col-span-5 rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-extrabold flex items-center gap-1.5"><span style="color:#4f46e5">${ic('calculator', 'w-4 h-4')}</span>${bn ? 'দ্রুত ক্যালকুলেটর প্যাড' : 'Quick Calculator Pad'}</h3>
+              <button onclick="saveKeypadResultAsExpense()" class="px-2.5 py-1 rounded-lg text-[11px] font-bold" style="background:rgba(5,150,105,0.14); color:#059669">${bn ? '+ খরচ সেভ' : '+ Save Exp'}</button>
+            </div>
+            <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3 text-right space-y-0.5">
+              <div id="kp-expr" class="text-xs text-[var(--muted-foreground)] tabular-nums min-h-[16px] truncate">${ui.calcExpr || ' '}</div>
+              <div id="kp-res" class="text-2xl font-extrabold tabular-nums truncate">${ui.calcResult}</div>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button onclick="kpKey('C')" class="calc-key clr">C</button>
+              <button onclick="kpKey('B')" class="calc-key clr">⌫</button>
+              <button onclick="kpKey('%')" class="calc-key op">%</button>
+              <button onclick="kpKey('/')" class="calc-key op">÷</button>
+              <button onclick="kpKey('7')" class="calc-key">7</button>
+              <button onclick="kpKey('8')" class="calc-key">8</button>
+              <button onclick="kpKey('9')" class="calc-key">9</button>
+              <button onclick="kpKey('*')" class="calc-key op">×</button>
+              <button onclick="kpKey('4')" class="calc-key">4</button>
+              <button onclick="kpKey('5')" class="calc-key">5</button>
+              <button onclick="kpKey('6')" class="calc-key">6</button>
+              <button onclick="kpKey('-')" class="calc-key op">−</button>
+              <button onclick="kpKey('1')" class="calc-key">1</button>
+              <button onclick="kpKey('2')" class="calc-key">2</button>
+              <button onclick="kpKey('3')" class="calc-key">3</button>
+              <button onclick="kpKey('+')" class="calc-key op">+</button>
+              <button onclick="kpKey('0')" class="calc-key col-span-2">0</button>
+              <button onclick="kpKey('.')" class="calc-key">.</button>
+              <button onclick="kpKey('=')" class="calc-key eq">=</button>
+            </div>
+            ${calcHistory.length ? `<div class="pt-2 border-t border-[var(--border)] space-y-1 max-h-[88px] overflow-y-auto text-xs">
+              ${calcHistory.slice(0, 4).map(h => `<div class="flex justify-between text-[var(--muted-foreground)] tabular-nums"><span class="truncate">${h.expr}</span><strong class="text-[var(--foreground)] ml-2">= ${h.res}</strong></div>`).join('')}
+            </div>` : ''}
+          </section>
+        </div>
+      `;
+
       return `<div class="space-y-4">
         <h2 class="text-base font-extrabold flex items-center gap-2"><span style="color:#7c3aed">${ic('calculator', 'w-5 h-5')}</span>${t().toolsTitle}</h2>
+        ${smartCalcSection}
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-5 space-y-3 card-lift">
             <div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl text-white flex items-center justify-center" style="background:linear-gradient(135deg,#059669,#0d9488)">${ic('bank', 'w-4 h-4')}</span><h3 class="text-sm font-extrabold">${t().dpsCalc}</h3></div>
@@ -2191,6 +2613,7 @@
       else if (ui.tab === 'transactions') c.innerHTML = renderTransactions();
       else if (ui.tab === 'goals') c.innerHTML = renderGoals();
       else if (ui.tab === 'dues') c.innerHTML = renderDues();
+      else if (ui.tab === 'mistri') c.innerHTML = renderMistri();
       else if (ui.tab === 'business') c.innerHTML = renderBusiness();
       else if (ui.tab === 'isp') c.innerHTML = renderISP();
       else if (ui.tab === 'yearly') c.innerHTML = renderYearly();
@@ -2212,6 +2635,56 @@
       bind('isp-service-filter', 'change', e => { ui.ispServiceFilter = e.target.value; render(); });
       bind('isp-staff-filter', 'change', e => { ui.ispStaffFilter = e.target.value; render(); });
       bind('isp-pay-filter', 'change', e => { ui.ispPayFilter = e.target.value; render(); });
+      bind('ms-search', 'input', e => { ui.mistriSearch = e.target.value; render(); });
+      bind('ms-type-filter', 'change', e => { ui.mistriTypeFilter = e.target.value; render(); });
+      bind('ms-worker-filter', 'change', e => { ui.mistriWorkerFilter = e.target.value; render(); });
+      bind('isp-add-staff-form', 'submit', e => {
+        e.preventDefault();
+        const st = getIspStaff();
+        st.push({
+          id: 'st_' + Date.now(),
+          name: document.getElementById('new-st-name').value.trim(),
+          phone: document.getElementById('new-st-phone').value.trim(),
+          salary: Number(document.getElementById('new-st-salary').value) || 0
+        });
+        ui.ispShowStaffMgr = false; state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
+      });
+      bind('mistri-form', 'submit', e => {
+        e.preventDefault();
+        if (!Array.isArray(state.mistriRecords)) state.mistriRecords = [];
+        const rec = {
+          id: ui.editingMistriId || ('ms_' + Date.now()),
+          name: document.getElementById('ms-name').value.trim(),
+          workType: document.getElementById('ms-worktype').value,
+          phone: document.getElementById('ms-phone').value.trim(),
+          date: document.getElementById('ms-date').value,
+          amount: Number(document.getElementById('ms-amount').value) || 0,
+          payType: document.getElementById('ms-paytype').value,
+          method: document.getElementById('ms-method').value,
+          note: document.getElementById('ms-note').value.trim(),
+          synced: false
+        };
+        if (ui.editingMistriId) {
+          const idx = state.mistriRecords.findIndex(x => x.id === ui.editingMistriId);
+          if (idx >= 0) { rec.synced = !!state.mistriRecords[idx].synced; state.mistriRecords[idx] = rec; }
+          ui.editingMistriId = '';
+        } else {
+          state.mistriRecords.unshift(rec);
+        }
+        state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
+      });
+      bind('calc-item-form', 'submit', e => {
+        e.preventDefault();
+        if (!Array.isArray(state.calcItems)) state.calcItems = [];
+        state.calcItems.push({
+          id: 'ci_' + Date.now(),
+          label: document.getElementById('ci-label').value.trim(),
+          category: document.getElementById('ci-cat').value,
+          qty: Number(document.getElementById('ci-qty').value) || 1,
+          rate: Number(document.getElementById('ci-rate').value) || 0
+        });
+        saveState(state); render();
+      });
       bind('staff-ledger-form', 'submit', e => {
         e.preventDefault();
         if (!Array.isArray(state.staffLedger)) state.staffLedger = [];
@@ -2221,6 +2694,7 @@
           type: document.getElementById('sl-type').value,
           amount: Number(document.getElementById('sl-amount').value) || 0,
           date: document.getElementById('sl-date').value,
+          expCat: (document.getElementById('sl-expcat') || {}).value || '',
           note: document.getElementById('sl-note').value.trim()
         });
         state.isDemo = false; saveState(state); showToast(t().savedMsg); render();
@@ -2392,6 +2866,143 @@
       render();
     };
 
+
+    // Mistri Ledger Helpers
+    window.setMistriScope = s => { ui.mistriScope = s; render(); };
+    window.filterMistriWorker = name => { ui.mistriWorkerFilter = name; render(); };
+    window.quickPayMistri = (name, workType, phone) => {
+      ui.editingMistriId = ''; render();
+      const nEl = document.getElementById('ms-name'); if (nEl) nEl.value = name;
+      const tEl = document.getElementById('ms-worktype'); if (tEl) tEl.value = workType;
+      const pEl = document.getElementById('ms-phone'); if (pEl) pEl.value = phone || '';
+      const aEl = document.getElementById('ms-amount'); if (aEl) aEl.focus();
+      const card = document.getElementById('mistri-form-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    window.editMistri = id => { ui.editingMistriId = id; render(); const card = document.getElementById('mistri-form-card'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    window.cancelEditMistri = () => { ui.editingMistriId = ''; render(); };
+    window.deleteMistri = id => {
+      const prev = [...(state.mistriRecords || [])];
+      state.mistriRecords = prev.filter(r => r.id !== id);
+      if (ui.editingMistriId === id) ui.editingMistriId = '';
+      saveState(state); showToast(t().deletedMsg, () => { state.mistriRecords = prev; saveState(state); }); render();
+    };
+    window.syncMistriToExpense = id => {
+      const r = (state.mistriRecords || []).find(x => x.id === id);
+      if (!r || r.synced) return;
+      state.entries.push({
+        id: 'tx_ms_' + Date.now(),
+        date: r.date || new Date().toISOString().slice(0, 10),
+        type: 'expense',
+        category: 'other_exp',
+        amount: Number(r.amount) || 0,
+        method: r.method || 'cash',
+        note: `মিস্ত্রি: ${r.name} (${getMistriType(r.workType).bn})${r.note ? ' - ' + r.note : ''}`
+      });
+      r.synced = true; state.isDemo = false; saveState(state);
+      showToast(ui.lang === 'bn' ? 'মিস্ত্রির পেমেন্ট মূল খরচে যোগ হয়েছে!' : 'Synced to main expenses!'); render();
+    };
+    window.exportMistriCSV = () => {
+      const lines = ['date,name,phone,work_type,pay_type,amount,method,note',
+        ...(state.mistriRecords || []).map(r => `${r.date},"${String(r.name || '').replace(/"/g, '""')}",${r.phone || ''},${r.workType},${r.payType},${r.amount},${r.method},"${String(r.note || '').replace(/"/g, '""')}"`)];
+      dl(new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }), `takatrack-mistri-${ui.selectedYear}.csv`);
+    };
+
+    // ISP Staff & Custom Expense Category Helpers
+    window.toggleIspStaffMgr = () => { ui.ispShowStaffMgr = !ui.ispShowStaffMgr; render(); };
+    window.deleteIspStaff = id => {
+      if (getIspStaff().length <= 1) return;
+      if (!confirm(ui.lang === 'bn' ? 'এই কর্মীকে তালিকা থেকে মুছে ফেলবেন?' : 'Remove this staff member?')) return;
+      state.ispStaff = state.ispStaff.filter(s => s.id !== id);
+      saveState(state); showToast(t().deletedMsg); render();
+    };
+    window.addIspExpCat = () => {
+      const nc = prompt(ui.lang === 'bn' ? 'নতুন খরচের খাতের নাম লিখুন (যেমন: জেনারেটর তেল, অফিস চা):' : 'Enter new expense category name:');
+      if (!nc || !nc.trim()) return;
+      if (!Array.isArray(state.ispExpenseCats)) state.ispExpenseCats = [];
+      if (!state.ispExpenseCats.includes(nc.trim())) state.ispExpenseCats.push(nc.trim());
+      saveState(state); showToast(t().savedMsg); render();
+    };
+    window.pickIspExpCat = ec => {
+      const tp = document.getElementById('sl-type'); if (tp) tp.value = 'expense';
+      const sel = document.getElementById('sl-expcat'); if (sel) sel.value = ec;
+      const amt = document.getElementById('sl-amount'); if (amt) amt.focus();
+    };
+
+    // Daily Multi-Item Calculator & Keypad Helpers
+    window.removeCalcItem = id => {
+      state.calcItems = (state.calcItems || []).filter(it => it.id !== id);
+      saveState(state); render();
+    };
+    window.clearCalcItems = () => {
+      state.calcItems = []; saveState(state); showToast(t().deletedMsg); render();
+    };
+    window.saveCalcTotalAsOne = () => {
+      const items = state.calcItems || [];
+      const total = items.reduce((s, it) => s + ((Number(it.qty) || 1) * (Number(it.rate) || 0)), 0);
+      if (total <= 0) return;
+      const summary = items.map(it => it.label).slice(0, 4).join(', ');
+      state.entries.push({
+        id: 'tx_calc_' + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        type: 'expense',
+        category: 'other_exp',
+        amount: Math.round(total),
+        method: 'cash',
+        note: `ক্যালকুলেটর হিসাব: ${summary}`
+      });
+      state.isDemo = false; saveState(state);
+      showToast(ui.lang === 'bn' ? `মোট ${fmtMoney(total)} লেনদেনে সেভ হয়েছে!` : `Total ${fmtMoney(total)} saved!`); render();
+    };
+    window.saveCalcItemsIndividually = () => {
+      const items = state.calcItems || [];
+      if (!items.length) return;
+      const today = new Date().toISOString().slice(0, 10);
+      items.forEach((it, i) => {
+        const sub = (Number(it.qty) || 1) * (Number(it.rate) || 0);
+        if (sub > 0) state.entries.push({
+          id: 'tx_ci_' + Date.now() + '_' + i,
+          date: today, type: 'expense', category: it.category || 'other_exp',
+          amount: Math.round(sub), method: 'cash', note: it.label
+        });
+      });
+      state.calcItems = []; state.isDemo = false; saveState(state);
+      showToast(ui.lang === 'bn' ? 'সব আইটেম আলাদাভাবে সেভ হয়েছে!' : 'All items saved to ledger!'); render();
+    };
+    window.kpKey = k => {
+      const exprEl = document.getElementById('kp-expr');
+      const resEl = document.getElementById('kp-res');
+      if (k === 'C') { ui.calcExpr = ''; ui.calcResult = '0'; }
+      else if (k === 'B') { ui.calcExpr = ui.calcExpr.slice(0, -1); }
+      else if (k === '=') {
+        try {
+          const safe = ui.calcExpr.replace(/%/g, '/100').replace(/[^0-9+\-*/(). ]/g, '');
+          if (safe.trim()) {
+            const val = Function('"use strict";return (' + safe + ')')();
+            if (isFinite(val)) {
+              const formatted = Number.isInteger(val) ? String(val) : String(Number(val.toFixed(2)));
+              if (!Array.isArray(state.calcHistory)) state.calcHistory = [];
+              state.calcHistory.unshift({ expr: ui.calcExpr, res: formatted });
+              state.calcHistory = state.calcHistory.slice(0, 8);
+              ui.calcResult = formatted;
+              ui.calcExpr = formatted;
+              saveState(state); render(); return;
+            }
+          }
+        } catch (e) { ui.calcResult = 'Error'; }
+      } else {
+        ui.calcExpr += k;
+      }
+      if (exprEl) exprEl.textContent = ui.calcExpr || ' ';
+      if (resEl) resEl.textContent = ui.calcResult;
+    };
+    window.saveKeypadResultAsExpense = () => {
+      const amt = Number(ui.calcResult);
+      if (!amt || amt <= 0) { showToast(ui.lang === 'bn' ? 'আগে (=) চেপে হিসাব করুন!' : 'Press = first to calculate!'); return; }
+      openAddModal();
+      setModalType('expense', 'other_exp');
+      document.getElementById('entry-amount').value = amt;
+    };
+
     window.toggleIspPay = custId => {
       if (!state.ispPayments) state.ispPayments = {};
       if (!state.ispPayments[ui.selectedMonth]) state.ispPayments[ui.selectedMonth] = {};
@@ -2468,11 +3079,11 @@
     window.exportJSON = () => dl(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), `takatrack-backup-${new Date().toISOString().slice(0, 10)}.json`);
     function handleImportJSON(e) {
       const f = e.target.files?.[0]; if (!f) return; const r = new FileReader();
-      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.entries)) { state = { profileName: p.profileName || 'Personal Account', bizName: p.bizName || 'My Shop', entries: p.entries, budgets: p.budgets || {}, goals: p.goals || [], dues: p.dues || [], orders: Array.isArray(p.orders) ? p.orders : [], ispStaff: Array.isArray(p.ispStaff) ? p.ispStaff : getIspStaff(), ispCustomers: Array.isArray(p.ispCustomers) ? p.ispCustomers : [], ispPayments: p.ispPayments || {}, staffLedger: Array.isArray(p.staffLedger) ? p.staffLedger : [], isDemo: false }; saveState(state); showToast(t().backupLoaded); render(); } } catch (err) {} };
+      r.onload = ev => { try { const p = JSON.parse(ev.target.result); if (Array.isArray(p.entries)) { state = { profileName: p.profileName || 'Personal Account', bizName: p.bizName || 'My Shop', entries: p.entries, budgets: p.budgets || {}, goals: p.goals || [], dues: p.dues || [], orders: Array.isArray(p.orders) ? p.orders : [], ispStaff: Array.isArray(p.ispStaff) ? p.ispStaff : getIspStaff(), ispCustomers: Array.isArray(p.ispCustomers) ? p.ispCustomers : [], ispPayments: p.ispPayments || {}, staffLedger: Array.isArray(p.staffLedger) ? p.staffLedger : [], ispExpenseCats: Array.isArray(p.ispExpenseCats) ? p.ispExpenseCats : ['তার ও কানেক্টর', 'অপটিক্যাল ফাইবার', 'রাউটার / ONU', 'ব্যান্ডউইথ / আপস্ট্রিম', 'অফিস ভাড়া', 'বিদ্যুৎ বিল', 'যাতায়াত / তেল', 'স্টাফ নাস্তা', 'রক্ষণাবেক্ষণ', 'অন্যান্য'], mistriRecords: Array.isArray(p.mistriRecords) ? p.mistriRecords : [], calcItems: Array.isArray(p.calcItems) ? p.calcItems : [], calcHistory: Array.isArray(p.calcHistory) ? p.calcHistory : [], isDemo: false }; saveState(state); showToast(t().backupLoaded); render(); } } catch (err) {} };
       r.readAsText(f);
     }
     window.loadDemoData = () => { state = createDemoState(); saveState(state); ui.selectedMonth = '2027-01'; ui.selectedYear = '2027'; showToast(t().savedMsg); render(); };
-    window.clearAllData = () => { if (!confirm(t().confirmClear)) return; state = { profileName: state.profileName || 'Personal Account', bizName: state.bizName || 'My Shop', entries: [], budgets: {}, goals: [], dues: [], orders: [], ispStaff: getIspStaff(), ispCustomers: [], ispPayments: {}, staffLedger: [], isDemo: false }; saveState(state); ui.simCuts = {}; ui.editingIspId = ''; ui.editingOrderId = ''; ui.invoiceOrderId = ''; showToast(t().deletedMsg); render(); };
+    window.clearAllData = () => { if (!confirm(t().confirmClear)) return; state = { profileName: state.profileName || 'Personal Account', bizName: state.bizName || 'My Shop', entries: [], budgets: {}, goals: [], dues: [], orders: [], ispStaff: getIspStaff(), ispCustomers: [], ispPayments: {}, staffLedger: [], ispExpenseCats: state.ispExpenseCats || ['তার ও কানেক্টর', 'অপটিক্যাল ফাইবার', 'রাউটার / ONU', 'ব্যান্ডউইথ / আপস্ট্রিম', 'অফিস ভাড়া', 'বিদ্যুৎ বিল', 'যাতায়াত / তেল', 'স্টাফ নাস্তা', 'রক্ষণাবেক্ষণ', 'অন্যান্য'], mistriRecords: [], calcItems: [], calcHistory: [], isDemo: false }; saveState(state); ui.simCuts = {}; ui.editingIspId = ''; ui.editingMistriId = ''; ui.editingOrderId = ''; ui.invoiceOrderId = ''; showToast(t().deletedMsg); render(); };
 
     function populateModalCategories(type, selId) {
       const sel = document.getElementById('entry-category'), chips = document.getElementById('category-chips'), list = CATEGORIES[type];
